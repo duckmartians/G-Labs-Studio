@@ -193,6 +193,7 @@ client trên trình duyệt cũng dùng được.
 | `GET`  | `/api/result/{task_id}` | ✅ | Lấy kết quả (chỉ khi đã `completed`) |
 | `GET`  | `/api/files/{filename}` | ❌ | Tải file kết quả đã tạo |
 | `GET`  | `/api/tasks` | ✅ | Liệt kê 50 task gần nhất |
+| `GET`  | `/api/accounts` | ✅ | **Tài khoản dùng được + số luồng từng nền tảng** (cũng là `/v1/accounts`, từ bản 6.0.4) - xem §7 |
 | `GET`  | `/api/models` | ✅ | **Danh mục model mọi trang** theo dạng OpenAI (cũng là `/v1/models`, `/v1/models/{id}`) - xem §7 |
 | `POST` | `/api/stop` | ✅ | **Dừng** mọi task đang chờ / đang chạy — hoặc một task: `/api/stop/{task_id}` hay body `{"task_id": "..."}`. Chỉ cần API key (không kiểm tra gói MAX), nên client luôn huỷ được. |
 | `POST` | `/v1/images/generations` | ✅ | Tạo ảnh **theo chuẩn OpenAI** (chờ xong, trả `url` / `b64_json`) - xem §12 |
@@ -331,8 +332,9 @@ lớn vào cùng một request.
 | `aspect_ratio` | string | ❌ | `1:1` | Một trong `1:1`, `3:4`, `4:3`, `9:16`, `16:9`. Không hợp lệ → `1:1`. |
 | `reference_images` | array | ❌ | `[]` | Tối đa **10** ảnh base64 (xem §6). Mỗi ảnh có thể kèm `name` để gắn theo `@tên` trong prompt (§6.1). |
 | `upscale` | array | ❌ | `[]` | Bất kỳ `"2K"`, `"4K"`. **4K cần tài khoản ULTRA** và model hỗ trợ upscale. Giá trị sai bị bỏ. |
+| `thinking_level` | string | ❌ | `high` | Mức suy luận của **Nano Banana 2.1** (`nano_banana_2`): `low`, `medium`, `high` - giống ô Thinking level ở trang Flow Image. Không gửi hoặc giá trị sai → `high`. Flow mô tả ba mức là "Quick and efficient" / "Balanced depth" / "Extra thorough". Model khác bỏ qua trường này; model nào nhận thì có `thinking_levels` trong `GET /v1/models` (§5.7). Có từ bản 6.0.3 (bản cũ hơn không gửi mức nào, Google dùng mức mặc định của họ). |
 | `use_characters` | bool | ❌ | (công tắc app) | Dùng (`true`) hay bỏ qua (`false`) **thư viện nhân vật** cho **riêng task này** - công tắc Nhân vật chung của app không đổi, task khác / lượt chạy trong app không bị ảnh hưởng. Không gửi hoặc `null` → theo công tắc (như trước khi có trường này). Riêng `nano_pics` và `meta_muse` chỉ dùng nhân vật khi gửi **rõ `true`** - công tắc app không áp dụng cho hai model này (§6.3). Không phải boolean → `400 INVALID_FIELD`. |
-| `auto_fix_prompt` | bool | ❌ | `true` | Máy chủ chặn yêu cầu vì **prompt** (người nổi tiếng, nội dung nhạy cảm, trẻ em, bản quyền...) thì app nhờ LLM viết lại rồi chạy lại, tối đa 2 lần, task vẫn `running` (chỉ model Flow; cần gói PLUS+ và bật Cài đặt → Trợ lý LLM). **Ảnh tham chiếu / ảnh đầu vào** bị chặn thì không sửa. `false` → báo lỗi 400 gốc ngay (cho client tự viết lại prompt). Task đã được sửa có thêm `prompt_rewrites`, `original_prompt`, `final_prompt` trong `/api/status` và `/api/result` (`prompt` vẫn là prompt bạn gửi). Không phải boolean → `400 INVALID_FIELD`. |
+| `auto_fix_prompt` | bool | ❌ | `true` | Máy chủ chặn yêu cầu vì **prompt** (người nổi tiếng, nội dung nhạy cảm, trẻ em, bản quyền...) thì app nhờ LLM viết lại rồi chạy lại, tối đa 2 lần, task vẫn `running` (model Flow; **từ bản 6.0.8** thêm Google Vids `omni_vids`, Google Pics `nano_pics`, Meta Muse `meta_muse`, Dreamina `dreamina` và OpenAI `POST /api/openai/generate` - các dịch vụ này chỉ báo "bị từ chối" chung, không nói do prompt hay ảnh, nên app vẫn sửa thử prompt, nếu lỗi do ảnh thì hết 2 lần task `failed` như cũ; cần gói PLUS+ và bật Cài đặt → Trợ lý LLM). **Ảnh tham chiếu / ảnh đầu vào** bị chặn thì không sửa. `false` → báo lỗi 400 gốc ngay (cho client tự viết lại prompt). Task đã được sửa có thêm `prompt_rewrites`, `original_prompt`, `final_prompt` trong `/api/status` và `/api/result` (`prompt` vẫn là prompt bạn gửi). Không phải boolean → `400 INVALID_FIELD`. |
 
 ```json
 {
@@ -421,7 +423,7 @@ Ví dụ Google Pics — ảnh sang ảnh, 16:9, giữ 2 ảnh:
 >   (bí danh `t2i` / `i2i`). Bỏ trống → `image_to_image` nếu có gửi `reference_images`, ngược lại
 >   `text_to_image`. Giá trị khác → `400 INVALID_MODE`; `image_to_image` mà không có ảnh →
 >   `400 MISSING_REFERENCE`; `text_to_image` bỏ qua mọi ảnh gửi kèm.
-> - `reference_images`: **1–14** ảnh (base64 hoặc `path`, §6), theo vị trí - Meta Muse **không
+> - `reference_images`: **1–10** ảnh (trần máy chủ; công cụ ảnh của Muse nhận tối đa 10 ảnh mỗi lần gọi; base64 hoặc `path`, §6), theo vị trí - Meta Muse **không
 >   có** gắn `@tag`, `name` / `category` bị bỏ qua. Vượt giới hạn máy chủ (14) →
 >   `400 TOO_MANY_REFERENCES` (không bao giờ lặng lẽ cắt bớt).
 > - **Nhân vật trong thư viện**: cùng luật với Google Pics ở trên (khớp như trang Meta Muse, chỉ vào
@@ -511,7 +513,7 @@ Ví dụ Dreamina - ảnh tham chiếu có `@tag`:
 | `video_length` | int | ❌ | (mặc định model) | Độ dài clip (giây). Veo: `4`/`6`/`8`; Omni Flash: `4`/`6`/`8`/`10`; Omni Flash 1.2: `3`–`15` (`11`–`15` cần gói Google AI trả phí; `start_end_image` quá 10s thì chỉ dùng ảnh đầu, giống web Flow). Mode `components` của Veo chỉ chạy `8` (giá trị khác → 8s). Giá trị không hỗ trợ → dùng mặc định (8s). **Veo `4`/`6` cần tài khoản ULTRA** (Omni Flash không cần); không có tài khoản ULTRA (Veo `4`/`6`) hoặc không có tài khoản trả phí (Omni Flash 1.2 `11`–`15`) → dùng mặc định 8s. Luồng edit (`reference_video`) bỏ qua trường này — độ dài theo clip gốc. |
 | `remove_logo` | bool | ❌ | (theo công tắc trang Flow Video) | Xoá logo khỏi video tạo bằng tài khoản **Pro/Free**: chữ "Veo" (Veo) hoặc dấu ✦ (Omni Flash), cho 720p và 1080p (360p / 4K giữ nguyên). `true` xoá, `false` giữ; không gửi → theo công tắc "Hiển thị logo Veo / Gemini" của trang Flow Video (tắt = xoá) **và** công tắc tổng "Tự động xoá logo khi tải video" (tab Xoá logo video; tắt = không xoá). `true` gửi rõ thì xoá dù công tắc tổng tắt. Tài khoản **ULTRA**: khi không gửi, Google tắt logo tận gốc theo công tắc đó (app không xử lý thêm); gửi `true` thì app vẫn kiểm tra và xoá nếu video còn logo. Sai kiểu → `400 INVALID_FIELD`. Các video xoá logo chạy lần lượt từng cái (thêm ~1–4 giây/video). |
 | `use_characters` | bool | ❌ | (công tắc app) | Dùng / bỏ qua **thư viện nhân vật** cho riêng task này (Veo, Omni Flash, `omni_vids`, `meta_muse`, `dreamina`) - xem §5.1 và §6.3. Dreamina theo công tắc app khi không gửi trường này (không cần `true` rõ ràng, khác `meta_muse`); `false` tắt cho riêng tác vụ đó. Không phải boolean → `400 INVALID_FIELD`. |
-| `auto_fix_prompt` | bool | ❌ | `true` | Máy chủ chặn yêu cầu vì **prompt** (người nổi tiếng, nội dung nhạy cảm, trẻ em, bản quyền...) thì app nhờ LLM viết lại rồi chạy lại, tối đa 2 lần, task vẫn `running` (chỉ model Flow; cần gói PLUS+ và bật Cài đặt → Trợ lý LLM). **Ảnh tham chiếu / ảnh đầu vào** bị chặn thì không sửa. `false` → báo lỗi 400 gốc ngay (cho client tự viết lại prompt). Task đã được sửa có thêm `prompt_rewrites`, `original_prompt`, `final_prompt` trong `/api/status` và `/api/result` (`prompt` vẫn là prompt bạn gửi). Không phải boolean → `400 INVALID_FIELD`. |
+| `auto_fix_prompt` | bool | ❌ | `true` | Máy chủ chặn yêu cầu vì **prompt** (người nổi tiếng, nội dung nhạy cảm, trẻ em, bản quyền...) thì app nhờ LLM viết lại rồi chạy lại, tối đa 2 lần, task vẫn `running` (model Flow; **từ bản 6.0.8** thêm Google Vids `omni_vids`, Google Pics `nano_pics`, Meta Muse `meta_muse`, Dreamina `dreamina` và OpenAI `POST /api/openai/generate` - các dịch vụ này chỉ báo "bị từ chối" chung, không nói do prompt hay ảnh, nên app vẫn sửa thử prompt, nếu lỗi do ảnh thì hết 2 lần task `failed` như cũ; cần gói PLUS+ và bật Cài đặt → Trợ lý LLM). **Ảnh tham chiếu / ảnh đầu vào** bị chặn thì không sửa. `false` → báo lỗi 400 gốc ngay (cho client tự viết lại prompt). Task đã được sửa có thêm `prompt_rewrites`, `original_prompt`, `final_prompt` trong `/api/status` và `/api/result` (`prompt` vẫn là prompt bạn gửi). Không phải boolean → `400 INVALID_FIELD`. |
 
 ```json
 {
@@ -672,20 +674,27 @@ Ví dụ Google Vids — nâng phân giải clip của một task đã xong:
 > trong yêu cầu.
 > - `mode` (không phân biệt hoa thường): `text_to_video` hoặc `image_to_video` (bí danh `t2v` /
 >   `i2v`; `start_image` được hiểu là `image_to_video`). Bỏ trống → `image_to_video` nếu có gửi
->   `reference_images`, ngược lại `text_to_video`. Giá trị khác → `400 INVALID_MODE`;
->   `image_to_video` mà không có ảnh → `400 MISSING_REFERENCE`; `text_to_video` bỏ qua mọi ảnh gửi
->   kèm.
-> - `reference_images` (`image_to_video`): **1** ảnh = khung hình đầu; **từ 2** ảnh = ảnh tham chiếu
->   (nhân vật / đồ vật / bối cảnh), tối đa theo trần máy chủ (hiện **7**). Theo vị trí, không có
->   `@tag`. Quá trần → `400 TOO_MANY_REFERENCES`.
+>   `reference_images` / `reference_videos`, ngược lại `text_to_video`. Giá trị khác → `400 INVALID_MODE`;
+>   `image_to_video` mà không có ảnh lẫn video → `400 MISSING_REFERENCE`; `text_to_video` bỏ qua mọi
+>   ảnh / video gửi kèm. Đây là tab **Thành phần → Video** của trang Meta Muse.
+> - `reference_images` (`image_to_video`): **đúng 1** ảnh và không có video = khung hình đầu; **từ 2**
+>   thành phần (hoặc có video) = tham chiếu (nhân vật / đồ vật / bối cảnh). Theo vị trí, không có `@tag`.
+> - `reference_videos` (`image_to_video`, từ bản 6.0.4): danh sách **video thành phần**, mỗi
+>   phần tử cùng dạng với `reference_images` (`{"path": ...}` hoặc `{"data": "data:video/mp4;base64,...",
+>   "name": ...}` hoặc chuỗi base64). `reference_video` (một video) cũng được nhận. Định dạng theo danh
+>   sách máy chủ (hiện `.mp4`), tối đa **11,5 MB** mỗi video và khoảng **11,5 MB** video cho cả request (trần đo 29/11/2026: 11,3 MB gửi được, lớn hơn thì máy chủ Muse ngắt kết nối).
+>   **Muse không biến đổi video gốc**: agent lấy khung hình tĩnh từ video làm ảnh tham chiếu rồi sinh
+>   video mới - chuyển động và âm thanh gốc không được giữ, hãy tả chuyển động trong prompt. Video được
+>   gửi trước ảnh. Lỗi: sai định dạng → `400 INVALID_REFERENCE`; quá dung lượng →
+>   `400 REFERENCE_TOO_LARGE`; gửi lên `/api/image/generate` hoặc máy chủ chưa bật → `400 INVALID_FIELD`.
+> - Tổng ảnh + video tối đa theo trần máy chủ (hiện **14**); quá trần → `400 TOO_MANY_REFERENCES`.
 > - `aspect_ratio`: một giá trị trong danh sách máy chủ - hiện là `16:9, 9:16, 1:1, 4:3, 3:4, 21:9`.
 >   Mặc định `16:9`. Giá trị khác → `400 INVALID_ASPECT_RATIO`.
 > - `count`: số video mỗi prompt, `1` hoặc `2` (mặc định `1`). Giá trị khác → `400 INVALID_COUNT`.
 > - `video_length` (không bắt buộc): số giây nguyên, **1–60**; được thêm vào yêu cầu dưới dạng
 >   `"N second video."`. Cũng có thể ghi thẳng độ dài trong prompt (`"an 8 second video ..."`).
 >   Không phải số nguyên hoặc ngoài khoảng → `400 INVALID_VIDEO_LENGTH`.
-> - `meta_muse` không hỗ trợ: `resolution`, `voice`, `reference_video`, `remove_logo`, `upscale`
->   (bị bỏ qua).
+> - `meta_muse` không hỗ trợ: `resolution`, `voice`, `remove_logo`, `upscale` (bị bỏ qua).
 > - **Tài khoản / hạn mức:** giống bên ảnh (ghi chú Meta Muse ở §5.1): tài khoản Muse đang bật còn
 >   hạn mức, xoay vòng round-robin, trần số việc mỗi tài khoản do máy chủ cấp (hiện là 5), chuyển
 >   sang tài khoản kế chưa thử, chờ slot trống tối đa 15 phút.
@@ -703,6 +712,19 @@ Ví dụ Meta Muse - ảnh sang video (khung hình đầu, 8 giây, 9:16):
   "aspect_ratio": "9:16",
   "video_length": 8,
   "reference_images": ["data:image/png;base64,..."]
+}
+```
+
+Ví dụ Meta Muse - thành phần sang video (1 video + 1 ảnh làm tham chiếu, 6 giây):
+
+```json
+{
+  "prompt": "the old man from the image slices peppers in the kitchen from the video, the dog sits next to him",
+  "model": "meta_muse",
+  "aspect_ratio": "16:9",
+  "video_length": 6,
+  "reference_videos": [{"path": "D:/clips/kitchen.mp4"}],
+  "reference_images": [{"path": "D:/refs/old_man.jpg"}]
 }
 ```
 
@@ -732,6 +754,20 @@ Ví dụ Meta Muse - ảnh sang video (khung hình đầu, 8 giây, 9:16):
 >   `num_videos` = `count`.
 > - Dreamina đã nhận lệnh tạo mà tạo hỏng → `502 DREAMINA_FAILED`, **không** tự gửi lại (có thể đã trừ
 >   credit).
+> - **Độ dài prompt:** Dreamina nhận tối đa 7000 ký tự; dài hơn → `400 PROMPT_TOO_LONG` (không gửi lên Dreamina).
+> - **Gói tài khoản (từ bản 6.0.5):** tài khoản Dreamina miễn phí chỉ dùng được vài model (hiện là Seedream 5.0
+>   Flash cho ảnh, Seedance 1.0 Fast cho video); app tự bỏ qua tài khoản không đủ gói cho model của task. Không
+>   tài khoản nào đủ gói → `403 DREAMINA_PLAN`. `GET /v1/models` cho biết từng model: `dreamina.free` (tài khoản
+>   miễn phí dùng được không), `dreamina.accounts` (số tài khoản đang bật dùng được), `dreamina.unlimited` (các
+>   mức đang có lượt Unlimited, vd `["720p"]`), `dreamina.unlimited_only` (công tắc Unlimited đang bật);
+>   `dreamina.plan_checked: false` nghĩa là app chưa kiểm xong, ba trường đầu là `null` - gọi lại sau vài giây.
+>   `GET /api/accounts` ghi `plan` của từng tài khoản Dreamina (`free` / `standard` / `artisan` / `maestro`).
+> - **Unlimited (từ bản 6.0.5):** Webhook dùng chung ô **Ưu tiên lượt Unlimited** của trang Dreamina, áp cho
+>   cả ảnh và video; không có tham số riêng trong request. Khi ô bật, task chỉ chạy bằng lượt Unlimited
+>   (0 credit) mà Dreamina đang khuyến mãi cho tài khoản, tuỳ model / độ phân giải / chất lượng / thời
+>   lượng. Tài khoản không có khuyến mãi thì chuyển sang tài khoản kế; không tài khoản nào có →
+>   `409 DREAMINA_NO_UNLIMITED`, không gửi gì và không tốn credit. Mỗi tài khoản chỉ chạy một lượt
+>   Unlimited cùng lúc nên các task xếp hàng lần lượt.
 > - **Kết quả:** `results` = các video MP4; `meta`: `mode` (`vid_t2v` / `vid_frames` / `vid_omni`),
 >   `model`, `aspect_ratio`, `resolution`, `video_length`, `count`, `account`, `partial`.
 
@@ -1157,9 +1193,9 @@ Ràng buộc:
 - Base64 giải mã ra dưới ~100 byte sẽ bị bỏ (coi là không hợp lệ). Ngược lại, `path`
   không tồn tại sẽ **làm hỏng task** — gõ nhầm đường dẫn mà vẫn lặng lẽ render thiếu
   một ảnh tham chiếu thì tệ hơn nhiều.
-- Số lượng tối đa theo endpoint: **ảnh = 10** (**Google Pics = 14**, **Meta Muse = 14**), **grok** = `i2i` 5 /
+- Số lượng tối đa theo endpoint: **ảnh = 10** (**Google Pics = 14**, **Meta Muse = 10**), **grok** = `i2i` 5 /
   `i2v` 14 / `i2v` với `first_frame: true` 3, **openai = 15** (trần của model trên máy chủ), **Dreamina** = trần của model,
-  **video = 3** (**Omni Flash = 7** - chỉ `components` dùng quá 2; **Google Vids = 3**; **Meta Muse = 7** (trần máy chủ): 1 = khung hình đầu, từ 2 = ảnh tham chiếu).
+  **video = 3** (**Omni Flash = 7** - chỉ `components` dùng quá 2; **Google Vids = 3**; **Meta Muse = 14** (trần máy chủ, tính cả `reference_videos`): đúng 1 ảnh = khung hình đầu, từ 2 hoặc có video = tham chiếu).
   Phần dư vượt mức tối đa bị bỏ lặng lẽ **chỉ** với ảnh / video Flow và Google Vids.
   Google Pics, Meta Muse, Grok, OpenAI và Dreamina từ chối bằng `400 TOO_MANY_REFERENCES`.
 - **Vì sao nên dùng `path`:** base64 làm payload phình ~4/3 và mỗi request bị chặn ở
@@ -1178,6 +1214,17 @@ webhook đi qua chính các hàm xử lý đó nên payload gửi Flow API khớ
 - **Tác dụng**: gắn đúng ảnh đó vào đúng vị trí danh từ trong câu (Flow structured prompt
   "Mode-2"), thay vì truyền tất cả ảnh như tham chiếu chung vô danh.
 - **Phạm vi**: dùng cho **image (Flow)**, **video (Veo)** và **Google Vids `components`** (`omni_vids`, ở đó tên nhân vật trong thư viện cũng là tag hợp lệ), **Dreamina** (`dreamina`: ảnh tham chiếu và Omni - tag trỏ được tới ảnh, video, âm thanh theo `name`, và nhân vật thư viện theo tên); **Grok**, **OpenAI (GPT Image)**, **Google Pics** và **Meta Muse** (`meta_muse`) **không hỗ trợ** `@tag` (ref đi theo vị trí).
+- **Video Flow (Veo / Omni Flash) - từ bản 6.0.8** `@tag` ảnh hoạt động ở **mọi mode có ảnh**, đúng như web Flow gửi:
+  - `components`: `@tên` trỏ ảnh thành phần có `name` đó. Trước 6.0.8, tag ảnh chỉ được gắn khi prompt có kèm ít nhất
+    một nhân vật thư viện; prompt chỉ tag ảnh thường thì `@tên` đi như chữ thường (ảnh vẫn được gửi kèm).
+  - `start_image` / `start_end_image`: `@tên` trỏ chính ảnh khung (ảnh đầu / ảnh cuối) có `name` đó, vd
+    `"@luna quay lại nhìn @cua_so"` với 2 ảnh `luna`, `cua_so`. Trước 6.0.8 hai mode này không gắn tag.
+    Khi ảnh cuối bị bỏ vì thời lượng vượt khoảng cho phép (Omni Flash 1.2 trên 10 giây), tag trỏ ảnh cuối thành chữ thường.
+  - `components` + `reference_video` (sửa video Omni Flash): `@tên` trỏ ảnh thành phần đi kèm, và `@Tên` nhân vật thư viện
+    (ở luồng này nhân vật luôn đi dạng ảnh). Trước 6.0.8 luồng này không gắn tag. Video nguồn không có tag.
+  - `text_to_video`: không có ảnh nên không có tag ảnh.
+  - Không cần đổi gì ở request cũ: request không có `name` hoặc không có `@` chạy y như trước.
+  - `{"path": ...}`: tên `@` là tên của chính file (bỏ đuôi), `name` bị bỏ qua.
 - Tên file được làm sạch (bỏ thành phần thư mục và ký tự không hợp lệ) trước khi dùng.
 - **Tag không khớp** được giữ nguyên là văn bản — không gây lỗi.
 - **Không gửi `name`**: ảnh vẫn dùng như tham chiếu theo vị trí như trước (tương thích ngược).
@@ -1291,6 +1338,51 @@ app. `use_characters: false` bỏ qua nhân vật cho task đó kể cả khi c�
 ```
 (Mới nhất trước, tối đa 50.)
 
+### GET `/api/accounts` (= `/v1/accounts`) → `200`
+Tài khoản webhook **đang chọn được** ở từng nền tảng và số việc chạy cùng lúc - để client tự tính số luồng gửi.
+Có từ bản 6.0.4. Mỗi nền tảng tách theo `type` (`image` / `video`) vì cột Ảnh / Video của tài khoản bật tắt riêng.
+
+```json
+{
+  "object": "list",
+  "threads_per_account": 5,
+  "tasks_running": 3,
+  "tasks_pending": 0,
+  "data": [
+    {
+      "provider": "flow", "owned_by": "google-flow", "type": "video", "endpoint": "/api/video/generate",
+      "accounts": 2, "threads_per_account": 5, "max_concurrent": 10, "running": 0,
+      "list": [
+        {"account": "a@gmail.com", "usable": true, "tier": "ULTRA"},
+        {"account": "b@gmail.com", "usable": true, "tier": "PRO"},
+        {"account": "c@gmail.com", "usable": false, "reason": "token_expired", "tier": "PRO"}
+      ]
+    },
+    {
+      "provider": "vids", "owned_by": "google-vids", "type": "video", "endpoint": "/api/video/generate",
+      "accounts": 1, "threads_per_account": 5, "max_concurrent": 5, "running": 2,
+      "list": [{"account": "a@gmail.com", "usable": true, "seconds_left": 480, "running": 2}]
+    }
+  ]
+}
+```
+- `accounts` = số tài khoản dùng được ngay lúc gọi; `max_concurrent` = `accounts` × `threads_per_account` - đúng
+  trần mà G-Labs áp cho nền tảng đó. Gửi quá số này không lỗi, việc thừa nằm chờ trong hàng của G-Labs.
+- `threads_per_account` ở gốc là hệ số chung của webhook (máy chủ cấp cho gói MAX; `0` = chưa nhận được cấu hình).
+  Dreamina và Grok có số riêng nên luôn đọc số trong từng nhóm.
+- `owned_by` trùng trường cùng tên ở `/v1/models`: ghép model với nhóm tài khoản bằng `owned_by` + `type`.
+- `reason` khi `usable: false`: `disabled` (tắt công tắc), `image_off` / `video_off` (bỏ tích cột), `token_expired`,
+  `expired` (hết phiên đăng nhập), `quota` (hết lượt / giây / credit), `limited` (Grok đang nghỉ giới hạn, kèm
+  `limited_until`), `no_access` (tài khoản chưa được cấp tính năng / gói không có model), `not_connected` (Grok chế độ extension: extension chưa kết nối).
+- Trường thêm theo nền tảng: `tier` (Flow), `runs_left` (Pics; vắng = chưa đọc), `seconds_left` (Vids), `plan`
+  (GPT Image), `running` (số việc webhook đang chạy trên tài khoản đó), `mode` (Grok: `accounts` / `extension`).
+- **Không đệm**: mỗi lần gọi tính lại từ file tài khoản và trạng thái đang chạy của app, nên tài khoản hết hạn, bị
+  tắt, hết quota hay vừa thêm mới có mặt ngay ở lần gọi kế. API không đẩy thông báo: client gọi lại trước mỗi đợt
+  gửi (hoặc mỗi 30-60 giây khi đang chạy dài) rồi chỉnh số luồng theo `max_concurrent`.
+- Hạn mức ngày của Flow chỉ lộ ra khi Google từ chối; tài khoản vừa hết hạn mức biến mất khỏi danh sách dùng được
+  khi app bỏ tích cột của nó (công tắc "Tự động tắt tài khoản hết giới hạn").
+- Upscale trên máy không dùng tài khoản: `accounts: 0`, `max_concurrent: 1`.
+
 ### GET `/api/models` (= `/v1/models`) → `200`
 Mọi model webhook chạy - Flow ảnh / video, Google Pics, Google Vids, Meta Muse, Grok, Meta AI, GPT Image,
 Dreamina, upscale trên máy - theo **dạng "list models" của OpenAI**: client OpenAI đọc được ngay, còn client
@@ -1322,7 +1414,8 @@ cấp chưa có cấu hình (hoặc gói chưa mở) thì vắng mặt, không �
 - Giới hạn (chỉ có khi áp dụng): `modes`, `aspect_ratios`, `resolutions`, `durations` (các giá trị
   `video_length` được nhận) hoặc `duration_range` ([ngắn nhất, dài nhất]), `component_durations` (Flow
   `components`), `max_reference_images`, `max_frames`, `end_frame` (nhận khung cuối), `counts`, `qualities`,
-  `upscale`, `keep`, `scale_range`, `reference_video_max_seconds`.
+  `upscale`, `keep`, `scale_range`, `reference_video_max_seconds`, `thinking_levels` + `default_thinking_level`
+  (model ảnh Flow nhận trường `thinking_level`).
 - `reference_binding`: `tag` = ảnh gắn theo `@tên` (§6.1), `position` = theo thứ tự gửi, `named` = các trường
   có tên của Meta AI (§6.2).
 - `requires`: yêu cầu gói, vd `{"model": "ULTRA"}`, `{"4K": "ULTRA"}`, `{"durations": {"ULTRA": [4, 6], "paid": [11, 12]}}`.
@@ -1436,7 +1529,8 @@ Lưu ý riêng của app này:
   nên KHÔNG tự thử lại, không chuyển tài khoản khác), `429 PICS_QUOTA_EXHAUSTED`, `429 RATE_LIMITED`, `400 CONTENT_POLICY`,
   `400 BAD_REQUEST`, `502 UPSTREAM`, `502 NO_OUTPUT`; máy chủ webhook bị tắt → `503 SERVER_STOPPED`.
 - **Meta Muse** (`meta_muse`, cả ảnh lẫn video): request bị từ chối → `400` `INVALID_MODE` /
-  `MISSING_REFERENCE` / `TOO_MANY_REFERENCES` (quá trần máy chủ - hiện 14 với ảnh, 7 với video) /
+  `MISSING_REFERENCE` / `TOO_MANY_REFERENCES` (quá trần máy chủ - hiện 10 với ảnh, 14 với video) /
+  `INVALID_REFERENCE` / `REFERENCE_TOO_LARGE` / `INVALID_FIELD` (`reference_videos`, §5.2) /
   `INVALID_ASPECT_RATIO` / `INVALID_COUNT` / `INVALID_VIDEO_LENGTH`; chưa nhận được config máy chủ →
   `503 MUSE_CONFIG`; gói thấp → `403 PLAN_REQUIRED`; không có tài khoản Muse đang bật còn hạn mức →
   `503 NO_MUSE_ACCOUNT`; mọi tài khoản bận suốt 15 phút → `503 NO_FREE_SLOT`; mọi tài khoản đã thử
@@ -1453,6 +1547,9 @@ Lưu ý riêng của app này:
   `503 NO_DREAMINA_ACCOUNT`; máy chủ chưa cấp trần luồng → `503 RUNTIME_CONFIG`; mọi tài khoản bận
   suốt 15 phút → `503 NO_FREE_SLOT`; mọi tài khoản đã thử đều lỗi → `502 ALL_ACCOUNTS_FAILED`; việc tự
   lỗi → `401 DREAMINA_COOKIE_EXPIRED`, `429 DREAMINA_CREDIT` (không đủ credit), `503 DREAMINA_CONFIG`,
+  `403 DREAMINA_PLAN` (không tài khoản nào đủ gói cho model này - tài khoản miễn phí chỉ có vài model),
+  `409 DREAMINA_NO_UNLIMITED` (ô Ưu tiên lượt Unlimited đang bật mà không tài khoản nào có khuyến mãi cho
+  thiết lập này - không tốn credit),
   `502 DREAMINA_FAILED` (Dreamina tạo hỏng - không tự gửi lại), `400 CONTENT_REJECTED` (Dreamina từ
   chối nội dung - ảnh tham chiếu hoặc prompt - thường là mặt người thật hoặc nội dung bị cấm; không tự
   thử lại); máy chủ webhook bị tắt →
@@ -1615,6 +1712,10 @@ curl -X POST http://127.0.0.1:8765/api/video/generate -H "Content-Type: applicat
 # --- Meta Muse: văn bản → ảnh (16:9, 2 ảnh) ---
 curl -X POST http://127.0.0.1:8765/api/image/generate -H "Content-Type: application/json" -H "X-API-Key: YOUR_API_KEY" \
   -d '{"prompt":"a red fox in the snow","model":"meta_muse","aspect_ratio":"16:9","count":2}'
+
+# --- Meta Muse: thành phần → video (1 video + 1 ảnh tham chiếu, 6 giây) ---
+curl -X POST http://127.0.0.1:8765/api/video/generate -H "Content-Type: application/json" -H "X-API-Key: YOUR_API_KEY" \
+  -d '{"prompt":"the old man from the image slices peppers in the kitchen from the video","model":"meta_muse","aspect_ratio":"16:9","video_length":6,"reference_videos":[{"path":"D:/clips/kitchen.mp4"}],"reference_images":[{"path":"D:/refs/old_man.jpg"}]}'
 
 # --- Meta Muse: ảnh → video (khung hình đầu, 8 giây, 9:16) ---
 curl -X POST http://127.0.0.1:8765/api/video/generate -H "Content-Type: application/json" -H "X-API-Key: YOUR_API_KEY" \
