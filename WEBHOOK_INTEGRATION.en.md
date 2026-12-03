@@ -197,6 +197,7 @@ handled, so browser-based clients work.
 | `GET`  | `/api/result/{task_id}` | ✅ | Get result (only once `completed`) |
 | `GET`  | `/api/files/{filename}` | ❌ | Download a generated output file |
 | `GET`  | `/api/tasks` | ✅ | List the 50 most recent tasks |
+| `GET`  | `/api/accounts` | ✅ | **Usable accounts + thread capacity of every provider** (also `/v1/accounts`, since 6.0.4) - see §7 |
 | `GET`  | `/api/models` | ✅ | **Model catalogue of every page** in the OpenAI format (also `/v1/models`, `/v1/models/{id}`) - see §7 |
 | `POST` | `/api/stop` | ✅ | **Stop** every pending / running task — or one: `/api/stop/{task_id}` or body `{"task_id": "..."}`. Needs the API key only (no MAX check), so a client can always cancel. |
 | `POST` | `/v1/images/generations` | ✅ | **OpenAI-compatible** image generation (waits, returns `url` / `b64_json`) - see §12 |
@@ -337,8 +338,9 @@ request is the usual way to hit it.
 | `aspect_ratio` | string | ❌ | `1:1` | One of `1:1`, `3:4`, `4:3`, `9:16`, `16:9`. Unknown → `1:1`. |
 | `reference_images` | array | ❌ | `[]` | Up to **10** base64 images (see §6). Each image may include a `name` to bind it via `@name` in the prompt (§6.1). |
 | `upscale` | array | ❌ | `[]` | Any of `"2K"`, `"4K"`. **4K requires an ULTRA account** and a model that supports upscaling. Invalid values are dropped. |
+| `thinking_level` | string | ❌ | `high` | Thinking level of **Nano Banana 2.1** (`nano_banana_2`): `low`, `medium`, `high` - the same control as Thinking level on the Flow Image page. Missing or invalid → `high`. Flow describes the three levels as "Quick and efficient" / "Balanced depth" / "Extra thorough". Other models ignore this field; a model that takes it lists `thinking_levels` in `GET /v1/models` (§5.7). Available from 6.0.3 (older builds send no level, so Google applies its own default). |
 | `use_characters` | bool | ❌ | (app switch) | Use (`true`) or ignore (`false`) the **character library** for **this task only** - the app's global Characters switch is not changed and other tasks / app runs are not affected. Omitted or `null` → follows the switch (the behaviour before this field existed). Exception: `nano_pics` and `meta_muse` use characters **only with an explicit `true`** - the switch alone does not apply to them (§6.3). Not a boolean → `400 INVALID_FIELD`. |
-| `auto_fix_prompt` | bool | ❌ | `true` | When the server blocks the request because of the **prompt** (celebrity, sensitive content, minor, copyright...), the app asks an LLM to rewrite it and runs again, at most 2 times, while the task stays `running` (Flow models only; needs PLUS+ and Settings → LLM assistant turned on). Blocked **reference / input images** are never rewritten. `false` → fail right away with the original 400 (for clients that rewrite prompts themselves). A rewritten task adds `prompt_rewrites`, `original_prompt`, `final_prompt` to `/api/status` and `/api/result` (`prompt` stays what you sent). Not a boolean → `400 INVALID_FIELD`. |
+| `auto_fix_prompt` | bool | ❌ | `true` | When the server blocks the request because of the **prompt** (celebrity, sensitive content, minor, copyright...), the app asks an LLM to rewrite it and runs again, at most 2 times, while the task stays `running` (Flow models; **from version 6.0.8** also Google Vids `omni_vids`, Google Pics `nano_pics`, Meta Muse `meta_muse`, Dreamina `dreamina` and OpenAI `POST /api/openai/generate` - these services only report a generic refusal, not whether the prompt or an image caused it, so the app still tries a prompt rewrite and, if an image was the cause, the task ends `failed` as before after 2 tries; needs PLUS+ and Settings → LLM assistant turned on). Blocked **reference / input images** are never rewritten. `false` → fail right away with the original 400 (for clients that rewrite prompts themselves). A rewritten task adds `prompt_rewrites`, `original_prompt`, `final_prompt` to `/api/status` and `/api/result` (`prompt` stays what you sent). Not a boolean → `400 INVALID_FIELD`. |
 
 ```json
 {
@@ -432,7 +434,7 @@ Google Pics example — image to image, 16:9, keep 2 images:
 >   `i2i`). Omitted → `image_to_image` when `reference_images` are sent, else `text_to_image`.
 >   Anything else → `400 INVALID_MODE`; `image_to_image` without an image →
 >   `400 MISSING_REFERENCE`; `text_to_image` ignores any image sent.
-> - `reference_images`: **1–14** images (base64 or `path`, §6), positional - Meta Muse has **no
+> - `reference_images`: **1–10** images (server cap; the Muse image tool takes at most 10 images per call; base64 or `path`, §6), positional - Meta Muse has **no
 >   `@tag`** binding, `name` / `category` are ignored. More than the server limit (14) →
 >   `400 TOO_MANY_REFERENCES` (never silently dropped).
 > - **Library characters**: same rule as Google Pics above (Meta Muse page match, free slots only,
@@ -523,7 +525,7 @@ Dreamina example - reference image with `@tag`:
 | `video_length` | int | ❌ | (model default) | Clip length in seconds. Veo: `4`/`6`/`8`; Omni Flash: `4`/`6`/`8`/`10`; Omni Flash 1.2: `3`–`15` (`11`–`15` need a paid Google AI plan; `start_end_image` over 10s uses the start frame only, like the Flow web). Veo `components` mode runs `8` only (other values → 8s). Unsupported values → default (8s). **Veo `4`/`6` require an ULTRA account** (Omni Flash doesn't); with no ULTRA account (Veo `4`/`6`) or no paid account (Omni Flash 1.2 `11`–`15`) the default 8s is used. The edit flow (`reference_video`) ignores this — length follows the source clip. |
 | `remove_logo` | bool | ❌ | (Flow Video page switch) | Remove the logo from videos made on **Pro/Free** accounts: the "Veo" text (Veo) or the ✦ mark (Omni Flash), at 720p and 1080p (360p / 4K are left as is). `true` removes, `false` keeps; omitted → follows the Flow Video page's "Show Veo / Gemini logo" switch (off = remove) **and** the master "Auto-remove logo on download" switch (Remove video logo tab; off = keep). An explicit `true` removes even when the master switch is off. **ULTRA** accounts: when omitted, Google turns the logo off at the source per that switch (no extra processing); with `true` the app still checks and removes the logo if the video has one. Wrong type → `400 INVALID_FIELD`. Logo removal runs one video at a time (adds ~1–4 s per video). |
 | `use_characters` | bool | ❌ | (app switch) | Use / ignore the **character library** for this task only (Veo, Omni Flash, `omni_vids`, `meta_muse`, `dreamina`) - see §5.1 and §6.3. Dreamina follows the app switch when the field is omitted (no explicit `true` needed, unlike `meta_muse`); `false` turns it off for the task. Not a boolean → `400 INVALID_FIELD`. |
-| `auto_fix_prompt` | bool | ❌ | `true` | When the server blocks the request because of the **prompt** (celebrity, sensitive content, minor, copyright...), the app asks an LLM to rewrite it and runs again, at most 2 times, while the task stays `running` (Flow models only; needs PLUS+ and Settings → LLM assistant turned on). Blocked **reference / input images** are never rewritten. `false` → fail right away with the original 400 (for clients that rewrite prompts themselves). A rewritten task adds `prompt_rewrites`, `original_prompt`, `final_prompt` to `/api/status` and `/api/result` (`prompt` stays what you sent). Not a boolean → `400 INVALID_FIELD`. |
+| `auto_fix_prompt` | bool | ❌ | `true` | When the server blocks the request because of the **prompt** (celebrity, sensitive content, minor, copyright...), the app asks an LLM to rewrite it and runs again, at most 2 times, while the task stays `running` (Flow models; **from version 6.0.8** also Google Vids `omni_vids`, Google Pics `nano_pics`, Meta Muse `meta_muse`, Dreamina `dreamina` and OpenAI `POST /api/openai/generate` - these services only report a generic refusal, not whether the prompt or an image caused it, so the app still tries a prompt rewrite and, if an image was the cause, the task ends `failed` as before after 2 tries; needs PLUS+ and Settings → LLM assistant turned on). Blocked **reference / input images** are never rewritten. `false` → fail right away with the original 400 (for clients that rewrite prompts themselves). A rewritten task adds `prompt_rewrites`, `original_prompt`, `final_prompt` to `/api/status` and `/api/result` (`prompt` stays what you sent). Not a boolean → `400 INVALID_FIELD`. |
 
 ```json
 {
@@ -688,20 +690,31 @@ Google Vids example — upscale the clip of a completed task:
 > an AI agent: the prompt is sent as written, and the options below become words in the request.
 > - `mode` (case-insensitive): `text_to_video` or `image_to_video` (aliases `t2v` / `i2v`;
 >   `start_image` is accepted as `image_to_video`). Omitted → `image_to_video` when
->   `reference_images` are sent, else `text_to_video`. Anything else → `400 INVALID_MODE`;
->   `image_to_video` without an image → `400 MISSING_REFERENCE`; `text_to_video` ignores any image
->   sent.
-> - `reference_images` (`image_to_video`): **1** image = the first frame; **2 or more** images =
->   references (characters / objects / setting), up to the server cap (today **7**). Positional, no
->   `@tag`. Over the cap → `400 TOO_MANY_REFERENCES`.
+>   `reference_images` / `reference_videos` are sent, else `text_to_video`. Anything else →
+>   `400 INVALID_MODE`; `image_to_video` with neither an image nor a video → `400 MISSING_REFERENCE`;
+>   `text_to_video` ignores any image / video sent. This is the **Components → Video** tab of the Meta
+>   Muse page.
+> - `reference_images` (`image_to_video`): **exactly 1** image and no video = the first frame; **2 or
+>   more** components (or any video) = references (characters / objects / setting). Positional, no `@tag`.
+> - `reference_videos` (`image_to_video`, since 6.0.4): a list of **video
+>   components**, each entry shaped like a `reference_images` entry (`{"path": ...}` or
+>   `{"data": "data:video/mp4;base64,...", "name": ...}` or a bare base64 string). `reference_video`
+>   (one video) is accepted too. Formats follow the server list (today `.mp4`), up to **11.5 MB** per
+>   video and about **11.5 MB** of video per request (measured 29 Nov 2026: 11.3 MB goes through, larger
+>   ones make the Muse server drop the connection). **Muse does not transform the source video**: the
+>   agent takes still frames from it as image references and generates a new video - the original
+>   motion and sound are not kept, so describe the motion in the prompt. Videos are sent before images.
+>   Errors: wrong format → `400 INVALID_REFERENCE`; too large → `400 REFERENCE_TOO_LARGE`; sent to
+>   `/api/image/generate` or not enabled by the server → `400 INVALID_FIELD`.
+> - Images + videos together are capped by the server (today **14**); over the cap →
+>   `400 TOO_MANY_REFERENCES`.
 > - `aspect_ratio`: one of the server list - today `16:9, 9:16, 1:1, 4:3, 3:4, 21:9`. Default
 >   `16:9`. Anything else → `400 INVALID_ASPECT_RATIO`.
 > - `count`: videos per prompt, `1` or `2` (default `1`). Anything else → `400 INVALID_COUNT`.
 > - `video_length` (optional): an integer number of seconds, **1–60**; it is added to the request
 >   as `"N second video."`. The length can also simply be written in the prompt
 >   (`"an 8 second video ..."`). Not an integer or out of range → `400 INVALID_VIDEO_LENGTH`.
-> - Not supported for `meta_muse`: `resolution`, `voice`, `reference_video`, `remove_logo`,
->   `upscale` (ignored).
+> - Not supported for `meta_muse`: `resolution`, `voice`, `remove_logo`, `upscale` (ignored).
 > - **Accounts / quota:** same as the image side (§5.1 Meta Muse note): enabled Muse accounts with
 >   quota left, round-robin, the server's per-account job cap (today 5), failover to the next
 >   untried account, waits up to 15 min for a free slot.
@@ -719,6 +732,19 @@ Meta Muse example - image to video (first frame, 8 s, 9:16):
   "aspect_ratio": "9:16",
   "video_length": 8,
   "reference_images": ["data:image/png;base64,..."]
+}
+```
+
+Meta Muse example - components to video (1 video + 1 image as references, 6 s):
+
+```json
+{
+  "prompt": "the old man from the image slices peppers in the kitchen from the video, the dog sits next to him",
+  "model": "meta_muse",
+  "aspect_ratio": "16:9",
+  "video_length": 6,
+  "reference_videos": [{"path": "D:/clips/kitchen.mp4"}],
+  "reference_images": [{"path": "D:/refs/old_man.jpg"}]
 }
 ```
 
@@ -749,6 +775,21 @@ Meta Muse example - image to video (first frame, 8 s, 9:16):
 >   `num_videos` = `count`.
 > - A generation Dreamina accepted then failed → `502 DREAMINA_FAILED`, **not** re-sent (it may have
 >   been charged).
+> - **Prompt length:** Dreamina takes at most 7000 characters; longer → `400 PROMPT_TOO_LONG` (nothing is sent).
+> - **Account plan (since 6.0.5):** free Dreamina accounts only get a few models (currently Seedream 5.0 Flash
+>   for images, Seedance 1.0 Fast for video); the app skips accounts whose plan cannot use the task's model. No
+>   account with a sufficient plan → `403 DREAMINA_PLAN`. `GET /v1/models` tells per model: `dreamina.free`
+>   (usable by free accounts), `dreamina.accounts` (enabled accounts that can use it), `dreamina.unlimited` (the
+>   levels currently on an Unlimited offer, e.g. `["720p"]`), `dreamina.unlimited_only` (the Unlimited switch is
+>   on); `dreamina.plan_checked: false` means the app has not finished checking, the first three are `null` -
+>   call again in a few seconds. `GET /api/accounts` gives each Dreamina account's `plan` (`free` / `standard` /
+>   `artisan` / `maestro`).
+> - **Unlimited (since 6.0.5):** the Webhook shares the **Prefer Unlimited runs** switch of the Dreamina
+>   page, for images and videos alike; there is no request parameter. While it is on, a task only runs on
+>   the Unlimited (0-credit) offer Dreamina currently gives the account, which depends on model /
+>   resolution / quality / length. An account without the offer is skipped for the next one; when no
+>   account has it → `409 DREAMINA_NO_UNLIMITED`, nothing is sent and no credits are used. Each account
+>   runs one Unlimited generation at a time, so tasks queue up.
 > - **Result:** `results` = the MP4 videos; `meta`: `mode` (`vid_t2v` / `vid_frames` / `vid_omni`),
 >   `model`, `aspect_ratio`, `resolution`, `video_length`, `count`, `account`, `partial`.
 
@@ -1177,9 +1218,9 @@ Constraints:
 - Decoded base64 under ~100 bytes is skipped (treated as invalid). A missing `path`,
   by contrast, **fails the task** — a typo shouldn't silently produce a render with
   one reference missing.
-- Per-endpoint maximum count: **image = 10** (**Google Pics = 14**, **Meta Muse = 14**), **grok** = `i2i` 5 /
+- Per-endpoint maximum count: **image = 10** (**Google Pics = 14**, **Meta Muse = 10**), **grok** = `i2i` 5 /
   `i2v` 14 / `i2v` with `first_frame: true` 3, **openai = 15** (the server model's cap), **Dreamina** = the model's cap,
-  **video = 3** (**Omni Flash = 7** - only `components` uses more than 2; **Google Vids = 3**; **Meta Muse = 7** (server cap): 1 = first frame, 2+ = references).
+  **video = 3** (**Omni Flash = 7** - only `components` uses more than 2; **Google Vids = 3**; **Meta Muse = 14** (server cap, `reference_videos` included): exactly 1 image = first frame, 2+ or any video = references).
   Extra entries beyond the max are dropped silently **only** for Flow image / video and Google Vids.
   Google Pics, Meta Muse, Grok, OpenAI and Dreamina reject them with `400 TOO_MANY_REFERENCES`.
 - **Why `path` is worth using:** base64 inflates the payload by ~4/3 and every request
@@ -1199,6 +1240,17 @@ API matches what you'd get creating directly in the app).
 - **Effect**: binds that specific image to that noun's position in the sentence (Flow
   "Mode-2" structured prompt) instead of passing all images as anonymous generic refs.
 - **Scope**: works for **image (Flow)**, **video (Veo)** and **Google Vids `components`** (`omni_vids`, where a library character's name is a valid tag too), **Dreamina** (`dreamina`: reference images and Omni - a tag points to an image, video or audio by its `name`, or a library character by name); **Grok**, **OpenAI (GPT Image)**, **Google Pics** and **Meta Muse** (`meta_muse`) do **not** support `@tag` (their refs are positional).
+- **Flow video (Veo / Omni Flash) - from version 6.0.8** image `@tag`s work in **every mode that has images**, exactly as the Flow web sends them:
+  - `components`: `@name` points to the ingredient image with that `name`. Before 6.0.8 an image tag was only bound when the
+    prompt also tagged at least one library character; with image tags alone, `@name` went out as plain text (the image was still attached).
+  - `start_image` / `start_end_image`: `@name` points to the frame image itself (start / end frame) with that `name`, e.g.
+    `"@luna turns to look at the @window"` with two images `luna`, `window`. Before 6.0.8 these two modes did not bind tags.
+    When the end frame is dropped because the duration is out of range (Omni Flash 1.2 over 10 seconds), a tag pointing to it stays plain text.
+  - `components` + `reference_video` (Omni Flash edit-video): `@name` points to the accompanying ingredient images, and `@Name` to a
+    library character (in this flow a character always goes as a picture). Before 6.0.8 this flow did not bind tags. The source video has no tag.
+  - `text_to_video`: no images, so no image tags.
+  - Existing requests need no change: a request without `name` or without `@` runs exactly as before.
+  - `{"path": ...}`: the `@` name is the file's own name (without extension), `name` is ignored.
 - Filenames are sanitized (directory components and illegal characters stripped) first.
 - **Unmatched tags** stay as literal text — they never cause an error.
 - **No `name`**: the image is still used as a positional reference as before (backward compatible).
@@ -1317,6 +1369,53 @@ the switch is on. The choice applies to that task only.
 ```
 (Newest first, max 50.)
 
+### GET `/api/accounts` (= `/v1/accounts`) → `200`
+The accounts the webhook **can pick right now** on every provider and how many jobs run at once - so a client can
+size its own concurrency. Available since 6.0.4. Each provider is split by `type` (`image` / `video`) because an account's
+Image / Video columns are switched separately.
+
+```json
+{
+  "object": "list",
+  "threads_per_account": 5,
+  "tasks_running": 3,
+  "tasks_pending": 0,
+  "data": [
+    {
+      "provider": "flow", "owned_by": "google-flow", "type": "video", "endpoint": "/api/video/generate",
+      "accounts": 2, "threads_per_account": 5, "max_concurrent": 10, "running": 0,
+      "list": [
+        {"account": "a@gmail.com", "usable": true, "tier": "ULTRA"},
+        {"account": "b@gmail.com", "usable": true, "tier": "PRO"},
+        {"account": "c@gmail.com", "usable": false, "reason": "token_expired", "tier": "PRO"}
+      ]
+    },
+    {
+      "provider": "vids", "owned_by": "google-vids", "type": "video", "endpoint": "/api/video/generate",
+      "accounts": 1, "threads_per_account": 5, "max_concurrent": 5, "running": 2,
+      "list": [{"account": "a@gmail.com", "usable": true, "seconds_left": 480, "running": 2}]
+    }
+  ]
+}
+```
+- `accounts` = usable accounts at call time; `max_concurrent` = `accounts` × `threads_per_account` - the exact cap
+  G-Labs applies to that provider. Sending more is not an error, the extra jobs wait in the G-Labs queue.
+- The top-level `threads_per_account` is the webhook-wide factor (server-provided, MAX plan; `0` = config not
+  received). Dreamina and Grok have their own figure, so always read the one inside each group.
+- `owned_by` matches the field of the same name in `/v1/models`: join a model to its account group with
+  `owned_by` + `type`.
+- `reason` when `usable: false`: `disabled` (switched off), `image_off` / `video_off` (column unticked),
+  `token_expired`, `expired` (session ended), `quota` (runs / seconds / credit used up), `limited` (Grok resting
+  after a limit, with `limited_until`), `no_access` (feature not granted / plan lacks the model), `not_connected` (Grok in extension mode: the extension is not connected).
+- Extra fields per provider: `tier` (Flow), `runs_left` (Pics; absent = never read), `seconds_left` (Vids), `plan`
+  (GPT Image), `running` (webhook jobs running on that account), `mode` (Grok: `accounts` / `extension`).
+- **No cache**: every call is computed from the account files and the app's live run state, so an account that
+  expired, was switched off, ran out of quota or was just added shows up on the next call. Nothing is pushed:
+  call it again before each batch (or every 30-60 s during a long run) and follow `max_concurrent`.
+- Flow's daily quota is only known once Google refuses; such an account leaves the usable list when the app
+  unticks its column (the "auto-disable accounts that hit their limit" switch).
+- Local upscale uses no account: `accounts: 0`, `max_concurrent: 1`.
+
 ### GET `/api/models` (= `/v1/models`) → `200`
 Every model the webhook runs - Flow image / video, Google Pics, Google Vids, Meta Muse, Grok, Meta AI,
 GPT Image, Dreamina, local upscalers - in the **OpenAI "list models" format**, so an OpenAI client reads it
@@ -1348,7 +1447,8 @@ absent rather than guessed. Auth: `X-API-Key`, or `Authorization: Bearer <key>` 
 - Limits (present only when they apply): `modes`, `aspect_ratios`, `resolutions`, `durations` (allowed
   `video_length` values) or `duration_range` ([shortest, longest]), `component_durations` (Flow `components`),
   `max_reference_images`, `max_frames`, `end_frame` (takes an end frame), `counts`, `qualities`, `upscale`,
-  `keep`, `scale_range`, `reference_video_max_seconds`.
+  `keep`, `scale_range`, `reference_video_max_seconds`, `thinking_levels` + `default_thinking_level` (Flow image models
+  that take the `thinking_level` field).
 - `reference_binding`: `tag` = images bind by `@name` (§6.1), `position` = in the order sent, `named` = the
   Meta AI named fields (§6.2).
 - `requires`: plan needs, e.g. `{"model": "ULTRA"}`, `{"4K": "ULTRA"}`, `{"durations": {"ULTRA": [4, 6], "paid": [11, 12]}}`.
@@ -1463,7 +1563,8 @@ Notes specific to this app:
   `429 PICS_QUOTA_EXHAUSTED`, `429 RATE_LIMITED`, `400 CONTENT_POLICY`, `400 BAD_REQUEST`,
   `502 UPSTREAM`, `502 NO_OUTPUT`; the webhook server stopped → `503 SERVER_STOPPED`.
 - **Meta Muse** (`meta_muse`, image and video): request rejected → `400` `INVALID_MODE` /
-  `MISSING_REFERENCE` / `TOO_MANY_REFERENCES` (over the server caps - today 14 for images, 7 for video) /
+  `MISSING_REFERENCE` / `TOO_MANY_REFERENCES` (over the server caps - today 10 for images, 14 for video) /
+  `INVALID_REFERENCE` / `REFERENCE_TOO_LARGE` / `INVALID_FIELD` (`reference_videos`, §5.2) /
   `INVALID_ASPECT_RATIO` / `INVALID_COUNT` / `INVALID_VIDEO_LENGTH`; server config not received →
   `503 MUSE_CONFIG`; plan too low → `403 PLAN_REQUIRED`; no enabled Muse account with quota left →
   `503 NO_MUSE_ACCOUNT`; all accounts busy for 15 min → `503 NO_FREE_SLOT`; every account tried
@@ -1481,7 +1582,10 @@ Notes specific to this app:
   `503 NO_DREAMINA_ACCOUNT`; thread cap not received from the server → `503 RUNTIME_CONFIG`; every
   account busy for 15 minutes → `503 NO_FREE_SLOT`; every account tried failed →
   `502 ALL_ACCOUNTS_FAILED`; the job itself failed → `401 DREAMINA_COOKIE_EXPIRED`,
-  `429 DREAMINA_CREDIT` (not enough credit), `503 DREAMINA_CONFIG`, `502 DREAMINA_FAILED` (Dreamina's
+  `429 DREAMINA_CREDIT` (not enough credit), `503 DREAMINA_CONFIG`, `403 DREAMINA_PLAN` (no account's plan can
+  use this model - free accounts only get a few models), `409 DREAMINA_NO_UNLIMITED` (Prefer
+  Unlimited runs is on and no account has the offer for these settings - no credits used),
+  `502 DREAMINA_FAILED` (Dreamina's
   generation failed - not re-sent), `400 CONTENT_REJECTED` (Dreamina refused the content - reference
   images or prompt - often a real person's face or banned content; not retried); webhook server
   stopped → `503 SERVER_STOPPED`.
@@ -1645,6 +1749,10 @@ curl -X POST http://127.0.0.1:8765/api/video/generate -H "Content-Type: applicat
 # --- Meta Muse: text → image (16:9, 2 images) ---
 curl -X POST http://127.0.0.1:8765/api/image/generate -H "Content-Type: application/json" -H "X-API-Key: YOUR_API_KEY" \
   -d '{"prompt":"a red fox in the snow","model":"meta_muse","aspect_ratio":"16:9","count":2}'
+
+# --- Meta Muse: components → video (1 video + 1 image as references, 6 s) ---
+curl -X POST http://127.0.0.1:8765/api/video/generate -H "Content-Type: application/json" -H "X-API-Key: YOUR_API_KEY" \
+  -d '{"prompt":"the old man from the image slices peppers in the kitchen from the video","model":"meta_muse","aspect_ratio":"16:9","video_length":6,"reference_videos":[{"path":"D:/clips/kitchen.mp4"}],"reference_images":[{"path":"D:/refs/old_man.jpg"}]}'
 
 # --- Meta Muse: image → video (first frame, 8 s, 9:16) ---
 curl -X POST http://127.0.0.1:8765/api/video/generate -H "Content-Type: application/json" -H "X-API-Key: YOUR_API_KEY" \
