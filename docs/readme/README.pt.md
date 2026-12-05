@@ -1,6 +1,6 @@
 <h1 align="center">G-Labs Studio</h1>
 
-<p align="center"><b>Um único app de desktop para gerar imagens &amp; vídeos em lote em todas as grandes IAs - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image 2, Meta Vibes, Meta Muse, Dreamina e Grok - além de ferramentas de vídeo, um workflow de nós e umMCP &amp; REST API.</b></p>
+<p align="center"><b>Um único app de desktop para gerar imagens &amp; vídeos em lote em todas as grandes IAs - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image, Meta Vibes, Meta Muse, Dreamina e Grok - além de ferramentas de vídeo, um workflow de nós e umMCP &amp; REST API.</b></p>
 
 <p align="center">
   <a href="README.en.md">English</a> ·
@@ -87,7 +87,7 @@ O app **se atualiza sozinho**: ele verifica o GitHub Releases ao iniciar e pode 
 2. **Conecte as contas das ferramentas que você vai usar** (**Configurações** → a aba de contas correspondente):
    - **Contas Flow** → Flow Imagem / Flow Vídeo
    - **Contas Google** → **Google Vids** e **Google Pics** (as duas páginas compartilham essas contas Google; cada conta é ativada separadamente para os vídeos do Vids e para as imagens do Pics)
-   - **Conta ChatGPT** → GPT Image 2
+   - **Conta ChatGPT** → GPT Image
    - **Conta Vibes** → Meta Vibes
    - **Conta Grok** → sem armazenamento de contas: esta aba orienta você a instalar a extensão de navegador **Auth Helper**, e então o Grok funciona pela sua aba `grok.com` com login feito no Chrome
 
@@ -102,7 +102,7 @@ Todo cabeçalho de página traz uma **barra de status** ao vivo - *Em execução
 
 ![G-Labs Studio](../screenshots/en/flow-image.webp)
 
-- **Todos os grandes geradores, um app** - Google Flow (imagem + vídeo), Google Vids, Google Pics, GPT Image 2, Meta Vibes, Meta Muse, Dreamina e Grok, cada um em sua própria página com os modelos e proporções que aquele provedor suporta.
+- **Todos os grandes geradores, um app** - Google Flow (imagem + vídeo), Google Vids, Google Pics, GPT Image, Meta Vibes, Meta Muse, Dreamina e Grok, cada um em sua própria página com os modelos e proporções que aquele provedor suporta.
 - **Feito para lotes** - cole uma lista de prompts (um por linha) ou importe `.txt`/Excel; cada prompt vira uma linha. Imagens de referência são combinadas automaticamente pelo nome do arquivo. Execute a lista inteira com o número de threads paralelas que você escolher.
 - **Adicione primeiro, execute quando estiver pronto** - as linhas vão para uma fila; **Run / Pause / Stop** são separados. Nada começa até você mandar, e o gerenciador de fila permite reordenar e inspecionar.
 - **Remoção automática do logo Gemini ✦** - imagens do Google Pics e vídeos do Google Vids são limpos logo após o download (ative **Mostrar logo Gemini** para mantê-lo). Arquivos sem o logo não são alterados.
@@ -111,7 +111,8 @@ Todo cabeçalho de página traz uma **barra de status** ao vivo - *Em execução
 - **Ferramentas de Vídeo** - edição de vídeo em linha do tempo, slideshows de imagens sincronizados com legendas, divisão de vídeo, extração de quadros e remoção de logo de vídeo, dentro do próprio app.
 - **Ampliar Imagem** na sua própria máquina e um**MCP & REST API** para automação.
 - **Resiliente** - os resultados são verificados e salvos automaticamente; as sessões são restauradas; linhas que falham são repetidas.
-- **Tema claro / escuro**, interface conforme o nível, e **15 idiomas**.
+- **Denúncia dentro do app** - o botão **Denunciar** em cada página de geração denuncia imagens ou vídeos gerados por IA com conteúdo inadequado, e **Relatar erro** na aba de logs envia os logs recentes para a equipe.
+- **Tema claro / escuro**, interface conforme o nível, e **16 idiomas**.
 
 ---
 
@@ -121,7 +122,7 @@ Todo cabeçalho de página traz uma **barra de status** ao vivo - *Em execução
 
 ![Flow Imagem](../screenshots/en/flow-image.webp)
 
-Gere imagens em lote com **Nano Banana Pro / 2 / 2 Lite**. Escolha o modelo, a proporção e a resolução (**1K / 2K / 4K** - 2K/4K usam o upscaler do modelo), defina quantas linhas rodam de uma vez e o atraso entre elas. Cole prompts (ou importe um arquivo), anexe imagens de referência por linha (solte uma pasta e elas se combinam automaticamente pelo nome do arquivo), e use `@name` para trazer um personagem. O botão **Mostrar logo Veo / Gemini** (desligado por padrão) é compartilhado com a página Flow Vídeo. **Run** envia a lista inteira para a fila.
+Gere imagens em lote com **Nano Banana Pro / 2 / 2 Lite**. Escolha o modelo, a proporção e a resolução (**1K / 2K / 4K** - 2K/4K usam o upscaler do modelo), defina quantas linhas rodam de uma vez e o atraso entre elas. Cole prompts (ou importe um arquivo), anexe imagens de referência por linha (solte uma pasta e elas se combinam automaticamente pelo nome do arquivo), e use `@name` para trazer um personagem. O botão **Mostrar logo Veo / Gemini** (desligado por padrão) é compartilhado com a página Flow Vídeo. **Run** envia a lista inteira para a fila. Há 14 proporções disponíveis, de 8:1 a 1:8 (incluindo 21:9, 3:2, 5:4, 4:5, 2:3).
 
 ### 🎬 Flow Vídeo - Veo &amp; Omni Flash
 
@@ -143,11 +144,11 @@ Duas abas: **Texto → Imagem** e **Imagem → Imagem** com **até 14 imagens de
 
 **Remoção automática do logo Gemini ✦:** as imagens do Pics baixadas têm a marca ✦ do canto inferior direito removida logo após o download, usando um mapa do logo medido especificamente para o Google Pics - a mistura do logo é revertida, então a textura original por baixo dele é restaurada em vez de borrada. Imagens em que nenhum logo é detectado ficam como estão. Para manter o logo, ative **Mostrar logo Gemini**.
 
-### ✨ GPT Image 2 - OpenAI
+### ✨ GPT Image - OpenAI
 
-![GPT Image 2](../screenshots/en/gpt-image.webp)
+![GPT Image](../screenshots/en/gpt-image.webp)
 
-Gere com o OpenAI **GPT Image 2** usando sua conta ChatGPT, com até 5 imagens de referência. Escolha a proporção (10 opções, incluindo 21:9, 4:5 e **custom** - onde você escreve a proporção no prompt), a qualidade, o modo de prompt, o nível de raciocínio e a busca na web.
+Gere com o OpenAI **GPT Image** usando sua conta ChatGPT, com até 5 imagens de referência. Escolha a proporção (10 opções, incluindo 21:9, 4:5 e **custom** - onde você escreve a proporção no prompt), a qualidade, o modo de prompt, o nível de raciocínio e a busca na web.
 
 ### 🎨 Meta Vibes
 
@@ -183,7 +184,7 @@ Monte um elenco reutilizável: uma imagem de referência, uma voz (uma das vozes
 
 ![Workflow](../screenshots/en/workflow.webp)
 
-Um canvas visual de nós. Clique com o botão direito no soquete de um nó e o menu oferece apenas os nós que se encaixam - escolha um e ele se conecta sozinho. Há nós para Flow Imagem, Flow Vídeo, Grok, Meta e GPT Image 2. Encadeie prompt → imagem → vídeo → **Extrair Quadro** → próximo vídeo, e use **Juntar vídeo** para unir dois clipes (corte cada ponta, escolha uma transição). Salve/carregue o grafo inteiro como um arquivo `.json` (formato: [`WORKFLOW_JSON_SPEC.md`](../../WORKFLOW_JSON_SPEC.md)); **Run Flow** o executa de ponta a ponta.
+Um canvas visual de nós. Clique com o botão direito no soquete de um nó e o menu oferece apenas os nós que se encaixam - escolha um e ele se conecta sozinho. Há nós para Flow Imagem, Flow Vídeo, Grok, Meta e GPT Image. Encadeie prompt → imagem → vídeo → **Extrair Quadro** → próximo vídeo, e use **Juntar vídeo** para unir dois clipes (corte cada ponta, escolha uma transição). Salve/carregue o grafo inteiro como um arquivo `.json` (formato: [`WORKFLOW_JSON_SPEC.md`](../../WORKFLOW_JSON_SPEC.md)); **Run Flow** o executa de ponta a ponta.
 
 ### 🎞 Ferramentas de Vídeo
 

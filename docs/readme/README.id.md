@@ -1,6 +1,6 @@
 <h1 align="center">G-Labs Studio</h1>
 
-<p align="center"><b>Satu aplikasi desktop untuk menghasilkan gambar &amp; video secara massal di seluruh AI besar - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image 2, Meta Vibes, Meta Muse, Dreamina, dan Grok - ditambah alat video, workflow node, dan MCP &amp; REST API.</b></p>
+<p align="center"><b>Satu aplikasi desktop untuk menghasilkan gambar &amp; video secara massal di seluruh AI besar - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image, Meta Vibes, Meta Muse, Dreamina, dan Grok - ditambah alat video, workflow node, dan MCP &amp; REST API.</b></p>
 
 <p align="center">
   <a href="README.en.md">English</a> ·
@@ -87,7 +87,7 @@ Aplikasi **memperbarui dirinya sendiri**: memeriksa GitHub Releases saat dibuka 
 2. **Hubungkan akun untuk alat yang akan Anda gunakan** (**Pengaturan** → tab akun yang sesuai):
    - **Akun Flow** → Flow Image / Flow Video
    - **Akun Google** → **Google Vids** dan **Google Pics** (kedua halaman berbagi akun Google ini; setiap akun diaktifkan terpisah untuk video Vids dan untuk gambar Pics)
-   - **Akun ChatGPT** → GPT Image 2
+   - **Akun ChatGPT** → GPT Image
    - **Akun Vibes** → Meta Vibes
    - **Akun Grok** → tanpa penyimpanan akun: tab ini memandu Anda memasang ekstensi browser **Auth Helper**, lalu Grok berjalan melalui tab `grok.com` tempat Anda sudah masuk di Chrome
 
@@ -102,7 +102,7 @@ Setiap kepala halaman membawa **bilah status** langsung - *Berjalan · Antre · 
 
 ![G-Labs Studio](../screenshots/en/flow-image.webp)
 
-- **Setiap generator besar, satu aplikasi** - Google Flow (gambar + video), Google Vids, Google Pics, GPT Image 2, Meta Vibes, Meta Muse, Dreamina, dan Grok, masing-masing di halamannya sendiri dengan model dan rasio yang didukung penyedia tersebut.
+- **Setiap generator besar, satu aplikasi** - Google Flow (gambar + video), Google Vids, Google Pics, GPT Image, Meta Vibes, Meta Muse, Dreamina, dan Grok, masing-masing di halamannya sendiri dengan model dan rasio yang didukung penyedia tersebut.
 - **Dirancang untuk batch** - tempel daftar prompt (satu per baris) atau impor `.txt`/Excel; setiap prompt menjadi satu baris. Gambar referensi dicocokkan otomatis berdasarkan nama berkas. Jalankan seluruh daftar dengan jumlah thread paralel yang Anda pilih.
 - **Tambahkan dulu, jalankan saat siap** - baris masuk ke antrean; **Run / Pause / Stop** terpisah. Tidak ada yang dimulai sampai Anda memerintahkannya, dan pengelola antrean memungkinkan Anda menyusun ulang dan memeriksa.
 - **Penghapusan otomatis logo Gemini ✦** - gambar Google Pics dan video Google Vids dibersihkan tepat setelah diunduh (aktifkan **Tampilkan logo Gemini** untuk mempertahankannya). Berkas tanpa logo dibiarkan apa adanya.
@@ -111,7 +111,8 @@ Setiap kepala halaman membawa **bilah status** langsung - *Berjalan · Antre · 
 - **Alat Video** - edit video berbasis timeline, slideshow gambar yang sinkron dengan subtitle, pembagian video, ekstraksi frame, dan penghapusan logo video, langsung di dalam aplikasi.
 - **Upscaler Gambar** di komputer Anda sendiri dan **MCP & REST API** untuk otomasi.
 - **Tangguh** - hasil diverifikasi dan disimpan otomatis; sesi dipulihkan; baris yang gagal dicoba ulang.
-- **Tema terang / gelap**, antarmuka yang peka terhadap tingkat, dan **15 bahasa**.
+- **Pelaporan di dalam aplikasi** - tombol **Laporkan** di setiap halaman pembuatan melaporkan gambar atau video buatan AI yang tidak pantas, dan **Laporkan bug** di tab Log mengirim log terbaru ke tim.
+- **Tema terang / gelap**, antarmuka yang peka terhadap tingkat, dan **16 bahasa**.
 
 ---
 
@@ -121,7 +122,7 @@ Setiap kepala halaman membawa **bilah status** langsung - *Berjalan · Antre · 
 
 ![Flow Image](../screenshots/en/flow-image.webp)
 
-Hasilkan gambar secara massal dengan **Nano Banana Pro / 2 / 2 Lite**. Pilih model, rasio aspek, dan resolusi (**1K / 2K / 4K** - 2K/4K menggunakan upscaler model), atur berapa banyak baris yang berjalan sekaligus dan jeda di antaranya. Tempel prompt (atau impor berkas), lampirkan gambar referensi per baris (jatuhkan satu folder dan gambar dicocokkan otomatis berdasarkan nama berkas), dan gunakan `@name` untuk memasukkan karakter. Sakelar **Tampilkan logo Veo / Gemini** (mati secara default) digunakan bersama dengan halaman Flow Video. **Run** mengirim seluruh daftar ke antrean.
+Hasilkan gambar secara massal dengan **Nano Banana Pro / 2 / 2 Lite**. Pilih model, rasio aspek, dan resolusi (**1K / 2K / 4K** - 2K/4K menggunakan upscaler model), atur berapa banyak baris yang berjalan sekaligus dan jeda di antaranya. Tempel prompt (atau impor berkas), lampirkan gambar referensi per baris (jatuhkan satu folder dan gambar dicocokkan otomatis berdasarkan nama berkas), dan gunakan `@name` untuk memasukkan karakter. Sakelar **Tampilkan logo Veo / Gemini** (mati secara default) digunakan bersama dengan halaman Flow Video. **Run** mengirim seluruh daftar ke antrean. Tersedia 14 rasio aspek, dari 8:1 hingga 1:8 (termasuk 21:9, 3:2, 5:4, 4:5, 2:3).
 
 ### 🎬 Flow Video - Veo &amp; Omni Flash
 
@@ -143,11 +144,11 @@ Dua tab: **Teks → Gambar** dan **Gambar → Gambar** dengan **hingga 14 gambar
 
 **Penghapusan otomatis logo Gemini ✦:** gambar Pics yang diunduh dihapus tanda ✦ di sudut kanan bawahnya tepat setelah diunduh, menggunakan peta logo yang diukur khusus untuk Google Pics - campuran logo dibalik, sehingga tekstur asli di bawahnya dipulihkan alih-alih dikaburkan. Gambar yang tidak terdeteksi logo dibiarkan apa adanya. Untuk mempertahankan logo, aktifkan **Tampilkan logo Gemini**.
 
-### ✨ GPT Image 2 - OpenAI
+### ✨ GPT Image - OpenAI
 
-![GPT Image 2](../screenshots/en/gpt-image.webp)
+![GPT Image](../screenshots/en/gpt-image.webp)
 
-Hasilkan dengan OpenAI **GPT Image 2** menggunakan akun ChatGPT Anda, dengan hingga 5 gambar referensi. Pilih rasio (10 opsi termasuk 21:9, 4:5, dan **custom** - di mana Anda menuliskan rasio dalam prompt), kualitas, mode prompt, tingkat reasoning, dan pencarian web.
+Hasilkan dengan OpenAI **GPT Image** menggunakan akun ChatGPT Anda, dengan hingga 5 gambar referensi. Pilih rasio (10 opsi termasuk 21:9, 4:5, dan **custom** - di mana Anda menuliskan rasio dalam prompt), kualitas, mode prompt, tingkat reasoning, dan pencarian web.
 
 ### 🎨 Meta Vibes
 
@@ -183,7 +184,7 @@ Bangun pemeran yang dapat dipakai ulang: sebuah gambar referensi, suara (salah s
 
 ![Workflow](../screenshots/en/workflow.webp)
 
-Kanvas node visual. Klik kanan soket sebuah node dan menu hanya menawarkan node yang cocok - pilih satu dan ia terhubung sendiri. Tersedia node untuk Flow Image, Flow Video, Grok, Meta, dan GPT Image 2. Rantai prompt → gambar → video → **Ekstrak Frame** → video berikutnya, dan gunakan **Gabung Video** untuk menggabungkan dua klip (pangkas setiap ujung, pilih transisi). Simpan/muat seluruh graf sebagai berkas `.json` (format: [`WORKFLOW_JSON_SPEC.md`](../../WORKFLOW_JSON_SPEC.md)); **Run Flow** menjalankannya dari awal hingga akhir.
+Kanvas node visual. Klik kanan soket sebuah node dan menu hanya menawarkan node yang cocok - pilih satu dan ia terhubung sendiri. Tersedia node untuk Flow Image, Flow Video, Grok, Meta, dan GPT Image. Rantai prompt → gambar → video → **Ekstrak Frame** → video berikutnya, dan gunakan **Gabung Video** untuk menggabungkan dua klip (pangkas setiap ujung, pilih transisi). Simpan/muat seluruh graf sebagai berkas `.json` (format: [`WORKFLOW_JSON_SPEC.md`](../../WORKFLOW_JSON_SPEC.md)); **Run Flow** menjalankannya dari awal hingga akhir.
 
 ### 🎞 Alat Video
 

@@ -1,6 +1,6 @@
 <h1 align="center">G-Labs Studio</h1>
 
-<p align="center"><b>Một ứng dụng desktop để tạo hàng loạt ảnh &amp; video trên mọi nền tảng AI lớn - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image 2, Meta Vibes, Meta Muse, Dreamina và Grok - kèm công cụ video, workflow dạng node và MCP &amp; REST API.</b></p>
+<p align="center"><b>Một ứng dụng desktop để tạo hàng loạt ảnh &amp; video trên mọi nền tảng AI lớn - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image, Meta Vibes, Meta Muse, Dreamina và Grok - kèm công cụ video, workflow dạng node và MCP &amp; REST API.</b></p>
 
 <p align="center">
   <b>Tiếng Việt</b> ·
@@ -87,7 +87,7 @@ Tải bản mới nhất từ **[duckspace.net](https://duckspace.net/g-labs-stu
 2. **Kết nối các tài khoản cho những công cụ bạn sẽ dùng** (**Cài Đặt** → tab tài khoản tương ứng):
    - **Tài khoản Flow** → Flow Ảnh / Flow Video
    - **Tài khoản Google** → **Google Vids** và **Google Pics** (hai trang dùng chung tài khoản Google này; mỗi tài khoản bật riêng phần video cho Vids và phần ảnh cho Pics)
-   - **Tài khoản ChatGPT** → GPT Image 2
+   - **Tài khoản ChatGPT** → GPT Image
    - **Tài khoản Vibes** → Meta Vibes
    - **Tài khoản Grok** → không cần kho tài khoản: tab này hướng dẫn cài tiện ích trình duyệt **Auth Helper**, rồi Grok chạy qua tab `grok.com` đã đăng nhập trong Chrome của bạn
 
@@ -102,7 +102,7 @@ Mỗi tiêu đề trang mang một **thanh trạng thái** trực tiếp - *Đan
 
 ![G-Labs Studio](../screenshots/vi/flow-image.webp)
 
-- **Mọi trình tạo lớn, trong một ứng dụng** - Google Flow (ảnh + video), Google Vids, Google Pics, GPT Image 2, Meta Vibes, Meta Muse, Dreamina và Grok, mỗi cái trên trang riêng với các mô hình và tỷ lệ mà nhà cung cấp đó hỗ trợ.
+- **Mọi trình tạo lớn, trong một ứng dụng** - Google Flow (ảnh + video), Google Vids, Google Pics, GPT Image, Meta Vibes, Meta Muse, Dreamina và Grok, mỗi cái trên trang riêng với các mô hình và tỷ lệ mà nhà cung cấp đó hỗ trợ.
 - **Được thiết kế để làm hàng loạt** - dán một danh sách prompt (mỗi dòng một prompt) hoặc nhập tệp `.txt`/Excel; mỗi prompt thành một dòng. Ảnh tham chiếu tự khớp theo tên tệp. Chạy cả danh sách với số luồng đồng thời bạn chọn.
 - **Thêm trước, chạy khi sẵn sàng** - các dòng vào hàng đợi; **Run / Pause / Stop** tách riêng. Không có gì khởi chạy cho tới khi bạn ra lệnh, và trình quản lý hàng đợi cho phép bạn sắp xếp lại và kiểm tra.
 - **Tự xoá logo Gemini ✦** - ảnh Google Pics và video Google Vids được gỡ logo ngay sau khi tải về (muốn giữ logo thì bật **Hiển thị logo Gemini**). Tệp không có logo được để nguyên.
@@ -111,7 +111,8 @@ Mỗi tiêu đề trang mang một **thanh trạng thái** trực tiếp - *Đan
 - **Công cụ Video** - chỉnh sửa video trên timeline, slide ảnh khớp phụ đề, chia video, xuất khung hình và xoá logo video, ngay trong app.
 - **Nâng Cấp Ảnh** ngay trên máy và **MCP & REST API** cho tự động hoá.
 - **Bền bỉ** - kết quả được kiểm tra và tự lưu; phiên làm việc được khôi phục; các dòng thất bại thử lại.
-- **Giao diện Sáng / Tối**, UI theo hạng, và **15 ngôn ngữ**.
+- **Báo cáo ngay trong app** - nút **Báo cáo** ở mọi trang tạo để báo cáo ảnh / video AI có nội dung không phù hợp, và nút **Báo lỗi** ở tab Nhật ký gửi nhật ký gần nhất cho đội phát triển.
+- **Giao diện Sáng / Tối**, UI theo hạng, và **16 ngôn ngữ**.
 
 ---
 
@@ -121,7 +122,7 @@ Mỗi tiêu đề trang mang một **thanh trạng thái** trực tiếp - *Đan
 
 ![Flow Ảnh](../screenshots/vi/flow-image.webp)
 
-Tạo ảnh hàng loạt với **Nano Banana Pro / 2 / 2 Lite**. Chọn mô hình, tỷ lệ khung hình và độ phân giải (**1K / 2K / 4K** - 2K/4K dùng bộ nâng cấp của mô hình), đặt số dòng chạy cùng lúc và độ trễ giữa chúng. Dán prompt (hoặc nhập tệp), đính kèm ảnh tham chiếu cho từng dòng (kéo một thư mục và chúng tự khớp theo tên tệp), và dùng `@tên` để kéo nhân vật vào. Công tắc **Hiển thị logo Veo / Gemini** (mặc định tắt) dùng chung với trang Flow Video. **Run** gửi cả danh sách vào hàng đợi.
+Tạo ảnh hàng loạt với **Nano Banana Pro / 2 / 2 Lite**. Chọn mô hình, tỷ lệ khung hình và độ phân giải (**1K / 2K / 4K** - 2K/4K dùng bộ nâng cấp của mô hình), đặt số dòng chạy cùng lúc và độ trễ giữa chúng. Dán prompt (hoặc nhập tệp), đính kèm ảnh tham chiếu cho từng dòng (kéo một thư mục và chúng tự khớp theo tên tệp), và dùng `@tên` để kéo nhân vật vào. Công tắc **Hiển thị logo Veo / Gemini** (mặc định tắt) dùng chung với trang Flow Video. **Run** gửi cả danh sách vào hàng đợi. Có 14 tỉ lệ khung hình, từ 8:1 đến 1:8 (gồm 21:9, 3:2, 5:4, 4:5, 2:3).
 
 ### 🎬 Flow Video - Veo &amp; Omni Flash
 
@@ -143,11 +144,11 @@ Hai tab: **Văn bản → Ảnh** và **Ảnh → Ảnh** với **tối đa 14 �
 
 **Tự xoá logo Gemini ✦:** ảnh Pics tải về được gỡ dấu ✦ ở góc dưới bên phải ngay sau khi tải, bằng bản đồ logo đo riêng cho Google Pics - đảo ngược phép phủ logo nên vân ảnh gốc dưới logo được khôi phục, không làm nhoè. Ảnh không nhận ra logo thì giữ nguyên. Muốn giữ logo, bật **Hiển thị logo Gemini**.
 
-### ✨ GPT Image 2 - OpenAI
+### ✨ GPT Image - OpenAI
 
-![GPT Image 2](../screenshots/vi/gpt-image.webp)
+![GPT Image](../screenshots/vi/gpt-image.webp)
 
-Tạo với OpenAI **GPT Image 2** bằng tài khoản ChatGPT của bạn, với tối đa 5 ảnh tham chiếu. Chọn tỷ lệ (10 tùy chọn gồm 21:9, 4:5 và **tùy chỉnh** - nơi bạn viết tỷ lệ ngay trong prompt), chất lượng, chế độ prompt, mức độ suy luận và tìm kiếm web.
+Tạo với OpenAI **GPT Image** bằng tài khoản ChatGPT của bạn, với tối đa 5 ảnh tham chiếu. Chọn tỷ lệ (10 tùy chọn gồm 21:9, 4:5 và **tùy chỉnh** - nơi bạn viết tỷ lệ ngay trong prompt), chất lượng, chế độ prompt, mức độ suy luận và tìm kiếm web.
 
 ### 🎨 Meta Vibes
 
@@ -183,7 +184,7 @@ Xây dựng một kho nhân vật tái sử dụng: một ảnh tham chiếu, m�
 
 ![Workflow](../screenshots/vi/workflow.webp)
 
-Một canvas node trực quan. Nhấp chuột phải vào socket của một node và menu chỉ đề xuất những node phù hợp - chọn một cái và nó tự nối dây. Có node cho Flow Ảnh, Flow Video, Grok, Meta và GPT Image 2. Nối chuỗi prompt → ảnh → video → **Tách Khung Hình** → video kế tiếp, và dùng **Ghép video** để ghép hai clip (cắt xén mỗi đầu, chọn chuyển cảnh). Lưu/nạp cả đồ thị dưới dạng tệp `.json` (định dạng: [`WORKFLOW_JSON_SPEC.md`](../../WORKFLOW_JSON_SPEC.md)); **Run Flow** thực thi nó từ đầu đến cuối.
+Một canvas node trực quan. Nhấp chuột phải vào socket của một node và menu chỉ đề xuất những node phù hợp - chọn một cái và nó tự nối dây. Có node cho Flow Ảnh, Flow Video, Grok, Meta và GPT Image. Nối chuỗi prompt → ảnh → video → **Tách Khung Hình** → video kế tiếp, và dùng **Ghép video** để ghép hai clip (cắt xén mỗi đầu, chọn chuyển cảnh). Lưu/nạp cả đồ thị dưới dạng tệp `.json` (định dạng: [`WORKFLOW_JSON_SPEC.md`](../../WORKFLOW_JSON_SPEC.md)); **Run Flow** thực thi nó từ đầu đến cuối.
 
 ### 🎞 Công cụ Video
 

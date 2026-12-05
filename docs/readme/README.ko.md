@@ -1,6 +1,6 @@
 <h1 align="center">G-Labs Studio</h1>
 
-<p align="center"><b>모든 주요 AI에서 이미지 &amp; 비디오를 일괄 생성하는 하나의 데스크톱 앱 - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image 2, Meta Vibes, Meta Muse, Dreamina 및 Grok - 여기에 동영상 도구, 노드 워크플로, MCP &amp; REST API까지.</b></p>
+<p align="center"><b>모든 주요 AI에서 이미지 &amp; 비디오를 일괄 생성하는 하나의 데스크톱 앱 - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image, Meta Vibes, Meta Muse, Dreamina 및 Grok - 여기에 동영상 도구, 노드 워크플로, MCP &amp; REST API까지.</b></p>
 
 <p align="center">
   <a href="README.en.md">English</a> ·
@@ -87,7 +87,7 @@
 2. **사용할 도구의 계정을 연결하세요** (**설정** → 해당 계정 탭):
    - **Flow 계정** → Flow 이미지 / Flow 동영상
    - **Google 계정** → **Google Vids** 및 **Google Pics** (두 페이지가 이 Google 계정을 함께 사용하며, 각 계정은 Vids 동영상용과 Pics 이미지용으로 따로 켭니다)
-   - **ChatGPT 계정** → GPT Image 2
+   - **ChatGPT 계정** → GPT Image
    - **Vibes 계정** → Meta Vibes
    - **Grok 계정** → 계정 저장소 없음: 이 탭에서 **Auth Helper** 브라우저 확장 설치를 안내하며, 이후 Grok은 Chrome에서 로그인된 `grok.com` 탭을 통해 실행됩니다
 
@@ -102,7 +102,7 @@
 
 ![G-Labs Studio](../screenshots/en/flow-image.webp)
 
-- **모든 주요 생성기, 하나의 앱** - Google Flow (이미지 + 동영상), Google Vids, Google Pics, GPT Image 2, Meta Vibes, Meta Muse, Dreamina 및 Grok. 각각 해당 제공자가 지원하는 모델과 비율과 함께 자체 페이지에 있습니다.
+- **모든 주요 생성기, 하나의 앱** - Google Flow (이미지 + 동영상), Google Vids, Google Pics, GPT Image, Meta Vibes, Meta Muse, Dreamina 및 Grok. 각각 해당 제공자가 지원하는 모델과 비율과 함께 자체 페이지에 있습니다.
 - **배치를 위해 설계** - 프롬프트 목록을 붙여넣거나(한 줄에 하나씩) `.txt`/Excel을 가져오면, 각 프롬프트가 하나의 행이 됩니다. 참조 이미지는 파일명으로 자동 매칭됩니다. 원하는 병렬 스레드 수로 전체 목록을 실행하세요.
 - **먼저 추가, 준비되면 실행** - 행은 대기열로 들어가고, **Run / Pause / Stop**은 분리되어 있습니다. 지시하기 전에는 아무것도 시작되지 않으며, 대기열 관리자로 순서를 바꾸고 검토할 수 있습니다.
 - **Gemini ✦ 로고 자동 제거** - Google Pics 이미지와 Google Vids 동영상은 다운로드 직후 정리됩니다(로고를 유지하려면 **Gemini 로고 표시** 를 켜세요). 로고가 없는 파일은 그대로 둡니다.
@@ -111,7 +111,8 @@
 - **동영상 도구** - 타임라인 동영상 편집, 자막에 맞춘 이미지 슬라이드쇼, 동영상 분할, 프레임 추출, 동영상 로고 제거를 앱 안에서 바로 할 수 있습니다.
 - 내 컴퓨터에서 실행되는 **이미지 업스케일러** 와 자동화를 위한 **MCP & REST API**.
 - **안정적** - 결과는 검증되고 자동 저장되며, 세션이 복원되고, 실패한 행은 재시도됩니다.
-- **라이트 / 다크 테마**, 등급 인식 UI, **15개 언어**.
+- **앱 내 신고** - 모든 생성 페이지의 **신고** 버튼으로 부적절한 AI 생성 이미지나 동영상을 신고하고, 로그 탭의 **오류 신고** 로 최근 로그를 팀에 보냅니다.
+- **라이트 / 다크 테마**, 등급 인식 UI, **16개 언어**.
 
 ---
 
@@ -121,7 +122,7 @@
 
 ![Flow 이미지](../screenshots/en/flow-image.webp)
 
-**Nano Banana Pro / 2 / 2 Lite** 로 이미지를 일괄 생성하세요. 모델, 종횡비, 해상도(**1K / 2K / 4K** - 2K/4K는 모델의 업스케일러 사용)를 선택하고, 한 번에 실행할 행 수와 그 사이의 지연을 설정하세요. 프롬프트를 붙여넣거나(또는 파일 가져오기), 행마다 참조 이미지를 첨부하고(폴더를 끌어다 놓으면 파일명으로 자동 매칭됨), `@name`으로 캐릭터를 불러오세요. **Veo / Gemini 로고 표시** 스위치(기본값 꺼짐)는 Flow 동영상 페이지와 공유됩니다. **Run**은 전체 목록을 대기열로 보냅니다.
+**Nano Banana Pro / 2 / 2 Lite** 로 이미지를 일괄 생성하세요. 모델, 종횡비, 해상도(**1K / 2K / 4K** - 2K/4K는 모델의 업스케일러 사용)를 선택하고, 한 번에 실행할 행 수와 그 사이의 지연을 설정하세요. 프롬프트를 붙여넣거나(또는 파일 가져오기), 행마다 참조 이미지를 첨부하고(폴더를 끌어다 놓으면 파일명으로 자동 매칭됨), `@name`으로 캐릭터를 불러오세요. **Veo / Gemini 로고 표시** 스위치(기본값 꺼짐)는 Flow 동영상 페이지와 공유됩니다. **Run**은 전체 목록을 대기열로 보냅니다. 8:1부터 1:8까지 14가지 종횡비를 지원합니다(21:9, 3:2, 5:4, 4:5, 2:3 포함).
 
 ### 🎬 Flow 동영상 - Veo &amp; Omni Flash
 
@@ -143,11 +144,11 @@ Google 계정으로 세 개의 탭에서 동영상을 만드세요: **텍스트 
 
 **Gemini ✦ 로고 자동 제거:** 다운로드한 Pics 이미지는 Google Pics 전용으로 측정한 로고 맵을 사용해 다운로드 직후 오른쪽 아래의 ✦ 표시가 제거됩니다 - 로고 합성을 역으로 되돌리므로, 그 아래의 원래 질감이 흐려지는 대신 복원됩니다. 로고가 감지되지 않은 이미지는 그대로 둡니다. 로고를 유지하려면 **Gemini 로고 표시** 를 켜세요.
 
-### ✨ GPT Image 2 - OpenAI
+### ✨ GPT Image - OpenAI
 
-![GPT Image 2](../screenshots/en/gpt-image.webp)
+![GPT Image](../screenshots/en/gpt-image.webp)
 
-ChatGPT 계정을 사용하여 OpenAI **GPT Image 2** 로 생성하며, 최대 5개의 참조 이미지를 쓸 수 있습니다. 비율(21:9, 4:5 및 **custom** - 프롬프트에 비율을 직접 쓰는 방식 - 을 포함한 10가지 옵션), 품질, 프롬프트 모드, 추론 수준, 웹 검색을 선택하세요.
+ChatGPT 계정을 사용하여 OpenAI **GPT Image** 로 생성하며, 최대 5개의 참조 이미지를 쓸 수 있습니다. 비율(21:9, 4:5 및 **custom** - 프롬프트에 비율을 직접 쓰는 방식 - 을 포함한 10가지 옵션), 품질, 프롬프트 모드, 추론 수준, 웹 검색을 선택하세요.
 
 ### 🎨 Meta Vibes
 
@@ -183,7 +184,7 @@ Grok Imagine을 통한 텍스트 → 이미지, 이미지 → 이미지, 텍스�
 
 ![워크플로](../screenshots/en/workflow.webp)
 
-시각적 노드 캔버스. 노드의 소켓을 마우스 오른쪽 클릭하면 메뉴가 적합한 노드만 제공합니다 - 하나를 고르면 자동으로 연결됩니다. Flow 이미지, Flow 동영상, Grok, Meta, GPT Image 2용 노드가 있습니다. 프롬프트 → 이미지 → 동영상 → **프레임 추출** → 다음 동영상을 체인으로 연결하고, **동영상 합치기** 로 두 클립을 이어 붙이세요(각 끝을 트림하고 전환을 선택). 전체 그래프를 `.json` 파일로 저장/불러오기(형식: [`WORKFLOW_JSON_SPEC.md`](../../WORKFLOW_JSON_SPEC.md)); **Run Flow** 는 처음부터 끝까지 실행합니다.
+시각적 노드 캔버스. 노드의 소켓을 마우스 오른쪽 클릭하면 메뉴가 적합한 노드만 제공합니다 - 하나를 고르면 자동으로 연결됩니다. Flow 이미지, Flow 동영상, Grok, Meta, GPT Image용 노드가 있습니다. 프롬프트 → 이미지 → 동영상 → **프레임 추출** → 다음 동영상을 체인으로 연결하고, **동영상 합치기** 로 두 클립을 이어 붙이세요(각 끝을 트림하고 전환을 선택). 전체 그래프를 `.json` 파일로 저장/불러오기(형식: [`WORKFLOW_JSON_SPEC.md`](../../WORKFLOW_JSON_SPEC.md)); **Run Flow** 는 처음부터 끝까지 실행합니다.
 
 ### 🎞 동영상 도구
 

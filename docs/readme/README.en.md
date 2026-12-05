@@ -1,6 +1,6 @@
 <h1 align="center">G-Labs Studio</h1>
 
-<p align="center"><b>One desktop app to batch-generate images &amp; videos across every major AI - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image 2, Meta Vibes, Meta Muse, Dreamina and Grok - plus video tools, a node workflow and MCP &amp; REST API.</b></p>
+<p align="center"><b>One desktop app to batch-generate images &amp; videos across every major AI - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image, Meta Vibes, Meta Muse, Dreamina and Grok - plus video tools, a node workflow and MCP &amp; REST API.</b></p>
 
 <p align="center">
   <b>English</b> ·
@@ -87,7 +87,7 @@ The app **updates itself**: it checks GitHub Releases on launch and can download
 2. **Connect accounts for the tools you'll use** (**Settings** → the matching accounts tab):
    - **Flow Accounts** → Flow Image / Flow Video
    - **Google Accounts** → **Google Vids** and **Google Pics** (both pages share these Google accounts; each account is switched on separately for Vids video and for Pics images)
-   - **ChatGPT Account** → GPT Image 2
+   - **ChatGPT Account** → GPT Image
    - **Vibes Account** → Meta Vibes
    - **Grok Account** → no account store: this tab walks you through installing the **Auth Helper** browser extension, then Grok runs through your signed-in `grok.com` tab in Chrome
 
@@ -102,7 +102,7 @@ Every page header carries a live **status strip** - *Running · Queued · Done �
 
 ![G-Labs Studio](../screenshots/en/flow-image.webp)
 
-- **Every major generator, one app** - Google Flow (image + video), Google Vids, Google Pics, GPT Image 2, Meta Vibes, Meta Muse, Dreamina and Grok, each on its own page with the models and ratios that provider supports.
+- **Every major generator, one app** - Google Flow (image + video), Google Vids, Google Pics, GPT Image, Meta Vibes, Meta Muse, Dreamina and Grok, each on its own page with the models and ratios that provider supports.
 - **Built for batches** - paste a prompt list (one per line) or import `.txt`/Excel; each prompt becomes a row. Reference images auto-match by file name. Run the whole list with the number of parallel threads you choose.
 - **Add first, run when ready** - rows go into a queue; **Run / Pause / Stop** are separate. Nothing starts until you say so, and the queue manager lets you reorder and inspect.
 - **Automatic Gemini ✦ logo removal** - Google Pics images and Google Vids videos are cleaned right after download (turn on **Show Gemini logo** to keep it). Files without the logo are left untouched.
@@ -111,7 +111,8 @@ Every page header carries a live **status strip** - *Running · Queued · Done �
 - **Video Tools** - timeline video editing, subtitle-synced image slideshows, video splitting, frame extraction and video logo removal, right inside the app.
 - **Image Upscaler** on your own machine and **MCP & REST API** for automation.
 - **Resilient** - results are verified and auto-saved; sessions are restored; failed rows retry.
-- **Light / Dark theme**, tier-aware UI, and **15 languages**.
+- **Reporting built in** - a **Report** button on every generation page reports inappropriate AI-generated images or videos, and **Report a bug** on the Logs tab sends recent logs to the team.
+- **Light / Dark theme**, tier-aware UI, and **16 languages**.
 
 ---
 
@@ -121,7 +122,7 @@ Every page header carries a live **status strip** - *Running · Queued · Done �
 
 ![Flow Image](../screenshots/en/flow-image.webp)
 
-Batch-generate images with **Nano Banana Pro / 2 / 2 Lite**. Pick the model, aspect ratio and resolution (**1K / 2K / 4K** - 2K/4K use the model's upscaler), set how many rows run at once and the delay between them. Paste prompts (or import a file), attach reference images per row (drop a folder and they auto-match by file name), and use `@name` to pull in a character. The **Show Veo / Gemini logo** switch (off by default) is shared with the Flow Video page. **Run** sends the whole list to the queue.
+Batch-generate images with **Nano Banana Pro / 2 / 2 Lite**. Pick the model, aspect ratio and resolution (**1K / 2K / 4K** - 2K/4K use the model's upscaler), set how many rows run at once and the delay between them. Paste prompts (or import a file), attach reference images per row (drop a folder and they auto-match by file name), and use `@name` to pull in a character. The **Show Veo / Gemini logo** switch (off by default) is shared with the Flow Video page. **Run** sends the whole list to the queue. 14 aspect ratios are available, from 8:1 to 1:8 (including 21:9, 3:2, 5:4, 4:5, 2:3).
 
 ### 🎬 Flow Video - Veo &amp; Omni Flash
 
@@ -143,11 +144,11 @@ Two tabs: **Text → Image** and **Image → Image** with **up to 14 reference i
 
 **Automatic Gemini ✦ logo removal:** downloaded Pics images have the ✦ mark in the bottom-right corner removed right after download, using a logo map measured specifically for Google Pics - the logo blend is reversed, so the original texture under it is restored instead of blurred. Images where no logo is detected are left as they are. To keep the logo, turn on **Show Gemini logo**.
 
-### ✨ GPT Image 2 - OpenAI
+### ✨ GPT Image - OpenAI
 
-![GPT Image 2](../screenshots/en/gpt-image.webp)
+![GPT Image](../screenshots/en/gpt-image.webp)
 
-Generate with OpenAI **GPT Image 2** using your ChatGPT account, with up to 5 reference images. Choose the ratio (10 options including 21:9, 4:5 and **custom** - where you write the ratio in the prompt), quality, prompt mode, reasoning level and web search.
+Generate with OpenAI **GPT Image** using your ChatGPT account, with up to 5 reference images. Choose the ratio (10 options including 21:9, 4:5 and **custom** - where you write the ratio in the prompt), quality, prompt mode, reasoning level and web search.
 
 ### 🎨 Meta Vibes
 
@@ -183,7 +184,7 @@ Build a reusable cast: a reference image, a voice (one of Flow's preset voices, 
 
 ![Workflow](../screenshots/en/workflow.webp)
 
-A visual node canvas. Right-click a node's socket and the menu offers only the nodes that fit - pick one and it wires itself in. There are nodes for Flow Image, Flow Video, Grok, Meta and GPT Image 2. Chain prompt → image → video → **Extract Frame** → next video, and use **Merge Video** to join two clips (trim each end, pick a transition). Save/load the whole graph as a `.json` file (format: [`WORKFLOW_JSON_SPEC.md`](../../WORKFLOW_JSON_SPEC.md)); **Run Flow** executes it end-to-end.
+A visual node canvas. Right-click a node's socket and the menu offers only the nodes that fit - pick one and it wires itself in. There are nodes for Flow Image, Flow Video, Grok, Meta and GPT Image. Chain prompt → image → video → **Extract Frame** → next video, and use **Merge Video** to join two clips (trim each end, pick a transition). Save/load the whole graph as a `.json` file (format: [`WORKFLOW_JSON_SPEC.md`](../../WORKFLOW_JSON_SPEC.md)); **Run Flow** executes it end-to-end.
 
 ### 🎞 Video Tools
 

@@ -1,6 +1,6 @@
 <h1 align="center">G-Labs Studio</h1>
 
-<p align="center"><b>Her büyük yapay zekâda toplu görsel ve video üretmek için tek bir masaüstü uygulaması - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image 2, Meta Vibes, Meta Muse, Dreamina ve Grok - ayrıca video araçları, düğüm tabanlı bir workflow ve bir MCP &amp; REST API.</b></p>
+<p align="center"><b>Her büyük yapay zekâda toplu görsel ve video üretmek için tek bir masaüstü uygulaması - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image, Meta Vibes, Meta Muse, Dreamina ve Grok - ayrıca video araçları, düğüm tabanlı bir workflow ve bir MCP &amp; REST API.</b></p>
 
 <p align="center">
   <a href="README.en.md">English</a> ·
@@ -87,7 +87,7 @@ Uygulama **kendini günceller**: açılışta GitHub Releases'i kontrol eder ve 
 2. **Kullanacağınız araçlar için hesapları bağlayın** (**Ayarlar** → ilgili hesap sekmesi):
    - **Flow Hesapları** → Flow Görsel / Flow Video
    - **Google Hesapları** → **Google Vids** ve **Google Pics** (iki sayfa da bu Google hesaplarını paylaşır; her hesap Vids videoları ve Pics görselleri için ayrı ayrı açılır)
-   - **ChatGPT Hesabı** → GPT Image 2
+   - **ChatGPT Hesabı** → GPT Image
    - **Vibes Hesabı** → Meta Vibes
    - **Grok Hesabı** → hesap deposu yok: bu sekme **Auth Helper** tarayıcı uzantısını kurmanızda size yol gösterir, ardından Grok, Chrome'da oturum açtığınız `grok.com` sekmesi üzerinden çalışır
 
@@ -102,7 +102,7 @@ Her sayfa başlığında canlı bir **durum şeridi** bulunur - *Çalışıyor �
 
 ![G-Labs Studio](../screenshots/en/flow-image.webp)
 
-- **Her büyük üreteç, tek uygulama** - Google Flow (görsel + video), Google Vids, Google Pics, GPT Image 2, Meta Vibes, Meta Muse, Dreamina ve Grok, her biri kendi sayfasında, o sağlayıcının desteklediği modeller ve oranlarla.
+- **Her büyük üreteç, tek uygulama** - Google Flow (görsel + video), Google Vids, Google Pics, GPT Image, Meta Vibes, Meta Muse, Dreamina ve Grok, her biri kendi sayfasında, o sağlayıcının desteklediği modeller ve oranlarla.
 - **Toplu iş için tasarlandı** - bir istem listesi yapıştırın (satır başına bir tane) veya `.txt`/Excel içe aktarın; her istem bir satır olur. Referans görseller dosya adına göre otomatik eşleşir. Tüm listeyi seçtiğiniz sayıda paralel iş parçacığıyla çalıştırın.
 - **Önce ekle, hazır olunca çalıştır** - satırlar bir kuyruğa gider; **Run / Pause / Stop** ayrıdır. Siz söyleyene kadar hiçbir şey başlamaz ve kuyruk yöneticisi yeniden sıralayıp incelemenizi sağlar.
 - **Otomatik Gemini ✦ logosu kaldırma** - Google Pics görselleri ve Google Vids videoları indirmenin hemen ardından temizlenir (logoyu korumak için **Gemini logosunu göster**'i açın). Logosuz dosyalara dokunulmaz.
@@ -111,7 +111,8 @@ Her sayfa başlığında canlı bir **durum şeridi** bulunur - *Çalışıyor �
 - **Video Araçları** - zaman çizelgesinde video düzenleme, altyazıyla senkronize görsel slayt gösterileri, video bölme, kare çıkarma ve video logosu kaldırma, doğrudan uygulamanın içinde.
 - Kendi bilgisayarınızda **Görüntü Büyütme** ve otomasyon için bir **MCP & REST API**.
 - **Dayanıklı** - sonuçlar doğrulanır ve otomatik kaydedilir; oturumlar geri yüklenir; başarısız satırlar yeniden denenir.
-- **Açık / koyu tema**, kademeye duyarlı arayüz ve **15 dil**.
+- **Uygulama içi bildirim** - her üretim sayfasındaki **Bildir** düğmesi uygunsuz yapay zekâ üretimi görsel veya videoları bildirir, Günlükler sekmesindeki **Hata bildir** ise son günlükleri ekibe gönderir.
+- **Açık / koyu tema**, kademeye duyarlı arayüz ve **16 dil**.
 
 ---
 
@@ -121,7 +122,7 @@ Her sayfa başlığında canlı bir **durum şeridi** bulunur - *Çalışıyor �
 
 ![Flow Görsel](../screenshots/en/flow-image.webp)
 
-**Nano Banana Pro / 2 / 2 Lite** ile toplu görsel üretin. Modeli, en boy oranını ve çözünürlüğü (**1K / 2K / 4K** - 2K/4K modelin büyütücüsünü kullanır) seçin, aynı anda kaç satırın çalışacağını ve aralarındaki gecikmeyi ayarlayın. İstemleri yapıştırın (veya bir dosya içe aktarın), satır başına referans görseller ekleyin (bir klasör bırakın, dosya adına göre otomatik eşleşirler) ve bir karakteri çekmek için `@name` kullanın. **Veo / Gemini logosunu göster** anahtarı (varsayılan olarak kapalı) Flow Video sayfasıyla ortaktır. **Run** tüm listeyi kuyruğa gönderir.
+**Nano Banana Pro / 2 / 2 Lite** ile toplu görsel üretin. Modeli, en boy oranını ve çözünürlüğü (**1K / 2K / 4K** - 2K/4K modelin büyütücüsünü kullanır) seçin, aynı anda kaç satırın çalışacağını ve aralarındaki gecikmeyi ayarlayın. İstemleri yapıştırın (veya bir dosya içe aktarın), satır başına referans görseller ekleyin (bir klasör bırakın, dosya adına göre otomatik eşleşirler) ve bir karakteri çekmek için `@name` kullanın. **Veo / Gemini logosunu göster** anahtarı (varsayılan olarak kapalı) Flow Video sayfasıyla ortaktır. **Run** tüm listeyi kuyruğa gönderir. 8:1'den 1:8'e kadar 14 en boy oranı vardır (21:9, 3:2, 5:4, 4:5, 2:3 dahil).
 
 ### 🎬 Flow Video - Veo &amp; Omni Flash
 
@@ -143,11 +144,11 @@ Google hesabınızla üç sekmede video yapın: **Metin → Video**, **Görsel �
 
 **Otomatik Gemini ✦ logosu kaldırma:** indirilen Pics görsellerinin sağ alt köşesindeki ✦ işareti, özellikle Google Pics için ölçülmüş bir logo haritası kullanılarak indirmenin hemen ardından kaldırılır - logo karışımı tersine çevrilir, böylece altındaki orijinal doku bulanıklaştırılmak yerine geri kazanılır. Logo algılanmayan görseller olduğu gibi bırakılır. Logoyu korumak için **Gemini logosunu göster**'i açın.
 
-### ✨ GPT Image 2 - OpenAI
+### ✨ GPT Image - OpenAI
 
-![GPT Image 2](../screenshots/en/gpt-image.webp)
+![GPT Image](../screenshots/en/gpt-image.webp)
 
-ChatGPT hesabınızı kullanarak, en fazla 5 referans görselle OpenAI **GPT Image 2** ile üretin. Oranı (21:9, 4:5 ve **custom** dahil 10 seçenek - custom'da oranı isteme yazarsınız), kaliteyi, istem modunu, akıl yürütme düzeyini ve web aramasını seçin.
+ChatGPT hesabınızı kullanarak, en fazla 5 referans görselle OpenAI **GPT Image** ile üretin. Oranı (21:9, 4:5 ve **custom** dahil 10 seçenek - custom'da oranı isteme yazarsınız), kaliteyi, istem modunu, akıl yürütme düzeyini ve web aramasını seçin.
 
 ### 🎨 Meta Vibes
 
@@ -183,7 +184,7 @@ Yeniden kullanılabilir bir oyuncu kadrosu oluşturun: bir referans görsel, bir
 
 ![Workflow](../screenshots/en/workflow.webp)
 
-Görsel bir düğüm tuvali. Bir düğümün soketine sağ tıklayın, menü yalnızca uyan düğümleri sunar - birini seçin, kendiliğinden bağlanır. Flow Görsel, Flow Video, Grok, Meta ve GPT Image 2 için düğümler vardır. İstem → görsel → video → **Kare Çıkar** → sonraki video zincirleyin ve iki klibi birleştirmek için **Video Birleştir** kullanın (her ucu kırpın, bir geçiş seçin). Tüm grafiği bir `.json` dosyası olarak kaydedin/yükleyin (biçim: [`WORKFLOW_JSON_SPEC.md`](../../WORKFLOW_JSON_SPEC.md)); **Run Flow** onu baştan sona çalıştırır.
+Görsel bir düğüm tuvali. Bir düğümün soketine sağ tıklayın, menü yalnızca uyan düğümleri sunar - birini seçin, kendiliğinden bağlanır. Flow Görsel, Flow Video, Grok, Meta ve GPT Image için düğümler vardır. İstem → görsel → video → **Kare Çıkar** → sonraki video zincirleyin ve iki klibi birleştirmek için **Video Birleştir** kullanın (her ucu kırpın, bir geçiş seçin). Tüm grafiği bir `.json` dosyası olarak kaydedin/yükleyin (biçim: [`WORKFLOW_JSON_SPEC.md`](../../WORKFLOW_JSON_SPEC.md)); **Run Flow** onu baştan sona çalıştırır.
 
 ### 🎞 Video Araçları
 

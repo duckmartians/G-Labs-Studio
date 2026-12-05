@@ -1,6 +1,6 @@
 <h1 align="center">G-Labs Studio</h1>
 
-<p align="center"><b>一款桌面应用，在所有主流 AI 上批量生成图像与视频 -- Google Flow（Veo 3.1、Omni Flash、Nano Banana）、Google Vids、Google Pics、ChatGPT GPT Image 2、Meta Vibes、Meta Muse、Dreamina 和 Grok -- 另有视频工具、节点工作流和 MCP &amp; REST API。</b></p>
+<p align="center"><b>一款桌面应用，在所有主流 AI 上批量生成图像与视频 -- Google Flow（Veo 3.1、Omni Flash、Nano Banana）、Google Vids、Google Pics、ChatGPT GPT Image、Meta Vibes、Meta Muse、Dreamina 和 Grok -- 另有视频工具、节点工作流和 MCP &amp; REST API。</b></p>
 
 <p align="center">
   <a href="README.en.md">English</a> ·
@@ -87,7 +87,7 @@
 2. **为你将使用的工具连接账户**（**设置** → 对应的账户标签页）：
    - **Flow 账户** → Flow 图片 / Flow 视频
    - **Google 账号** → **Google Vids** 和 **Google Pics**（两个页面共用这些 Google 账号；每个账号分别为 Vids 视频和 Pics 图像单独开启）
-   - **ChatGPT 账号** → GPT Image 2
+   - **ChatGPT 账号** → GPT Image
    - **Vibes 账号** → Meta Vibes
    - **Grok 账户** → 无账户存储：该标签页会引导你安装 **Auth Helper** 浏览器扩展，之后 Grok 通过你在 Chrome 中已登录的 `grok.com` 标签页运行
 
@@ -102,7 +102,7 @@
 
 ![G-Labs Studio](../screenshots/en/flow-image.webp)
 
-- **所有主流生成器，一款应用** -- Google Flow（图像 + 视频）、Google Vids、Google Pics、GPT Image 2、Meta Vibes、Meta Muse、Dreamina 和 Grok，各自拥有独立页面，配备该提供商所支持的模型和比例。
+- **所有主流生成器，一款应用** -- Google Flow（图像 + 视频）、Google Vids、Google Pics、GPT Image、Meta Vibes、Meta Muse、Dreamina 和 Grok，各自拥有独立页面，配备该提供商所支持的模型和比例。
 - **为批量而生** -- 粘贴一列提示词（每行一条）或导入 `.txt`/Excel；每条提示词成为一行。参考图像按文件名自动匹配。以你选择的并行线程数运行整个列表。
 - **先添加，就绪再运行** -- 各行进入队列；**Run / Pause / Stop** 相互独立。在你下令之前不会启动任何任务，队列管理器让你可以重新排序和检查。
 - **自动去除 Gemini ✦ 徽标** -- Google Pics 图像和 Google Vids 视频在下载后立即被清理（开启 **显示 Gemini 徽标** 即可保留）。没有徽标的文件保持原样。
@@ -111,7 +111,8 @@
 - **视频工具** -- 时间轴视频编辑、与字幕同步的图片幻灯片、视频分割、帧提取和视频去水印，全部在应用内完成。
 - 在你自己电脑上运行的 **图片放大**，以及用于自动化的 **MCP & REST API**。
 - **稳健可靠** -- 结果经过校验并自动保存；会话可恢复；失败的行会重试。
-- **浅色 / 深色主题**、感知等级的 UI，以及 **15 种语言**。
+- **应用内举报** - 每个生成页面都有 **举报** 按钮，用于举报不当的 AI 生成图像或视频；日志标签页的 **报告问题** 会把最近的日志发送给团队。
+- **浅色 / 深色主题**、感知等级的 UI，以及 **16 种语言**。
 
 ---
 
@@ -121,7 +122,7 @@
 
 ![Flow 图片](../screenshots/en/flow-image.webp)
 
-使用 **Nano Banana Pro / 2 / 2 Lite** 批量生成图像。选择模型、宽高比和分辨率（**1K / 2K / 4K** -- 2K/4K 使用模型的放大器），设置同时运行的行数以及它们之间的延迟。粘贴提示词（或导入文件），为每行附加参考图像（拖入一个文件夹，它们会按文件名自动匹配），并用 `@name` 引入角色。**显示 Veo / Gemini 徽标** 开关（默认关闭）与 Flow 视频页面共用。**Run** 将整个列表发送到队列。
+使用 **Nano Banana Pro / 2 / 2 Lite** 批量生成图像。选择模型、宽高比和分辨率（**1K / 2K / 4K** -- 2K/4K 使用模型的放大器），设置同时运行的行数以及它们之间的延迟。粘贴提示词（或导入文件），为每行附加参考图像（拖入一个文件夹，它们会按文件名自动匹配），并用 `@name` 引入角色。**显示 Veo / Gemini 徽标** 开关（默认关闭）与 Flow 视频页面共用。**Run** 将整个列表发送到队列。 提供 14 种宽高比，从 8:1 到 1:8（包括 21:9, 3:2, 5:4, 4:5, 2:3）。
 
 ### 🎬 Flow 视频 -- Veo &amp; Omni Flash
 
@@ -143,11 +144,11 @@
 
 **自动去除 Gemini ✦ 徽标：** 下载的 Pics 图像会在下载后立即去除右下角的 ✦ 标记，所用的徽标贴图是专门针对 Google Pics 测量的 -- 徽标的混合被反向还原，因此其下方的原始纹理得以恢复，而不是被模糊处理。未检测到徽标的图像保持原样。如需保留徽标，请开启 **显示 Gemini 徽标**。
 
-### ✨ GPT Image 2 -- OpenAI
+### ✨ GPT Image -- OpenAI
 
-![GPT Image 2](../screenshots/en/gpt-image.webp)
+![GPT Image](../screenshots/en/gpt-image.webp)
 
-使用你的 ChatGPT 账号通过 OpenAI **GPT Image 2** 生成，最多可用 5 张参考图像。选择比例（10 个选项，含 21:9、4:5 和 **custom** -- 你在提示词中写出比例）、质量、提示词模式、推理强度和网页搜索。
+使用你的 ChatGPT 账号通过 OpenAI **GPT Image** 生成，最多可用 5 张参考图像。选择比例（10 个选项，含 21:9、4:5 和 **custom** -- 你在提示词中写出比例）、质量、提示词模式、推理强度和网页搜索。
 
 ### 🎨 Meta Vibes
 
@@ -183,7 +184,7 @@
 
 ![Workflow](../screenshots/en/workflow.webp)
 
-一块可视化节点画布。右键点击某个节点的接口，菜单只会提供合适的节点 -- 选中一个，它会自动连线。提供 Flow 图片、Flow 视频、Grok、Meta 和 GPT Image 2 的节点。将 提示词 → 图像 → 视频 → **提取帧** → 下一段视频 连成链，并用 **合并视频** 拼接两段片段（裁剪每一端，选择转场）。将整张图保存/加载为 `.json` 文件（格式：[`WORKFLOW_JSON_SPEC.md`](../../WORKFLOW_JSON_SPEC.md)）；**Run Flow** 会端到端执行它。
+一块可视化节点画布。右键点击某个节点的接口，菜单只会提供合适的节点 -- 选中一个，它会自动连线。提供 Flow 图片、Flow 视频、Grok、Meta 和 GPT Image 的节点。将 提示词 → 图像 → 视频 → **提取帧** → 下一段视频 连成链，并用 **合并视频** 拼接两段片段（裁剪每一端，选择转场）。将整张图保存/加载为 `.json` 文件（格式：[`WORKFLOW_JSON_SPEC.md`](../../WORKFLOW_JSON_SPEC.md)）；**Run Flow** 会端到端执行它。
 
 ### 🎞 视频工具
 
