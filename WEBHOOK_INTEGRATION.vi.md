@@ -12,7 +12,49 @@ Meta AI / OpenAI — và nâng cấp ảnh cục bộ — qua REST API đơn gi�
 
 ---
 
+## Mục lục - đọc đúng phần cần
+
+Tài liệu dài; không cần đọc hết. Tìm việc của bạn ở cột trái rồi đọc đúng mục ở cột phải (tìm theo tiêu đề mục).
+
+**Theo cách kết nối**
+
+| Bạn muốn | Đọc |
+|---|---|
+| Cho AI agent dùng G-Labs như công cụ có sẵn (MCP) | Mục "MCP - kết nối AI agent bằng một câu prompt" |
+| Gọi REST từ script, n8n, Make | "Bắt đầu nhanh", rồi §2 (xác thực), §4 (gửi → hỏi → tải) |
+| Dùng thư viện / công cụ chuẩn OpenAI | §12 |
+| Xem mọi endpoint | §3 |
+
+**Theo nền tảng (trang trong app)**
+
+| Nền tảng | Endpoint | Đọc |
+|---|---|---|
+| Flow Image, Google Pics, Meta Muse (ảnh), Dreamina (ảnh) | `POST /api/image/generate` | §5.1 |
+| Flow Video (Veo, Omni), Google Vids, Meta Muse (video), Dreamina (video) | `POST /api/video/generate` | §5.2 |
+| Grok Imagen | `POST /api/grok/generate` | §5.3 |
+| Meta Vibes | `POST /api/meta/generate` | §5.4, §6.2 |
+| GPT Image | `POST /api/openai/generate` | §5.5 |
+| Image Upscaler | `POST /api/upscale/generate` | §5.6 |
+| Thư viện nhân vật, upload trước | `/api/characters`, `/api/preupload` | §5.8, §5.9, §6.3 |
+
+**Theo câu hỏi**
+
+| Câu hỏi | Đọc |
+|---|---|
+| Có những model nào, giới hạn ra sao | §5.7, `GET /api/models` ở §7 |
+| Gửi ảnh tham chiếu thế nào, `@tag` là gì | §6, §6.1 |
+| Response và trạng thái task trông ra sao | §7 |
+| Task báo lỗi: mã lỗi nghĩa là gì, có nên thử lại | §8 |
+| Giới hạn theo gói / hạng tài khoản, số luồng | §9 |
+| Ví dụ chạy được (cURL, Python, JavaScript, PowerShell) | §10 |
+| Kiểm nhanh trước khi bàn giao | §11 |
+
+---
+
 ## Dành cho AI agent - đọc phần này trước
+
+> **MCP (từ bản 6.0.9, build 05/12/2026):** muốn dùng G-Labs như bộ công cụ có sẵn trong agent (không tự viết HTTP) thì xem mục
+> [MCP - kết nối AI agent bằng một câu prompt](#mcp---kết-nối-ai-agent-bằng-một-câu-prompt).
 
 Bạn là AI agent (Antigravity, Claude Code, Cursor, Codex...) được người dùng gửi link tài liệu này? Phần này đủ
 để bắt đầu; các mục đánh số bên dưới là phần tra cứu chi tiết.
@@ -68,7 +110,7 @@ Bạn là AI agent (Antigravity, Claude Code, Cursor, Codex...) được ngườ
 
 ## Bắt đầu nhanh
 
-1. Trong app: tab **Webhook** → **Bật**. Chép lại **cổng** (mặc định `8765`) và **API key**.
+1. Trong app: trang **MCP & REST API** (tên cũ: Webhook API) → **Khởi động Server**. Chép lại **cổng** (mặc định `8765`) và **API key**.
 2. Kiểm tra máy chủ có trả lời (không cần khoá):
    ```bash
    curl http://127.0.0.1:8765/api/health
@@ -91,6 +133,185 @@ Bạn là AI agent (Antigravity, Claude Code, Cursor, Codex...) được ngườ
 Đang dùng thư viện hoặc tool OpenAI? Trỏ nó tới `http://127.0.0.1:8765/v1` và đọc §12.
 Đọc tiếp: các trường request của từng trang (§5), ảnh tham chiếu và `@tag` (§6), lỗi (§8), ví dụ
 đầy đủ bằng cURL / Python / JavaScript (§10).
+
+---
+
+## MCP - kết nối AI agent bằng một câu prompt
+
+> Có từ bản 6.0.9 (bản build từ 05/12/2026; bản 6.0.9 cài trước ngày đó cần tải lại). Trong app: trang **MCP & REST API** (tên cũ: Webhook API).
+
+G-Labs Studio có sẵn một **máy chủ MCP** (Model Context Protocol) ngay trên máy chủ REST: cùng cổng, cùng API key,
+cùng hàng chờ. AI agent (Claude Code, Codex, Cursor, Claude Desktop...) nối vào là có sẵn 9 công cụ để tạo ảnh, tạo
+video, nâng cấp ảnh và lấy kết quả, không phải viết một dòng HTTP nào. Phần REST ở các mục đánh số bên dưới vẫn giữ
+nguyên; MCP chỉ là một cách gọi khác tới đúng những việc đó.
+
+| | |
+|---|---|
+| Địa chỉ | `http://127.0.0.1:8765/mcp` (Streamable HTTP, mỗi lần gọi là một `POST`) |
+| Xác thực | `Authorization: Bearer YOUR_API_KEY` hoặc `X-API-Key: YOUR_API_KEY` |
+| Điều kiện | Máy chủ đang chạy (MCP luôn bật cùng máy chủ), gói như REST (xem §9) |
+| Phiên bản giao thức | `2026-07-28` (không bắt tay) và các bản cũ `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05` |
+
+### Cài bằng một câu prompt
+
+Trong app, mở trang **MCP & REST API**, chọn agent ở hàng **Kết nối với**, bấm **Sao chép** rồi dán vào agent. Câu
+prompt có dạng:
+
+```text
+Cài G-Labs Studio MCP vào Claude Code cho tôi: đọc hướng dẫn tại http://127.0.0.1:8765/mcp/setup?key=YOUR_API_KEY rồi làm theo.
+```
+
+Agent tự tải trang hướng dẫn đó, tự đăng ký máy chủ MCP vào chính nó và dùng được ngay trong phiên đang mở. Sau đó
+chỉ cần nói điều bạn muốn, ví dụ:
+
+```text
+Dùng G-Labs tạo 1 ảnh với model Nano Banana 2.1 của Flow Image, tỷ lệ ảnh 16:9, nội dung con cáo đỏ đứng trên đồi tuyết lúc bình minh, rồi cho tôi đường dẫn file
+```
+
+`GET /mcp/setup?key=...` trả một trang Markdown viết cho agent: lệnh / đoạn cấu hình của từng client, bảng model
+đang chạy được theo từng nền tảng, và cách gọi ngay qua HTTP khi agent chưa được mở lại. Trang này in API key thật,
+nên chỉ trả khi khoá đúng (khoá ở tham số `key` hoặc ở header như trên); sai khoá là `401`.
+
+### Cài tay
+
+Dùng khi agent không tự chạy lệnh hay sửa file được. Thay `YOUR_API_KEY` và cổng cho đúng.
+
+**Claude Code** - chạy một lệnh:
+
+```bash
+claude mcp add --transport http --scope user glabs http://127.0.0.1:8765/mcp --header "Authorization: Bearer YOUR_API_KEY"
+```
+
+**Codex** - thêm vào `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.glabs]
+url = "http://127.0.0.1:8765/mcp"
+http_headers = { "Authorization" = "Bearer YOUR_API_KEY" }
+```
+
+**Cursor** - thêm vào `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "glabs": {
+      "url": "http://127.0.0.1:8765/mcp",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+**Claude Desktop** - thêm vào `claude_desktop_config.json` (Windows: `%APPDATA%\Claude\`, macOS:
+`~/Library/Application Support/Claude/`). File này chỉ nhận máy chủ kiểu lệnh, nên đi qua cầu nối `mcp-remote` (cần
+cài Node.js). Thoát hẳn Claude Desktop rồi mở lại.
+
+```json
+{
+  "mcpServers": {
+    "glabs": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "http://127.0.0.1:8765/mcp", "--header", "X-API-Key:YOUR_API_KEY"]
+    }
+  }
+}
+```
+
+Máy chủ nghe ở một địa chỉ khác `127.0.0.1` (mạng nội bộ) thì thêm `"--allow-http"` vào cuối `args`.
+
+### Chín công cụ
+
+| Công cụ | Việc | Tương đương REST |
+|---|---|---|
+| `list_models` | Model đang chạy được, kèm tỉ lệ, độ phân giải, thời lượng, mode | `GET /v1/models` |
+| `list_accounts` | Nền tảng nào có tài khoản dùng được, chạy được mấy luồng | `GET /api/accounts` |
+| `list_characters` | Thư viện nhân vật (dùng `@tên` trong prompt Flow) | `GET /api/characters` |
+| `generate_image` | Tạo ảnh, chờ xong rồi trả đường dẫn file + ảnh xem trước | `POST /api/*/generate` |
+| `generate_video` | Tạo video, trả `task_id` ngay | `POST /api/*/generate` |
+| `upscale_image` | Nâng cấp một ảnh bằng Real-ESRGAN trên máy | `POST /api/upscale/generate` |
+| `get_task` | Trạng thái một task và file kết quả | `GET /api/status/{task_id}` |
+| `list_tasks` | Các task gần đây | `GET /api/tasks` |
+| `stop_task` | Dừng **một** task đang chờ / đang chạy | `POST /api/stop/{task_id}` |
+
+Tham số chính:
+
+- `generate_image`: `prompt`, `model` (bắt buộc); `aspect_ratio`, `count` (1-4, mỗi ảnh một task),
+  `reference_images` (đường dẫn file), `upscale` (`"2K"`, `"4K"`), `mode`, `options`, `wait_seconds`, `preview`.
+- `generate_video`: `prompt`, `model` (bắt buộc); `aspect_ratio`, `resolution`, `seconds`, `start_image`,
+  `end_image` (chỉ model Flow và Meta Vibes, phải kèm `start_image`), `reference_images` (phải ghi `mode`), `mode`,
+  `options`, `wait_seconds`.
+- `upscale_image`: `image_path` (bắt buộc); `model`, `scale` (2-8), `format`, `options`, `wait_seconds`, `preview`.
+- `get_task`: `task_id` (bắt buộc); `wait_seconds`, `preview`.
+
+Sơ đồ đầy đủ của từng công cụ lấy bằng `tools/list`.
+
+### Chọn model: tên + nền tảng
+
+`model` là `id` lấy từ `list_models` (vd `flow/nano_banana_2`, `flow/veo_31_lite`). Mỗi model có thêm trường
+`platform` ghi đúng tên trang trong app:
+
+| `platform` | Loại |
+|---|---|
+| Flow Image | ảnh |
+| Flow Video | video |
+| Google Pics | ảnh |
+| Google Vids | video |
+| Meta Muse | ảnh, video |
+| Grok Imagen | ảnh, video |
+| Meta Vibes | ảnh, video |
+| GPT Image | ảnh |
+| Dreamina | ảnh, video |
+| Image Upscaler | nâng cấp ảnh |
+
+Cùng một tên model có thể có ở nhiều nền tảng (vd Nano Banana 2.1 có ở cả Flow Image lẫn Dreamina), nên hãy nói rõ
+cả hai: "Nano Banana 2.1 của Flow Image". `list_models` nhận `type` (`image` / `video` / `upscale`) và `provider`
+(tên nền tảng như trên hoặc mã `google-flow`, `grok`...) để lọc.
+
+### Cách các công cụ trả lời
+
+- **Kết quả là đường dẫn file trên máy** (`files`) kèm link `/api/files/...` (`urls`). Ảnh xong còn kèm một ảnh xem
+  trước thu nhỏ để agent nhìn được; tắt bằng `preview: false`.
+- **Thời gian chờ tối đa 50 giây cho một lần gọi.** `generate_image` chờ mặc định 45 giây, `generate_video` 10 giây,
+  `get_task` 40 giây. Chưa xong thì công cụ trả `status: "pending"` / `"running"` kèm `task_id`; gọi `get_task` tới
+  khi `completed` hoặc `failed`. Xin `wait_seconds` lớn hơn cũng chỉ chờ 50 giây.
+- **Ảnh đầu vào là đường dẫn tuyệt đối trên máy chạy app** (`reference_images`, `start_image`, `end_image`,
+  `image_path`). MCP không nhận base64; cần gửi ảnh từ máy khác thì dùng REST.
+- **Lỗi sửa được** (thiếu tham số, model không có, tỉ lệ không hợp lệ, gói không đủ, task thất bại) trả trong kết
+  quả với `isError: true` và một câu nói rõ cần sửa gì. Mã lỗi của task giống REST (§8).
+- **`options`** chuyển các trường nâng cao của REST (§5) vào yêu cầu. Nó không đặt được những gì công cụ đã có tham
+  số riêng: prompt, model, ảnh đầu vào, số lượng, thời lượng.
+- **Mỗi lần tạo tốn hạn mức tài khoản.** Các công cụ tạo được đánh dấu là có tác động, nên agent đặt ở chế độ hỏi
+  trước sẽ xin duyệt; công cụ chỉ đọc thì chạy thẳng.
+
+### Gọi thẳng bằng HTTP
+
+Không cần client MCP: mỗi lần gọi là một `POST` JSON-RPC tới `/mcp`, không cần bắt tay.
+
+```bash
+curl -s http://127.0.0.1:8765/mcp -H "Authorization: Bearer YOUR_API_KEY" -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_models","arguments":{"type":"image"}}}'
+```
+
+Câu trả lời là JSON: `result.content[0].text` chứa JSON của công cụ. `{"jsonrpc":"2.0","id":1,"method":"tools/list"}`
+trả danh sách công cụ kèm sơ đồ tham số.
+
+### An toàn
+
+- Chỉ nhận yêu cầu có API key đúng. Mặc định máy chủ chỉ nghe `127.0.0.1`.
+- Yêu cầu mang header `Origin` của một tên miền (trang web mở trong trình duyệt) bị từ chối `403`; chỉ nhận
+  `localhost` và địa chỉ IP của máy này / mạng nội bộ.
+- Không có công cụ nào xoá file, đổi cài đặt hay đụng tới tài khoản. `stop_task` chỉ dừng đúng một task theo `task_id`.
+
+### Khi không chạy
+
+| Hiện tượng | Nguyên nhân thường gặp |
+|---|---|
+| Agent báo không kết nối được | Máy chủ chưa bật hoặc sai cổng |
+| `401` | Sai API key, hoặc vừa bấm **Tạo** khoá mới: chép lại câu prompt và cài lại |
+| Đã cài nhưng agent chưa thấy công cụ | Mở lại agent (Claude Desktop phải thoát hẳn) |
+| Công cụ báo cần gói MAX | Gói hiện tại không gồm MCP / REST API |
+| "The operation timed out" | Agent tự cắt lần gọi; gọi lại `get_task` với `task_id` đã có |
 
 ---
 
@@ -196,6 +417,9 @@ client trên trình duyệt cũng dùng được.
 | `GET`  | `/api/accounts` | ✅ | **Tài khoản dùng được + số luồng từng nền tảng** (cũng là `/v1/accounts`, từ bản 6.0.4) - xem §7 |
 | `GET`  | `/api/models` | ✅ | **Danh mục model mọi trang** theo dạng OpenAI (cũng là `/v1/models`, `/v1/models/{id}`) - xem §7 |
 | `POST` | `/api/stop` | ✅ | **Dừng** mọi task đang chờ / đang chạy — hoặc một task: `/api/stop/{task_id}` hay body `{"task_id": "..."}`. Chỉ cần API key (không kiểm tra gói MAX), nên client luôn huỷ được. |
+| `POST` | `/mcp` | ✅ | Máy chủ **MCP** cho AI agent: 9 công cụ trên cùng hàng chờ (xem mục MCP) |
+| `GET`  | `/mcp/setup?key=...` | ✅ | Trang hướng dẫn cho agent tự cài MCP (khoá ở tham số `key` hoặc header) |
+| `GET`  | `/api/setup?key=...` | ✅ | Bản hướng dẫn REST ngắn cho AI agent (trang **MCP & REST API** → khối REST API → tab AI agent chép sẵn câu prompt) |
 | `POST` | `/v1/images/generations` | ✅ | Tạo ảnh **theo chuẩn OpenAI** (chờ xong, trả `url` / `b64_json`) - xem §12 |
 | `POST` | `/v1/images/edits` | ✅ | Sửa ảnh từ ảnh tham chiếu **theo chuẩn OpenAI** (JSON hoặc multipart) - §12 |
 | `POST` | `/v1/videos` | ✅ | Tạo video **theo chuẩn OpenAI** (trả đối tượng video) - §12 |
