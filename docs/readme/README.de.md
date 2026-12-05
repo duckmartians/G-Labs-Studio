@@ -17,7 +17,8 @@
   <a href="README.ar.md">العربية</a> ·
   <b>Deutsch</b> ·
   <a href="README.id.md">Bahasa Indonesia</a> ·
-  <a href="README.ko.md">한국어</a>
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.uk.md">Українська</a>
 </p>
 
 <p align="center">
