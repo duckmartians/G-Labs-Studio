@@ -13,7 +13,50 @@ Meta AI / OpenAI generation — and local image upscaling — over a simple REST
 
 ---
 
+## Index - read only what you need
+
+This document is long; you do not need all of it. Find your task on the left and read the section on the right
+(search for the section heading).
+
+**By how you connect**
+
+| You want to | Read |
+|---|---|
+| Let an AI agent use G-Labs as ready-made tools (MCP) | "MCP - connect an AI agent with one prompt" |
+| Call REST from a script, n8n, Make | "Quick start", then §2 (auth), §4 (submit → poll → download) |
+| Use an OpenAI-compatible library / tool | §12 |
+| See every endpoint | §3 |
+
+**By platform (page in the app)**
+
+| Platform | Endpoint | Read |
+|---|---|---|
+| Flow Image, Google Pics, Meta Muse (image), Dreamina (image) | `POST /api/image/generate` | §5.1 |
+| Flow Video (Veo, Omni), Google Vids, Meta Muse (video), Dreamina (video) | `POST /api/video/generate` | §5.2 |
+| Grok Imagen | `POST /api/grok/generate` | §5.3 |
+| Meta Vibes | `POST /api/meta/generate` | §5.4, §6.2 |
+| GPT Image | `POST /api/openai/generate` | §5.5 |
+| Image Upscaler | `POST /api/upscale/generate` | §5.6 |
+| Character library, pre-upload | `/api/characters`, `/api/preupload` | §5.8, §5.9, §6.3 |
+
+**By question**
+
+| Question | Read |
+|---|---|
+| Which models exist and what are their limits | §5.7, `GET /api/models` in §7 |
+| How to send reference images, what `@tag` is | §6, §6.1 |
+| What responses and task statuses look like | §7 |
+| A task failed: what the error code means, whether to retry | §8 |
+| Limits by plan / account tier, concurrency | §9 |
+| Runnable examples (cURL, Python, JavaScript, PowerShell) | §10 |
+| Quick check before handing over | §11 |
+
+---
+
 ## For AI agents - read this first
+
+> **MCP (from version 6.0.9, build of 5 Dec 2026):** to use G-Labs as ready-made tools inside your agent (no hand-written HTTP), see
+> [MCP - connect an AI agent with one prompt](#mcp---connect-an-ai-agent-with-one-prompt).
 
 You are an AI agent (Antigravity, Claude Code, Cursor, Codex...) and the user sent you this link? This section is
 enough to start; the numbered sections below are the detailed reference.
@@ -70,7 +113,7 @@ enough to start; the numbered sections below are the detailed reference.
 
 ## Quick start
 
-1. In the app: **Webhook** tab → **Start**. Copy the **port** (default `8765`) and the **API key**.
+1. In the app: the **MCP & REST API** page (formerly Webhook API) → **Start Server**. Copy the **port** (default `8765`) and the **API key**.
 2. Check that the server answers (no key needed):
    ```bash
    curl http://127.0.0.1:8765/api/health
@@ -93,6 +136,186 @@ enough to start; the numbered sections below are the detailed reference.
 Already using an OpenAI library or tool? Point it at `http://127.0.0.1:8765/v1` and go to §12.
 Read next: the request fields of each page (§5), reference images and `@tag` (§6), errors (§8),
 complete cURL / Python / JavaScript examples (§10).
+
+---
+
+## MCP - connect an AI agent with one prompt
+
+> Available from version 6.0.9 (the build of 5 Dec 2026; a 6.0.9 installed before that date needs a re-download). In the app: the **MCP & REST API** page (formerly Webhook API).
+
+G-Labs Studio ships an **MCP server** (Model Context Protocol) on top of the REST server: same port, same API key,
+same queue. An AI agent (Claude Code, Codex, Cursor, Claude Desktop...) connects and gets 9 tools to generate images
+and videos, upscale images and fetch results, without writing a single HTTP call. The REST API in the numbered
+sections below is unchanged; MCP is another way to reach the same work.
+
+| | |
+|---|---|
+| Endpoint | `http://127.0.0.1:8765/mcp` (Streamable HTTP, one `POST` per call) |
+| Auth | `Authorization: Bearer YOUR_API_KEY` or `X-API-Key: YOUR_API_KEY` |
+| Requirements | The server is running (MCP always runs with it), same plan as REST (see §9) |
+| Protocol versions | `2026-07-28` (no handshake) and the older `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05` |
+
+### Install with one prompt
+
+In the app, open the **MCP & REST API** page, pick your agent in the **Connect to** row, click **Copy** and paste it
+into the agent. The prompt looks like this:
+
+```text
+Set up the G-Labs Studio MCP in Claude Code for me: read the instructions at http://127.0.0.1:8765/mcp/setup?key=YOUR_API_KEY and follow them.
+```
+
+The agent downloads that page, registers the MCP server in itself and can use it in the same session. After that,
+just say what you want, for example:
+
+```text
+Use G-Labs to generate 1 image with the Nano Banana 2.1 model of Flow Image, aspect ratio 16:9, showing a red fox standing on a snowy hill at sunrise, then give me the file path
+```
+
+`GET /mcp/setup?key=...` returns a Markdown page written for agents: the command / config block for each client, a
+table of the models that can run right now by platform, and how to call the server over HTTP before the agent is
+restarted. The page prints the real API key, so it is served only with the correct key (in the `key` parameter or in a
+header as above); a wrong key gets `401`.
+
+### Manual install
+
+Use this when the agent cannot run commands or edit files itself. Replace `YOUR_API_KEY` and the port.
+
+**Claude Code** - run one command:
+
+```bash
+claude mcp add --transport http --scope user glabs http://127.0.0.1:8765/mcp --header "Authorization: Bearer YOUR_API_KEY"
+```
+
+**Codex** - add to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.glabs]
+url = "http://127.0.0.1:8765/mcp"
+http_headers = { "Authorization" = "Bearer YOUR_API_KEY" }
+```
+
+**Cursor** - add to `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "glabs": {
+      "url": "http://127.0.0.1:8765/mcp",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+**Claude Desktop** - add to `claude_desktop_config.json` (Windows: `%APPDATA%\Claude\`, macOS:
+`~/Library/Application Support/Claude/`). That file only takes command-type servers, so it goes through the
+`mcp-remote` bridge (Node.js required). Quit Claude Desktop completely and reopen it.
+
+```json
+{
+  "mcpServers": {
+    "glabs": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "http://127.0.0.1:8765/mcp", "--header", "X-API-Key:YOUR_API_KEY"]
+    }
+  }
+}
+```
+
+If the server listens on an address other than `127.0.0.1` (local network), append `"--allow-http"` to `args`.
+
+### The nine tools
+
+| Tool | What it does | REST equivalent |
+|---|---|---|
+| `list_models` | Models that can run now, with ratios, resolutions, durations, modes | `GET /v1/models` |
+| `list_accounts` | Which platforms have usable accounts and how many jobs run at once | `GET /api/accounts` |
+| `list_characters` | The character library (`@name` in a Flow prompt) | `GET /api/characters` |
+| `generate_image` | Generate images, wait, return file paths + a preview | `POST /api/*/generate` |
+| `generate_video` | Generate a video, return the `task_id` at once | `POST /api/*/generate` |
+| `upscale_image` | Upscale one image with the local Real-ESRGAN engine | `POST /api/upscale/generate` |
+| `get_task` | Status of a task and its result files | `GET /api/status/{task_id}` |
+| `list_tasks` | Recent tasks | `GET /api/tasks` |
+| `stop_task` | Stop **one** pending / running task | `POST /api/stop/{task_id}` |
+
+Main parameters:
+
+- `generate_image`: `prompt`, `model` (required); `aspect_ratio`, `count` (1-4, one task per image),
+  `reference_images` (file paths), `upscale` (`"2K"`, `"4K"`), `mode`, `options`, `wait_seconds`, `preview`.
+- `generate_video`: `prompt`, `model` (required); `aspect_ratio`, `resolution`, `seconds`, `start_image`,
+  `end_image` (Flow and Meta Vibes models only, needs `start_image`), `reference_images` (needs `mode`), `mode`,
+  `options`, `wait_seconds`.
+- `upscale_image`: `image_path` (required); `model`, `scale` (2-8), `format`, `options`, `wait_seconds`, `preview`.
+- `get_task`: `task_id` (required); `wait_seconds`, `preview`.
+
+`tools/list` returns the full schema of every tool.
+
+### Picking a model: name + platform
+
+`model` is an `id` from `list_models` (e.g. `flow/nano_banana_2`, `flow/veo_31_lite`). Each model also carries a
+`platform` field with the name of its page in the app:
+
+| `platform` | Type |
+|---|---|
+| Flow Image | image |
+| Flow Video | video |
+| Google Pics | image |
+| Google Vids | video |
+| Meta Muse | image, video |
+| Grok Imagen | image, video |
+| Meta Vibes | image, video |
+| GPT Image | image |
+| Dreamina | image, video |
+| Image Upscaler | image upscale |
+
+The same model name can exist on several platforms (e.g. Nano Banana 2.1 is on both Flow Image and Dreamina), so
+name both: "Nano Banana 2.1 of Flow Image". `list_models` takes `type` (`image` / `video` / `upscale`) and `provider`
+(a platform name as above, or a code such as `google-flow`, `grok`...) as filters.
+
+### How the tools answer
+
+- **Results are file paths on the computer** (`files`) plus `/api/files/...` links (`urls`). A finished image also
+  comes with a small preview so the agent can look at it; turn it off with `preview: false`.
+- **One call waits at most 50 seconds.** `generate_image` waits 45 seconds by default, `generate_video` 10 seconds,
+  `get_task` 40 seconds. If the work is not done, the tool returns `status: "pending"` / `"running"` with the
+  `task_id`; call `get_task` until it is `completed` or `failed`. A larger `wait_seconds` still waits 50 seconds.
+- **Input images are absolute paths on the computer running the app** (`reference_images`, `start_image`,
+  `end_image`, `image_path`). MCP does not take base64; to send an image from another machine use REST.
+- **Fixable errors** (missing parameter, unknown model, invalid ratio, plan too low, failed task) come back in the
+  result with `isError: true` and a sentence saying what to change. Task error codes are the same as REST (§8).
+- **`options`** passes advanced REST fields (§5) into the request. It cannot set what the tool has its own
+  parameters for: prompt, model, input images, count, length.
+- **Every generation spends account quota.** The generating tools are marked as having side effects, so an agent
+  in ask-first mode will request approval; read-only tools run straight away.
+
+### Calling it over plain HTTP
+
+No MCP client needed: each call is one JSON-RPC `POST` to `/mcp`, with no handshake.
+
+```bash
+curl -s http://127.0.0.1:8765/mcp -H "Authorization: Bearer YOUR_API_KEY" -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_models","arguments":{"type":"image"}}}'
+```
+
+The answer is JSON: `result.content[0].text` holds the tool's own JSON. `{"jsonrpc":"2.0","id":1,"method":"tools/list"}`
+returns the tool list with parameter schemas.
+
+### Safety
+
+- Only requests with the correct API key are served. By default the server listens on `127.0.0.1` only.
+- A request carrying the `Origin` header of a domain name (a web page open in a browser) is refused with `403`;
+  only `localhost` and IP addresses of this computer / the local network are accepted.
+- No tool deletes files, changes settings or touches accounts. `stop_task` stops exactly one task by `task_id`.
+
+### Troubleshooting
+
+| Symptom | Usual cause |
+|---|---|
+| The agent cannot connect | The server is off or the port is wrong |
+| `401` | Wrong API key, or a new key was just generated: copy the prompt again and reinstall |
+| Installed but the agent shows no tools | Restart the agent (Claude Desktop must be fully quit) |
+| A tool says the MAX plan is required | The current plan does not include MCP / REST API |
+| "The operation timed out" | The agent cut the call; call `get_task` again with the `task_id` you have |
 
 ---
 
@@ -200,6 +423,9 @@ handled, so browser-based clients work.
 | `GET`  | `/api/accounts` | ✅ | **Usable accounts + thread capacity of every provider** (also `/v1/accounts`, since 6.0.4) - see §7 |
 | `GET`  | `/api/models` | ✅ | **Model catalogue of every page** in the OpenAI format (also `/v1/models`, `/v1/models/{id}`) - see §7 |
 | `POST` | `/api/stop` | ✅ | **Stop** every pending / running task — or one: `/api/stop/{task_id}` or body `{"task_id": "..."}`. Needs the API key only (no MAX check), so a client can always cancel. |
+| `POST` | `/mcp` | ✅ | **MCP** server for AI agents: 9 tools on the same queue (see the MCP section) |
+| `GET`  | `/mcp/setup?key=...` | ✅ | Instructions page for an agent to install the MCP itself (key in the `key` parameter or a header) |
+| `GET`  | `/api/setup?key=...` | ✅ | Short REST quick start for an AI agent (**MCP & REST API** page → REST API block → the AI agent tab copies a ready prompt) |
 | `POST` | `/v1/images/generations` | ✅ | **OpenAI-compatible** image generation (waits, returns `url` / `b64_json`) - see §12 |
 | `POST` | `/v1/images/edits` | ✅ | **OpenAI-compatible** image edit from reference images (JSON or multipart) - §12 |
 | `POST` | `/v1/videos` | ✅ | **OpenAI-compatible** video creation (returns a video object) - §12 |
