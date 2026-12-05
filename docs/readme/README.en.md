@@ -1,6 +1,6 @@
 <h1 align="center">G-Labs Studio</h1>
 
-<p align="center"><b>One desktop app to batch-generate images &amp; videos across every major AI - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image 2, Meta Vibes and Grok - plus video tools, a node workflow and a Webhook API.</b></p>
+<p align="center"><b>One desktop app to batch-generate images &amp; videos across every major AI - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image 2, Meta Vibes, Meta Muse, Dreamina and Grok - plus video tools, a node workflow and MCP &amp; REST API.</b></p>
 
 <p align="center">
   <b>English</b> ·
@@ -102,14 +102,14 @@ Every page header carries a live **status strip** - *Running · Queued · Done �
 
 ![G-Labs Studio](../screenshots/en/flow-image.webp)
 
-- **Every major generator, one app** - Google Flow (image + video), Google Vids, Google Pics, GPT Image 2, Meta Vibes and Grok, each on its own page with the models and ratios that provider supports.
+- **Every major generator, one app** - Google Flow (image + video), Google Vids, Google Pics, GPT Image 2, Meta Vibes, Meta Muse, Dreamina and Grok, each on its own page with the models and ratios that provider supports.
 - **Built for batches** - paste a prompt list (one per line) or import `.txt`/Excel; each prompt becomes a row. Reference images auto-match by file name. Run the whole list with the number of parallel threads you choose.
 - **Add first, run when ready** - rows go into a queue; **Run / Pause / Stop** are separate. Nothing starts until you say so, and the queue manager lets you reorder and inspect.
 - **Automatic Gemini ✦ logo removal** - Google Pics images and Google Vids videos are cleaned right after download (turn on **Show Gemini logo** to keep it). Files without the logo are left untouched.
 - **Character library** - save a character once (reference image + voice + notes) and call it with `@name` in Flow Image, Flow Video and Google Vids prompts to keep scenes consistent.
 - **Workflow (node graph)** - wire nodes into a pipeline: prompt → image → video → extract the last frame → next video, plus a **Merge Video** node that joins two clips with a transition.
 - **Video Tools** - timeline video editing, subtitle-synced image slideshows, video splitting, frame extraction and video logo removal, right inside the app.
-- **Image Upscaler** on your own machine and a **Webhook API** for automation.
+- **Image Upscaler** on your own machine and **MCP & REST API** for automation.
 - **Resilient** - results are verified and auto-saved; sessions are restored; failed rows retry.
 - **Light / Dark theme**, tier-aware UI, and **15 languages**.
 
@@ -161,6 +161,18 @@ Create images and videos on Meta Vibes in four tabs: **Text → Image**, **Text 
 
 Text → Image, Image → Image, Text → Video and Image → Video through Grok Imagine (your signed-in `grok.com` tab, via the Auth Helper extension). Images come in **8 aspect ratios** (including 4:3, 21:9, 5:2); videos render at **480p / 720p / 1080p**. Image → Video has two modes: **First frame** (the image opens the clip) and **Reference images** (up to 14 guide images).
 
+### 🌙 Dreamina
+
+![Dreamina](../screenshots/en/dreamina.webp)
+
+Batch-generate images and videos on Dreamina with your own accounts - three tabs (Text | Image → Image, Text | Image → Video, Components → Video), with support for Dreamina's Unlimited runs.
+
+### 🪄 Meta Muse
+
+![Meta Muse](../screenshots/en/muse.webp)
+
+Batch-generate images and videos on Meta Muse with your own accounts, in the same queue-based table as the other pages.
+
 ### 👤 Characters
 
 ![Characters](../screenshots/en/characters.webp)
@@ -203,11 +215,11 @@ Five tabs on one page:
 
 Enlarge and sharpen images right on your computer - add single images or a whole folder, pick an AI model (Real-ESRGAN, UltraSharp, Remacri…) and a 2x-8x scale, follow per-row progress and compare before/after.
 
-### 🌐 Webhook API
+### 🌐 MCP & REST API
 
-![Webhook API](../screenshots/en/webhook.webp)
+![MCP & REST API](../screenshots/en/webhook.webp)
 
-Turn the app into a local automation server (MAX plan) so n8n, Make, Zapier, scripts or AI agents can push jobs into the app's queue. Start it, copy your API key, and POST jobs to `/api/image/generate`, `/api/video/generate`, `/api/grok/generate`, `/api/meta/generate`, `/api/openai/generate` or `/api/upscale/generate`, then poll `/api/status/<id>`. The page lists every model and its supported aspect ratios. Full schema: [`WEBHOOK_INTEGRATION.en.md`](../../WEBHOOK_INTEGRATION.en.md).
+Let AI agents and automation tools drive the app (MAX plan). **MCP:** start the server, copy the one-line prompt from the page into Claude Code, Codex, Cursor or Claude Desktop, and the agent sets itself up at `/mcp`, then creates images and videos from what you say. **REST API:** n8n, Make, Zapier or your own scripts POST jobs to `/api/image/generate`, `/api/video/generate`, `/api/grok/generate`, `/api/meta/generate`, `/api/openai/generate` or `/api/upscale/generate`, then poll `/api/status/<id>`. Full reference: [`WEBHOOK_INTEGRATION.en.md`](../../WEBHOOK_INTEGRATION.en.md).
 
 ---
 
@@ -224,7 +236,7 @@ Each page has its own subfolder inside `output` (one smaller folder per run); yo
 
 ## Troubleshooting
 
-**Everything is locked / the purchase screen keeps opening** - your plan expired, or the account signed in on another machine. Check the tier badge (bottom-left) and renew. Google Vids and Google Pics need a PLUS/MAX plan; the Webhook API needs MAX.
+**Everything is locked / the purchase screen keeps opening** - your plan expired, or the account signed in on another machine. Check the tier badge (bottom-left) and renew. Google Vids and Google Pics need a PLUS/MAX plan; MCP & REST API needs MAX.
 
 **A Grok generation does nothing** - Grok runs through your `grok.com` tab. Install/enable the **Auth Helper** browser extension (Settings → Grok Account) and make sure you're signed in to grok.com.
 

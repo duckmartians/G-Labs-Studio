@@ -1,6 +1,6 @@
 <h1 align="center">G-Labs Studio</h1>
 
-<p align="center"><b>一款桌面应用，在所有主流 AI 上批量生成图像与视频 -- Google Flow（Veo 3.1、Omni Flash、Nano Banana）、Google Vids、Google Pics、ChatGPT GPT Image 2、Meta Vibes 和 Grok -- 另有视频工具、节点工作流和 Webhook API。</b></p>
+<p align="center"><b>一款桌面应用，在所有主流 AI 上批量生成图像与视频 -- Google Flow（Veo 3.1、Omni Flash、Nano Banana）、Google Vids、Google Pics、ChatGPT GPT Image 2、Meta Vibes、Meta Muse、Dreamina 和 Grok -- 另有视频工具、节点工作流和 MCP &amp; REST API。</b></p>
 
 <p align="center">
   <a href="README.en.md">English</a> ·
@@ -102,14 +102,14 @@
 
 ![G-Labs Studio](../screenshots/en/flow-image.webp)
 
-- **所有主流生成器，一款应用** -- Google Flow（图像 + 视频）、Google Vids、Google Pics、GPT Image 2、Meta Vibes 和 Grok，各自拥有独立页面，配备该提供商所支持的模型和比例。
+- **所有主流生成器，一款应用** -- Google Flow（图像 + 视频）、Google Vids、Google Pics、GPT Image 2、Meta Vibes、Meta Muse、Dreamina 和 Grok，各自拥有独立页面，配备该提供商所支持的模型和比例。
 - **为批量而生** -- 粘贴一列提示词（每行一条）或导入 `.txt`/Excel；每条提示词成为一行。参考图像按文件名自动匹配。以你选择的并行线程数运行整个列表。
 - **先添加，就绪再运行** -- 各行进入队列；**Run / Pause / Stop** 相互独立。在你下令之前不会启动任何任务，队列管理器让你可以重新排序和检查。
 - **自动去除 Gemini ✦ 徽标** -- Google Pics 图像和 Google Vids 视频在下载后立即被清理（开启 **显示 Gemini 徽标** 即可保留）。没有徽标的文件保持原样。
 - **角色库** -- 一次保存一个角色（参考图像 + 语音 + 备注），在 Flow 图片、Flow 视频和 Google Vids 的提示词中用 `@name` 调用，让各个场景保持一致。
 - **Workflow（节点图）** -- 将节点连成一条流水线：提示词 → 图像 → 视频 → 提取末帧 → 下一段视频，还有一个 **合并视频** 节点，用转场拼接两段片段。
 - **视频工具** -- 时间轴视频编辑、与字幕同步的图片幻灯片、视频分割、帧提取和视频去水印，全部在应用内完成。
-- 在你自己电脑上运行的 **图片放大**，以及用于自动化的 **Webhook API**。
+- 在你自己电脑上运行的 **图片放大**，以及用于自动化的 **MCP & REST API**。
 - **稳健可靠** -- 结果经过校验并自动保存；会话可恢复；失败的行会重试。
 - **浅色 / 深色主题**、感知等级的 UI，以及 **15 种语言**。
 
@@ -161,6 +161,18 @@
 
 通过 Grok Imagine 进行 文本 → 图像、图像 → 图像、文本 → 视频 和 图像 → 视频（在你已登录的 `grok.com` 标签页中运行，借助 Auth Helper 扩展）。图像提供 **8 种宽高比**（含 4:3、21:9、5:2）；视频以 **480p / 720p / 1080p** 渲染。图像 → 视频有两种模式：**首帧**（图像作为片段的开头）和 **参考图片**（最多 14 张引导图像）。
 
+### 🌙 Dreamina
+
+![Dreamina](../screenshots/en/dreamina.webp)
+
+用你自己的账号在 Dreamina 上批量生成图像和视频：三个标签页（文本 | 图像 → 图像、文本 | 图像 → 视频、组件 → 视频），并支持 Dreamina 的 Unlimited 生成。
+
+### 🪄 Meta Muse
+
+![Meta Muse](../screenshots/en/muse.webp)
+
+用你自己的账号在 Meta Muse 上批量生成图像和视频，使用与其他页面相同的队列表格。
+
 ### 👤 角色
 
 ![角色](../screenshots/en/characters.webp)
@@ -203,11 +215,11 @@
 
 直接在你的电脑上放大并锐化图像 -- 添加单张图像或整个文件夹，选择 AI 模型（Real-ESRGAN、UltraSharp、Remacri……）和 2x-8x 倍数，查看每行的进度并对比前后效果。
 
-### 🌐 Webhook API
+### 🌐 MCP & REST API
 
-![Webhook API](../screenshots/en/webhook.webp)
+![MCP & REST API](../screenshots/en/webhook.webp)
 
-把应用变成一个本地自动化服务器（MAX 套餐），让 n8n、Make、Zapier、脚本或 AI 代理可以把任务推送到应用的队列中。启动它，复制你的 API key，向 `/api/image/generate`、`/api/video/generate`、`/api/grok/generate`、`/api/meta/generate`、`/api/openai/generate` 或 `/api/upscale/generate` POST 任务，然后轮询 `/api/status/<id>`。该页面列出每个模型及其支持的宽高比。完整架构：[`WEBHOOK_INTEGRATION.en.md`](../../WEBHOOK_INTEGRATION.en.md)。
+让 AI 代理和自动化工具操控应用（MAX 套餐）。**MCP：**启动服务器，把页面上的一行提示词复制到 Claude Code, Codex, Cursor 或 Claude Desktop，代理会自行完成到 `/mcp` 的连接设置，然后按你说的话生成图像和视频。**REST API：**n8n、Make、Zapier 或你自己的脚本向 `/api/image/generate`, `/api/video/generate`, `/api/grok/generate`, `/api/meta/generate`, `/api/openai/generate` 或 `/api/upscale/generate` POST 任务，然后轮询 `/api/status/<id>`。完整参考：[`WEBHOOK_INTEGRATION.en.md`](../../WEBHOOK_INTEGRATION.en.md)。
 
 ---
 
@@ -224,7 +236,7 @@
 
 ## 故障排查
 
-**一切都被锁定 / 购买界面不断弹出** -- 你的套餐已过期，或该账户在另一台设备上登录了。检查等级徽章（左下角）并续期。Google Vids 和 Google Pics 需要 PLUS/MAX 套餐；Webhook API 需要 MAX。
+**一切都被锁定 / 购买界面不断弹出** -- 你的套餐已过期，或该账户在另一台设备上登录了。检查等级徽章（左下角）并续期。Google Vids 和 Google Pics 需要 PLUS/MAX 套餐；MCP & REST API 需要 MAX。
 
 **Grok 生成没有反应** -- Grok 通过你的 `grok.com` 标签页运行。安装/启用 **Auth Helper** 浏览器扩展（设置 → Grok 账户），并确保你已登录 grok.com。
 

@@ -1,6 +1,6 @@
 <h1 align="center">G-Labs Studio</h1>
 
-<p align="center"><b>Một ứng dụng desktop để tạo hàng loạt ảnh &amp; video trên mọi nền tảng AI lớn - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image 2, Meta Vibes và Grok - kèm công cụ video, workflow dạng node và Webhook API.</b></p>
+<p align="center"><b>Một ứng dụng desktop để tạo hàng loạt ảnh &amp; video trên mọi nền tảng AI lớn - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image 2, Meta Vibes, Meta Muse, Dreamina và Grok - kèm công cụ video, workflow dạng node và MCP &amp; REST API.</b></p>
 
 <p align="center">
   <b>Tiếng Việt</b> ·
@@ -102,14 +102,14 @@ Mỗi tiêu đề trang mang một **thanh trạng thái** trực tiếp - *Đan
 
 ![G-Labs Studio](docs/screenshots/vi/flow-image.webp)
 
-- **Mọi trình tạo lớn, trong một ứng dụng** - Google Flow (ảnh + video), Google Vids, Google Pics, GPT Image 2, Meta Vibes và Grok, mỗi cái trên trang riêng với các mô hình và tỷ lệ mà nhà cung cấp đó hỗ trợ.
+- **Mọi trình tạo lớn, trong một ứng dụng** - Google Flow (ảnh + video), Google Vids, Google Pics, GPT Image 2, Meta Vibes, Meta Muse, Dreamina và Grok, mỗi cái trên trang riêng với các mô hình và tỷ lệ mà nhà cung cấp đó hỗ trợ.
 - **Được thiết kế để làm hàng loạt** - dán một danh sách prompt (mỗi dòng một prompt) hoặc nhập tệp `.txt`/Excel; mỗi prompt thành một dòng. Ảnh tham chiếu tự khớp theo tên tệp. Chạy cả danh sách với số luồng đồng thời bạn chọn.
 - **Thêm trước, chạy khi sẵn sàng** - các dòng vào hàng đợi; **Run / Pause / Stop** tách riêng. Không có gì khởi chạy cho tới khi bạn ra lệnh, và trình quản lý hàng đợi cho phép bạn sắp xếp lại và kiểm tra.
 - **Tự xoá logo Gemini ✦** - ảnh Google Pics và video Google Vids được gỡ logo ngay sau khi tải về (muốn giữ logo thì bật **Hiển thị logo Gemini**). Tệp không có logo được để nguyên.
 - **Kho nhân vật** - lưu một nhân vật một lần (ảnh tham chiếu + giọng + ghi chú) và gọi bằng `@tên` trong prompt ở Flow Ảnh, Flow Video và Google Vids để các cảnh không lệch nhau.
 - **Workflow (đồ thị node)** - nối các node thành một pipeline: prompt → ảnh → video → tách khung hình cuối → video kế tiếp, cùng node **Ghép video** nối hai clip có chuyển cảnh.
 - **Công cụ Video** - chỉnh sửa video trên timeline, slide ảnh khớp phụ đề, chia video, xuất khung hình và xoá logo video, ngay trong app.
-- **Nâng Cấp Ảnh** ngay trên máy và **Webhook API** cho tự động hoá.
+- **Nâng Cấp Ảnh** ngay trên máy và **MCP & REST API** cho tự động hoá.
 - **Bền bỉ** - kết quả được kiểm tra và tự lưu; phiên làm việc được khôi phục; các dòng thất bại thử lại.
 - **Giao diện Sáng / Tối**, UI theo hạng, và **15 ngôn ngữ**.
 
@@ -161,6 +161,18 @@ Tạo ảnh và video trên Meta Vibes, bốn tab: **Văn bản → Ảnh**, **V
 
 Văn bản → Ảnh, Ảnh → Ảnh, Văn bản → Video và Ảnh → Video qua Grok Imagine (tab `grok.com` đã đăng nhập của bạn thông qua tiện ích Auth Helper). Ảnh có **8 tỷ lệ khung hình** (gồm 4:3, 21:9, 5:2); video tạo ở **480p / 720p / 1080p**. Ảnh → Video có hai chế độ: **Khung hình đầu** (ảnh mở đầu clip) và **Ảnh thành phần** (tối đa 14 ảnh dẫn hướng).
 
+### 🌙 Dreamina
+
+![Dreamina](docs/screenshots/vi/dreamina.webp)
+
+Tạo hàng loạt ảnh và video trên Dreamina bằng tài khoản của bạn - ba tab (Văn bản | Ảnh → Ảnh, Văn bản | Ảnh → Video, Thành phần → Video), có hỗ trợ lượt Unlimited của Dreamina.
+
+### 🪄 Meta Muse
+
+![Meta Muse](docs/screenshots/vi/muse.webp)
+
+Tạo hàng loạt ảnh và video trên Meta Muse bằng tài khoản của bạn, trong cùng kiểu bảng hàng đợi như các trang khác.
+
 ### 👤 Nhân vật
 
 ![Nhân vật](docs/screenshots/vi/characters.webp)
@@ -203,11 +215,11 @@ Năm tab trong một trang:
 
 Phóng to và làm nét ảnh ngay trên máy - thêm từng ảnh hoặc cả thư mục, chọn mô hình AI (Real-ESRGAN, UltraSharp, Remacri…) và tỷ lệ 2x-8x, theo dõi tiến độ từng dòng và so sánh trước/sau.
 
-### 🌐 Webhook API
+### 🌐 MCP & REST API
 
-![Webhook API](docs/screenshots/vi/webhook.webp)
+![MCP & REST API](docs/screenshots/vi/webhook.webp)
 
-Biến ứng dụng thành máy chủ tự động hóa cục bộ (gói MAX) để n8n, Make, Zapier, script hay AI agent đẩy việc vào hàng đợi của app. Khởi chạy nó, sao chép API key, và POST các tác vụ tới `/api/image/generate`, `/api/video/generate`, `/api/grok/generate`, `/api/meta/generate`, `/api/openai/generate` hoặc `/api/upscale/generate`, rồi truy vấn `/api/status/<id>`. Trang liệt kê mọi mô hình và các tỷ lệ khung hình được hỗ trợ. Lược đồ đầy đủ: [`WEBHOOK_INTEGRATION.vi.md`](WEBHOOK_INTEGRATION.vi.md).
+Cho AI agent và công cụ tự động hoá điều khiển app (gói MAX). **MCP:** khởi chạy server, sao chép câu prompt một dòng trên trang rồi dán vào Claude Code, Codex, Cursor hoặc Claude Desktop; agent tự cài kết nối tới `/mcp`, sau đó tạo ảnh và video theo lời bạn nói. **REST API:** n8n, Make, Zapier hay script của bạn POST tác vụ tới `/api/image/generate`, `/api/video/generate`, `/api/grok/generate`, `/api/meta/generate`, `/api/openai/generate` hoặc `/api/upscale/generate`, rồi truy vấn `/api/status/<id>`. Tài liệu đầy đủ: [`WEBHOOK_INTEGRATION.vi.md`](WEBHOOK_INTEGRATION.vi.md).
 
 ---
 
@@ -224,7 +236,7 @@ Mỗi trang có một thư mục con riêng trong `output` (mỗi lần chạy m
 
 ## Khắc phục sự cố
 
-**Mọi thứ bị khóa / màn hình mua hàng cứ mở ra** - gói của bạn đã hết hạn, hoặc tài khoản đã đăng nhập trên một máy khác. Kiểm tra huy hiệu hạng (góc dưới bên trái) và gia hạn. Google Vids và Google Pics cần gói PLUS/MAX; Webhook API cần gói MAX.
+**Mọi thứ bị khóa / màn hình mua hàng cứ mở ra** - gói của bạn đã hết hạn, hoặc tài khoản đã đăng nhập trên một máy khác. Kiểm tra huy hiệu hạng (góc dưới bên trái) và gia hạn. Google Vids và Google Pics cần gói PLUS/MAX; MCP & REST API cần gói MAX.
 
 **Một bản tạo Grok không làm gì cả** - Grok chạy qua tab `grok.com` của bạn. Cài đặt/bật tiện ích trình duyệt **Auth Helper** (Cài Đặt → Tài khoản Grok) và đảm bảo bạn đã đăng nhập grok.com.
 

@@ -1,6 +1,6 @@
 <h1 align="center">G-Labs Studio</h1>
 
-<p align="center"><b>Eine Desktop-App zur Stapelerzeugung von Bildern &amp; Videos über alle großen KI-Anbieter hinweg - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image 2, Meta Vibes und Grok - plus Video-Werkzeuge, ein Node-Workflow und eine Webhook-API.</b></p>
+<p align="center"><b>Eine Desktop-App zur Stapelerzeugung von Bildern &amp; Videos über alle großen KI-Anbieter hinweg - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image 2, Meta Vibes, Meta Muse, Dreamina und Grok - plus Video-Werkzeuge, ein Node-Workflow und eine MCP &amp; REST API.</b></p>
 
 <p align="center">
   <a href="README.en.md">English</a> ·
@@ -102,14 +102,14 @@ Jeder Seitenkopf trägt eine Live-**Statusleiste** - *Läuft · Warteschlange ·
 
 ![G-Labs Studio](../screenshots/en/flow-image.webp)
 
-- **Jeder große Generator, eine App** - Google Flow (Bild + Video), Google Vids, Google Pics, GPT Image 2, Meta Vibes und Grok, jeweils auf einer eigenen Seite mit den Modellen und Seitenverhältnissen, die der Anbieter unterstützt.
+- **Jeder große Generator, eine App** - Google Flow (Bild + Video), Google Vids, Google Pics, GPT Image 2, Meta Vibes, Meta Muse, Dreamina und Grok, jeweils auf einer eigenen Seite mit den Modellen und Seitenverhältnissen, die der Anbieter unterstützt.
 - **Für Stapel gebaut** - füge eine Prompt-Liste ein (einer pro Zeile) oder importiere `.txt`/Excel; jeder Prompt wird zu einer Zeile. Referenzbilder werden anhand des Dateinamens automatisch zugeordnet. Führe die ganze Liste mit der von dir gewählten Anzahl paralleler Threads aus.
 - **Erst hinzufügen, dann starten, wenn du bereit bist** - Zeilen wandern in eine Warteschlange; **Run / Pause / Stop** sind getrennt. Nichts startet, bevor du es sagst, und der Warteschlangen-Manager erlaubt dir, umzusortieren und zu prüfen.
 - **Automatische Entfernung des Gemini ✦-Logos** - Google-Pics-Bilder und Google-Vids-Videos werden direkt nach dem Download bereinigt (schalte **Gemini-Logo anzeigen** ein, um es zu behalten). Dateien ohne Logo bleiben unverändert.
 - **Charakterbibliothek** - speichere einen Charakter einmal (Referenzbild + Stimme + Notizen) und rufe ihn mit `@name` in Prompts von Flow Image, Flow Video und Google Vids auf, um Szenen konsistent zu halten.
 - **Workflow (Node-Graph)** - verdrahte Knoten zu einer Pipeline: Prompt → Bild → Video → letztes Bild extrahieren → nächstes Video, plus einen **Video zusammenfügen**-Knoten, der zwei Clips mit einem Übergang verbindet.
 - **Video-Tools** - Videobearbeitung auf der Timeline, untertitelsynchrone Bild-Diashows, Video-Aufteilung, Frame-Extraktion und Video-Logo-Entfernung, direkt in der App.
-- **Bild-Hochskalierer** auf deinem eigenen Rechner und eine **Webhook-API** für Automatisierung.
+- **Bild-Hochskalierer** auf deinem eigenen Rechner und eine **MCP & REST API** für Automatisierung.
 - **Widerstandsfähig** - Ergebnisse werden verifiziert und automatisch gespeichert; Sitzungen werden wiederhergestellt; fehlgeschlagene Zeilen werden erneut versucht.
 - **Helles / dunkles Design**, stufenbewusste Oberfläche und **15 Sprachen**.
 
@@ -161,6 +161,18 @@ Erstelle Bilder und Videos auf Meta Vibes in vier Tabs: **Text → Bild**, **Tex
 
 Text → Bild, Bild → Bild, Text → Video und Bild → Video über Grok Imagine (dein angemeldeter `grok.com`-Tab, per Auth Helper-Erweiterung). Bilder gibt es in **8 Seitenverhältnissen** (inkl. 4:3, 21:9, 5:2); Videos werden in **480p / 720p / 1080p** gerendert. Bild → Video hat zwei Modi: **Erstes Bild** (das Bild eröffnet den Clip) und **Referenzbilder** (bis zu 14 leitende Bilder).
 
+### 🌙 Dreamina
+
+![Dreamina](../screenshots/en/dreamina.webp)
+
+Erzeuge Bilder und Videos auf Dreamina stapelweise mit deinen eigenen Konten - drei Tabs (Text | Bild → Bild, Text | Bild → Video, Komponenten → Video), mit Unterstützung für Dreaminas Unlimited-Läufe.
+
+### 🪄 Meta Muse
+
+![Meta Muse](../screenshots/en/muse.webp)
+
+Erzeuge Bilder und Videos auf Meta Muse stapelweise mit deinen eigenen Konten, in derselben Warteschlangen-Tabelle wie auf den anderen Seiten.
+
 ### 👤 Charaktere
 
 ![Charaktere](../screenshots/en/characters.webp)
@@ -203,11 +215,11 @@ Fünf Tabs auf einer Seite:
 
 Vergrößere und schärfe Bilder direkt auf deinem Computer - füge einzelne Bilder oder einen ganzen Ordner hinzu, wähle ein KI-Modell (Real-ESRGAN, UltraSharp, Remacri…) und einen Faktor von 2x-8x, verfolge den Fortschritt pro Zeile und vergleiche vorher/nachher.
 
-### 🌐 Webhook-API
+### 🌐 MCP & REST API
 
-![Webhook-API](../screenshots/en/webhook.webp)
+![MCP & REST API](../screenshots/en/webhook.webp)
 
-Verwandle die App in einen lokalen Automatisierungsserver (MAX-Plan), damit n8n, Make, Zapier, Skripte oder KI-Agenten Aufträge in die Warteschlange der App schieben können. Starte ihn, kopiere deinen API-Schlüssel und sende POST-Aufträge an `/api/image/generate`, `/api/video/generate`, `/api/grok/generate`, `/api/meta/generate`, `/api/openai/generate` oder `/api/upscale/generate`, und frage dann `/api/status/<id>` ab. Die Seite listet jedes Modell und seine unterstützten Seitenverhältnisse auf. Vollständiges Schema: [`WEBHOOK_INTEGRATION.en.md`](../../WEBHOOK_INTEGRATION.en.md).
+Lass KI-Agenten und Automatisierungstools die App steuern (MAX-Plan). **MCP:** Starte den Server, kopiere den einzeiligen Prompt von der Seite in Claude Code, Codex, Cursor oder Claude Desktop, und der Agent richtet die Verbindung zu `/mcp` selbst ein und erstellt danach Bilder und Videos nach deinen Anweisungen. **REST API:** n8n, Make, Zapier oder eigene Skripte senden POST-Aufträge an `/api/image/generate`, `/api/video/generate`, `/api/grok/generate`, `/api/meta/generate`, `/api/openai/generate` oder `/api/upscale/generate` und fragen dann `/api/status/<id>` ab. Vollständige Referenz: [`WEBHOOK_INTEGRATION.en.md`](../../WEBHOOK_INTEGRATION.en.md).
 
 ---
 
@@ -224,7 +236,7 @@ Jede Seite hat einen eigenen Unterordner in `output` (ein kleinerer Ordner pro D
 
 ## Fehlerbehebung
 
-**Alles ist gesperrt / der Kaufbildschirm öffnet sich immer wieder** - dein Plan ist abgelaufen, oder das Konto wurde auf einem anderen Gerät angemeldet. Prüfe das Stufen-Abzeichen (unten links) und verlängere. Google Vids und Google Pics benötigen einen PLUS/MAX-Plan; die Webhook-API benötigt MAX.
+**Alles ist gesperrt / der Kaufbildschirm öffnet sich immer wieder** - dein Plan ist abgelaufen, oder das Konto wurde auf einem anderen Gerät angemeldet. Prüfe das Stufen-Abzeichen (unten links) und verlängere. Google Vids und Google Pics benötigen einen PLUS/MAX-Plan; die MCP & REST API benötigt MAX.
 
 **Eine Grok-Generierung tut nichts** - Grok läuft über deinen `grok.com`-Tab. Installiere/aktiviere die **Auth Helper**-Browsererweiterung (Einstellungen → Grok-Konto) und stelle sicher, dass du bei grok.com angemeldet bist.
 

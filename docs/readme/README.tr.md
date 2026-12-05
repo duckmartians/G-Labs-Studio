@@ -1,6 +1,6 @@
 <h1 align="center">G-Labs Studio</h1>
 
-<p align="center"><b>Her büyük yapay zekâda toplu görsel ve video üretmek için tek bir masaüstü uygulaması - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image 2, Meta Vibes ve Grok - ayrıca video araçları, düğüm tabanlı bir workflow ve bir Webhook API.</b></p>
+<p align="center"><b>Her büyük yapay zekâda toplu görsel ve video üretmek için tek bir masaüstü uygulaması - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image 2, Meta Vibes, Meta Muse, Dreamina ve Grok - ayrıca video araçları, düğüm tabanlı bir workflow ve bir MCP &amp; REST API.</b></p>
 
 <p align="center">
   <a href="README.en.md">English</a> ·
@@ -102,14 +102,14 @@ Her sayfa başlığında canlı bir **durum şeridi** bulunur - *Çalışıyor �
 
 ![G-Labs Studio](../screenshots/en/flow-image.webp)
 
-- **Her büyük üreteç, tek uygulama** - Google Flow (görsel + video), Google Vids, Google Pics, GPT Image 2, Meta Vibes ve Grok, her biri kendi sayfasında, o sağlayıcının desteklediği modeller ve oranlarla.
+- **Her büyük üreteç, tek uygulama** - Google Flow (görsel + video), Google Vids, Google Pics, GPT Image 2, Meta Vibes, Meta Muse, Dreamina ve Grok, her biri kendi sayfasında, o sağlayıcının desteklediği modeller ve oranlarla.
 - **Toplu iş için tasarlandı** - bir istem listesi yapıştırın (satır başına bir tane) veya `.txt`/Excel içe aktarın; her istem bir satır olur. Referans görseller dosya adına göre otomatik eşleşir. Tüm listeyi seçtiğiniz sayıda paralel iş parçacığıyla çalıştırın.
 - **Önce ekle, hazır olunca çalıştır** - satırlar bir kuyruğa gider; **Run / Pause / Stop** ayrıdır. Siz söyleyene kadar hiçbir şey başlamaz ve kuyruk yöneticisi yeniden sıralayıp incelemenizi sağlar.
 - **Otomatik Gemini ✦ logosu kaldırma** - Google Pics görselleri ve Google Vids videoları indirmenin hemen ardından temizlenir (logoyu korumak için **Gemini logosunu göster**'i açın). Logosuz dosyalara dokunulmaz.
 - **Karakter kütüphanesi** - bir karakteri bir kez kaydedin (referans görsel + ses + notlar) ve sahneleri tutarlı tutmak için Flow Görsel, Flow Video ve Google Vids istemlerinde `@name` ile çağırın.
 - **Workflow (düğüm grafiği)** - düğümleri bir işlem hattına bağlayın: istem → görsel → video → son kareyi çıkar → sonraki video, artı iki klibi bir geçişle birleştiren bir **Video Birleştir** düğümü.
 - **Video Araçları** - zaman çizelgesinde video düzenleme, altyazıyla senkronize görsel slayt gösterileri, video bölme, kare çıkarma ve video logosu kaldırma, doğrudan uygulamanın içinde.
-- Kendi bilgisayarınızda **Görüntü Büyütme** ve otomasyon için bir **Webhook API**.
+- Kendi bilgisayarınızda **Görüntü Büyütme** ve otomasyon için bir **MCP & REST API**.
 - **Dayanıklı** - sonuçlar doğrulanır ve otomatik kaydedilir; oturumlar geri yüklenir; başarısız satırlar yeniden denenir.
 - **Açık / koyu tema**, kademeye duyarlı arayüz ve **15 dil**.
 
@@ -161,6 +161,18 @@ Meta Vibes'ta dört sekmede görsel ve video oluşturun: **Metin → Görsel**, 
 
 Grok Imagine aracılığıyla Metin → Görsel, Görsel → Görsel, Metin → Video ve Görsel → Video (Auth Helper uzantısı ile oturum açtığınız `grok.com` sekmeniz). Görseller **8 en boy oranında** gelir (4:3, 21:9, 5:2 dahil); videolar **480p / 720p / 1080p** olarak işlenir. Görsel → Video'nun iki modu vardır: **İlk kare** (görsel klibi açar) ve **Referans görselleri** (en fazla 14 yönlendirici görsel).
 
+### 🌙 Dreamina
+
+![Dreamina](../screenshots/en/dreamina.webp)
+
+Kendi hesaplarınızla Dreamina'da toplu görsel ve video üretin - üç sekme (Metin | Görsel → Görsel, Metin | Görsel → Video, Bileşenler → Video), Dreamina'nın Unlimited çalıştırmaları desteğiyle.
+
+### 🪄 Meta Muse
+
+![Meta Muse](../screenshots/en/muse.webp)
+
+Kendi hesaplarınızla Meta Muse'ta toplu görsel ve video üretin; diğer sayfalardakiyle aynı kuyruk tablosunda.
+
 ### 👤 Karakterler
 
 ![Karakterler](../screenshots/en/characters.webp)
@@ -203,11 +215,11 @@ Tek sayfada beş sekme:
 
 Görselleri doğrudan bilgisayarınızda büyütün ve keskinleştirin - tek tek görseller veya bütün bir klasör ekleyin, bir yapay zekâ modeli (Real-ESRGAN, UltraSharp, Remacri…) ve 2x-8x ölçek seçin, satır başına ilerlemeyi izleyin ve önce/sonra karşılaştırın.
 
-### 🌐 Webhook API
+### 🌐 MCP & REST API
 
-![Webhook API](../screenshots/en/webhook.webp)
+![MCP & REST API](../screenshots/en/webhook.webp)
 
-Uygulamayı yerel bir otomasyon sunucusuna dönüştürün (MAX planı); böylece n8n, Make, Zapier, betikler veya yapay zekâ ajanları uygulamanın kuyruğuna iş gönderebilir. Başlatın, API anahtarınızı kopyalayın ve `/api/image/generate`, `/api/video/generate`, `/api/grok/generate`, `/api/meta/generate`, `/api/openai/generate` veya `/api/upscale/generate` adreslerine iş POST edin, ardından `/api/status/<id>` sorgulayın. Sayfa her modeli ve desteklediği en boy oranlarını listeler. Tam şema: [`WEBHOOK_INTEGRATION.en.md`](../../WEBHOOK_INTEGRATION.en.md).
+Yapay zekâ ajanlarının ve otomasyon araçlarının uygulamayı yönetmesine izin verin (MAX planı). **MCP:** sunucuyu başlatın, sayfadaki tek satırlık istemi Claude Code, Codex, Cursor veya Claude Desktop'a yapıştırın; ajan `/mcp` bağlantısını kendisi kurar, ardından söylediklerinize göre görsel ve video üretir. **REST API:** n8n, Make, Zapier veya kendi betikleriniz `/api/image/generate`, `/api/video/generate`, `/api/grok/generate`, `/api/meta/generate`, `/api/openai/generate` veya `/api/upscale/generate` adreslerine iş POST eder, ardından `/api/status/<id>` sorgular. Tam başvuru: [`WEBHOOK_INTEGRATION.en.md`](../../WEBHOOK_INTEGRATION.en.md).
 
 ---
 
@@ -224,7 +236,7 @@ Her sayfanın `output` içinde kendi alt klasörü vardır (her çalıştırma i
 
 ## Sorun giderme
 
-**Her şey kilitli / satın alma ekranı sürekli açılıyor** - planınızın süresi doldu veya hesap başka bir makinede oturum açtı. Kademe rozetini (sol alt) kontrol edin ve yenileyin. Google Vids ve Google Pics için PLUS/MAX planı gerekir; Webhook API için MAX gerekir.
+**Her şey kilitli / satın alma ekranı sürekli açılıyor** - planınızın süresi doldu veya hesap başka bir makinede oturum açtı. Kademe rozetini (sol alt) kontrol edin ve yenileyin. Google Vids ve Google Pics için PLUS/MAX planı gerekir; MCP & REST API için MAX gerekir.
 
 **Bir Grok üretimi hiçbir şey yapmıyor** - Grok, `grok.com` sekmeniz üzerinden çalışır. **Auth Helper** tarayıcı uzantısını kurun/etkinleştirin (Ayarlar → Grok Hesabı) ve grok.com'da oturum açtığınızdan emin olun.
 

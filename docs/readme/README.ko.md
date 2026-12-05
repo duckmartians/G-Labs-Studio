@@ -1,6 +1,6 @@
 <h1 align="center">G-Labs Studio</h1>
 
-<p align="center"><b>모든 주요 AI에서 이미지 &amp; 비디오를 일괄 생성하는 하나의 데스크톱 앱 - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image 2, Meta Vibes 및 Grok - 여기에 동영상 도구, 노드 워크플로, Webhook API까지.</b></p>
+<p align="center"><b>모든 주요 AI에서 이미지 &amp; 비디오를 일괄 생성하는 하나의 데스크톱 앱 - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image 2, Meta Vibes, Meta Muse, Dreamina 및 Grok - 여기에 동영상 도구, 노드 워크플로, MCP &amp; REST API까지.</b></p>
 
 <p align="center">
   <a href="README.en.md">English</a> ·
@@ -102,14 +102,14 @@
 
 ![G-Labs Studio](../screenshots/en/flow-image.webp)
 
-- **모든 주요 생성기, 하나의 앱** - Google Flow (이미지 + 동영상), Google Vids, Google Pics, GPT Image 2, Meta Vibes 및 Grok. 각각 해당 제공자가 지원하는 모델과 비율과 함께 자체 페이지에 있습니다.
+- **모든 주요 생성기, 하나의 앱** - Google Flow (이미지 + 동영상), Google Vids, Google Pics, GPT Image 2, Meta Vibes, Meta Muse, Dreamina 및 Grok. 각각 해당 제공자가 지원하는 모델과 비율과 함께 자체 페이지에 있습니다.
 - **배치를 위해 설계** - 프롬프트 목록을 붙여넣거나(한 줄에 하나씩) `.txt`/Excel을 가져오면, 각 프롬프트가 하나의 행이 됩니다. 참조 이미지는 파일명으로 자동 매칭됩니다. 원하는 병렬 스레드 수로 전체 목록을 실행하세요.
 - **먼저 추가, 준비되면 실행** - 행은 대기열로 들어가고, **Run / Pause / Stop**은 분리되어 있습니다. 지시하기 전에는 아무것도 시작되지 않으며, 대기열 관리자로 순서를 바꾸고 검토할 수 있습니다.
 - **Gemini ✦ 로고 자동 제거** - Google Pics 이미지와 Google Vids 동영상은 다운로드 직후 정리됩니다(로고를 유지하려면 **Gemini 로고 표시** 를 켜세요). 로고가 없는 파일은 그대로 둡니다.
 - **캐릭터 라이브러리** - 캐릭터를 한 번 저장하고(참조 이미지 + 음성 + 메모) Flow 이미지, Flow 동영상, Google Vids 프롬프트에서 `@name`으로 불러와 장면을 일관되게 유지하세요.
 - **워크플로 (노드 그래프)** - 노드를 파이프라인으로 연결하세요: 프롬프트 → 이미지 → 동영상 → 마지막 프레임 추출 → 다음 동영상, 그리고 두 클립을 전환 효과로 이어 붙이는 **동영상 합치기** 노드가 있습니다.
 - **동영상 도구** - 타임라인 동영상 편집, 자막에 맞춘 이미지 슬라이드쇼, 동영상 분할, 프레임 추출, 동영상 로고 제거를 앱 안에서 바로 할 수 있습니다.
-- 내 컴퓨터에서 실행되는 **이미지 업스케일러** 와 자동화를 위한 **Webhook API**.
+- 내 컴퓨터에서 실행되는 **이미지 업스케일러** 와 자동화를 위한 **MCP & REST API**.
 - **안정적** - 결과는 검증되고 자동 저장되며, 세션이 복원되고, 실패한 행은 재시도됩니다.
 - **라이트 / 다크 테마**, 등급 인식 UI, **15개 언어**.
 
@@ -161,6 +161,18 @@ ChatGPT 계정을 사용하여 OpenAI **GPT Image 2** 로 생성하며, 최대 5
 
 Grok Imagine을 통한 텍스트 → 이미지, 이미지 → 이미지, 텍스트 → 동영상 및 이미지 → 동영상 (Auth Helper 확장을 통해 로그인된 `grok.com` 탭). 이미지는 **8가지 종횡비**(4:3, 21:9, 5:2 포함)를 제공하며, 동영상은 **480p / 720p / 1080p** 로 렌더링됩니다. 이미지 → 동영상에는 두 가지 모드가 있습니다: **첫 프레임** (이미지가 클립을 시작함)과 **참조 이미지** (최대 14장의 가이드 이미지).
 
+### 🌙 Dreamina
+
+![Dreamina](../screenshots/en/dreamina.webp)
+
+내 계정으로 Dreamina에서 이미지와 동영상을 일괄 생성합니다 - 세 개의 탭(텍스트 | 이미지 → 이미지, 텍스트 | 이미지 → 동영상, 구성 요소 → 동영상)이 있으며 Dreamina의 Unlimited 실행을 지원합니다.
+
+### 🪄 Meta Muse
+
+![Meta Muse](../screenshots/en/muse.webp)
+
+내 계정으로 Meta Muse에서 이미지와 동영상을 일괄 생성합니다. 다른 페이지와 같은 대기열 표를 사용합니다.
+
 ### 👤 캐릭터
 
 ![캐릭터](../screenshots/en/characters.webp)
@@ -203,11 +215,11 @@ Grok Imagine을 통한 텍스트 → 이미지, 이미지 → 이미지, 텍스�
 
 내 컴퓨터에서 바로 이미지를 확대하고 선명하게 만드세요 - 이미지 한 장이나 폴더 전체를 추가하고, AI 모델(Real-ESRGAN, UltraSharp, Remacri…)과 2x-8x 배율을 선택한 뒤, 행별 진행 상황을 확인하고 전/후를 비교하세요.
 
-### 🌐 Webhook API
+### 🌐 MCP & REST API
 
-![Webhook API](../screenshots/en/webhook.webp)
+![MCP & REST API](../screenshots/en/webhook.webp)
 
-앱을 로컬 자동화 서버(MAX 요금제)로 바꿔 n8n, Make, Zapier, 스크립트 또는 AI 에이전트가 앱의 대기열로 작업을 보낼 수 있게 하세요. 서버를 시작하고 API 키를 복사한 뒤, `/api/image/generate`, `/api/video/generate`, `/api/grok/generate`, `/api/meta/generate`, `/api/openai/generate` 또는 `/api/upscale/generate` 로 작업을 POST하고, `/api/status/<id>` 를 폴링하세요. 이 페이지는 모든 모델과 지원되는 종횡비를 나열합니다. 전체 스키마: [`WEBHOOK_INTEGRATION.en.md`](../../WEBHOOK_INTEGRATION.en.md).
+AI 에이전트와 자동화 도구가 앱을 조작하게 하세요(MAX 요금제). **MCP:** 서버를 시작하고 페이지의 한 줄 프롬프트를 복사해 Claude Code, Codex, Cursor 또는 Claude Desktop에 붙여 넣으면, 에이전트가 `/mcp` 연결을 스스로 설정한 뒤 말한 대로 이미지와 동영상을 만듭니다. **REST API:** n8n, Make, Zapier 또는 직접 만든 스크립트가 `/api/image/generate`, `/api/video/generate`, `/api/grok/generate`, `/api/meta/generate`, `/api/openai/generate` 또는 `/api/upscale/generate` 로 작업을 POST하고 `/api/status/<id>` 를 폴링합니다. 전체 참고 문서: [`WEBHOOK_INTEGRATION.en.md`](../../WEBHOOK_INTEGRATION.en.md).
 
 ---
 
@@ -224,7 +236,7 @@ Grok Imagine을 통한 텍스트 → 이미지, 이미지 → 이미지, 텍스�
 
 ## 문제 해결
 
-**모든 것이 잠겨 있음 / 구매 화면이 계속 열림** - 요금제가 만료되었거나 계정이 다른 기기에서 로그인되었습니다. 등급 배지(왼쪽 아래)를 확인하고 갱신하세요. Google Vids와 Google Pics는 PLUS/MAX 요금제가, Webhook API는 MAX가 필요합니다.
+**모든 것이 잠겨 있음 / 구매 화면이 계속 열림** - 요금제가 만료되었거나 계정이 다른 기기에서 로그인되었습니다. 등급 배지(왼쪽 아래)를 확인하고 갱신하세요. Google Vids와 Google Pics는 PLUS/MAX 요금제가, MCP & REST API는 MAX가 필요합니다.
 
 **Grok 생성이 아무것도 하지 않음** - Grok은 `grok.com` 탭을 통해 실행됩니다. **Auth Helper** 브라우저 확장을 설치/활성화하고(설정 → Grok 계정) grok.com에 로그인되어 있는지 확인하세요.
 

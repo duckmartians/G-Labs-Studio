@@ -1,6 +1,6 @@
 <h1 align="center">G-Labs Studio</h1>
 
-<p align="center"><b>Satu aplikasi desktop untuk menghasilkan gambar &amp; video secara massal di seluruh AI besar - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image 2, Meta Vibes, dan Grok - ditambah alat video, workflow node, dan Webhook API.</b></p>
+<p align="center"><b>Satu aplikasi desktop untuk menghasilkan gambar &amp; video secara massal di seluruh AI besar - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image 2, Meta Vibes, Meta Muse, Dreamina, dan Grok - ditambah alat video, workflow node, dan MCP &amp; REST API.</b></p>
 
 <p align="center">
   <a href="README.en.md">English</a> ·
@@ -102,14 +102,14 @@ Setiap kepala halaman membawa **bilah status** langsung - *Berjalan · Antre · 
 
 ![G-Labs Studio](../screenshots/en/flow-image.webp)
 
-- **Setiap generator besar, satu aplikasi** - Google Flow (gambar + video), Google Vids, Google Pics, GPT Image 2, Meta Vibes, dan Grok, masing-masing di halamannya sendiri dengan model dan rasio yang didukung penyedia tersebut.
+- **Setiap generator besar, satu aplikasi** - Google Flow (gambar + video), Google Vids, Google Pics, GPT Image 2, Meta Vibes, Meta Muse, Dreamina, dan Grok, masing-masing di halamannya sendiri dengan model dan rasio yang didukung penyedia tersebut.
 - **Dirancang untuk batch** - tempel daftar prompt (satu per baris) atau impor `.txt`/Excel; setiap prompt menjadi satu baris. Gambar referensi dicocokkan otomatis berdasarkan nama berkas. Jalankan seluruh daftar dengan jumlah thread paralel yang Anda pilih.
 - **Tambahkan dulu, jalankan saat siap** - baris masuk ke antrean; **Run / Pause / Stop** terpisah. Tidak ada yang dimulai sampai Anda memerintahkannya, dan pengelola antrean memungkinkan Anda menyusun ulang dan memeriksa.
 - **Penghapusan otomatis logo Gemini ✦** - gambar Google Pics dan video Google Vids dibersihkan tepat setelah diunduh (aktifkan **Tampilkan logo Gemini** untuk mempertahankannya). Berkas tanpa logo dibiarkan apa adanya.
 - **Perpustakaan karakter** - simpan sebuah karakter sekali (gambar referensi + suara + catatan) dan panggil dengan `@name` di prompt Flow Image, Flow Video, dan Google Vids agar adegan tetap konsisten.
 - **Workflow (graf node)** - hubungkan node menjadi sebuah pipeline: prompt → gambar → video → ekstrak frame terakhir → video berikutnya, ditambah node **Gabung Video** yang menggabungkan dua klip dengan transisi.
 - **Alat Video** - edit video berbasis timeline, slideshow gambar yang sinkron dengan subtitle, pembagian video, ekstraksi frame, dan penghapusan logo video, langsung di dalam aplikasi.
-- **Upscaler Gambar** di komputer Anda sendiri dan **Webhook API** untuk otomasi.
+- **Upscaler Gambar** di komputer Anda sendiri dan **MCP & REST API** untuk otomasi.
 - **Tangguh** - hasil diverifikasi dan disimpan otomatis; sesi dipulihkan; baris yang gagal dicoba ulang.
 - **Tema terang / gelap**, antarmuka yang peka terhadap tingkat, dan **15 bahasa**.
 
@@ -161,6 +161,18 @@ Buat gambar dan video di Meta Vibes dalam empat tab: **Teks → Gambar**, **Teks
 
 Teks → Gambar, Gambar → Gambar, Teks → Video, dan Gambar → Video melalui Grok Imagine (tab `grok.com` tempat Anda sudah masuk, lewat ekstensi Auth Helper). Gambar tersedia dalam **8 rasio aspek** (termasuk 4:3, 21:9, 5:2); video dirender pada **480p / 720p / 1080p**. Gambar → Video memiliki dua mode: **Bingkai pertama** (gambar membuka klip) dan **Gambar referensi** (hingga 14 gambar pemandu).
 
+### 🌙 Dreamina
+
+![Dreamina](../screenshots/en/dreamina.webp)
+
+Buat gambar dan video secara massal di Dreamina dengan akun Anda sendiri - tiga tab (Teks | Gambar → Gambar, Teks | Gambar → Video, Komponen → Video), dengan dukungan untuk proses Unlimited Dreamina.
+
+### 🪄 Meta Muse
+
+![Meta Muse](../screenshots/en/muse.webp)
+
+Buat gambar dan video secara massal di Meta Muse dengan akun Anda sendiri, dalam tabel antrean yang sama seperti halaman lainnya.
+
 ### 👤 Karakter
 
 ![Karakter](../screenshots/en/characters.webp)
@@ -203,11 +215,11 @@ Lima tab dalam satu halaman:
 
 Perbesar dan pertajam gambar langsung di komputer Anda - tambahkan gambar satu per satu atau satu folder penuh, pilih model AI (Real-ESRGAN, UltraSharp, Remacri…) dan skala 2x-8x, pantau kemajuan per baris, dan bandingkan sebelum/sesudah.
 
-### 🌐 Webhook API
+### 🌐 MCP & REST API
 
-![Webhook API](../screenshots/en/webhook.webp)
+![MCP & REST API](../screenshots/en/webhook.webp)
 
-Ubah aplikasi menjadi server otomasi lokal (paket MAX) sehingga n8n, Make, Zapier, skrip, atau agen AI dapat mengirim pekerjaan ke antrean aplikasi. Jalankan, salin API key Anda, dan POST pekerjaan ke `/api/image/generate`, `/api/video/generate`, `/api/grok/generate`, `/api/meta/generate`, `/api/openai/generate` atau `/api/upscale/generate`, lalu periksa `/api/status/<id>`. Halaman ini mencantumkan setiap model dan rasio aspek yang didukungnya. Skema lengkap: [`WEBHOOK_INTEGRATION.en.md`](../../WEBHOOK_INTEGRATION.en.md).
+Biarkan agen AI dan alat otomasi mengendalikan aplikasi (paket MAX). **MCP:** jalankan server, salin prompt satu baris dari halaman ke Claude Code, Codex, Cursor atau Claude Desktop, lalu agen menyiapkan sendiri koneksi ke `/mcp` dan membuat gambar serta video sesuai ucapan Anda. **REST API:** n8n, Make, Zapier, atau skrip Anda sendiri mengirim pekerjaan dengan POST ke `/api/image/generate`, `/api/video/generate`, `/api/grok/generate`, `/api/meta/generate`, `/api/openai/generate` atau `/api/upscale/generate`, lalu memeriksa `/api/status/<id>`. Referensi lengkap: [`WEBHOOK_INTEGRATION.en.md`](../../WEBHOOK_INTEGRATION.en.md).
 
 ---
 
@@ -224,7 +236,7 @@ Setiap halaman memiliki subfolder sendiri di dalam `output` (satu folder lebih k
 
 ## Pemecahan masalah
 
-**Semuanya terkunci / layar pembelian terus terbuka** - paket Anda kedaluwarsa, atau akun sedang masuk di mesin lain. Periksa lencana tingkat (kiri bawah) dan perpanjang. Google Vids dan Google Pics memerlukan paket PLUS/MAX; Webhook API memerlukan MAX.
+**Semuanya terkunci / layar pembelian terus terbuka** - paket Anda kedaluwarsa, atau akun sedang masuk di mesin lain. Periksa lencana tingkat (kiri bawah) dan perpanjang. Google Vids dan Google Pics memerlukan paket PLUS/MAX; MCP & REST API memerlukan MAX.
 
 **Generasi Grok tidak melakukan apa pun** - Grok berjalan melalui tab `grok.com` Anda. Pasang/aktifkan ekstensi browser **Auth Helper** (Pengaturan → Akun Grok) dan pastikan Anda sudah masuk ke grok.com.
 

@@ -1,6 +1,6 @@
 <h1 align="center">G-Labs Studio</h1>
 
-<p align="center"><b>Una sola app de escritorio para generar por lotes imágenes &amp; videos en todas las grandes IA - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image 2, Meta Vibes y Grok - además de herramientas de video, un workflow de nodos y una Webhook API.</b></p>
+<p align="center"><b>Una sola app de escritorio para generar por lotes imágenes &amp; videos en todas las grandes IA - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image 2, Meta Vibes, Meta Muse, Dreamina y Grok - además de herramientas de video, un workflow de nodos y unMCP &amp; REST API.</b></p>
 
 <p align="center">
   <a href="README.en.md">English</a> ·
@@ -102,14 +102,14 @@ Cada encabezado de página lleva una **barra de estado** en vivo - *En curso · 
 
 ![G-Labs Studio](../screenshots/en/flow-image.webp)
 
-- **Todos los grandes generadores, una app** - Google Flow (imagen + video), Google Vids, Google Pics, GPT Image 2, Meta Vibes y Grok, cada uno en su propia página con los modelos y proporciones que ese proveedor admite.
+- **Todos los grandes generadores, una app** - Google Flow (imagen + video), Google Vids, Google Pics, GPT Image 2, Meta Vibes, Meta Muse, Dreamina y Grok, cada uno en su propia página con los modelos y proporciones que ese proveedor admite.
 - **Diseñado para lotes** - pega una lista de prompts (uno por línea) o importa `.txt`/Excel; cada prompt se convierte en una fila. Las imágenes de referencia se emparejan automáticamente por nombre de archivo. Ejecuta toda la lista con el número de hilos en paralelo que elijas.
 - **Añade primero, ejecuta cuando estés listo** - las filas van a una cola; **Run / Pause / Stop** son independientes. Nada arranca hasta que tú lo digas, y el gestor de cola te permite reordenar e inspeccionar.
 - **Eliminación automática del logo Gemini ✦** - las imágenes de Google Pics y los videos de Google Vids se limpian justo después de descargarse (activa **Mostrar logo de Gemini** para conservarlo). Los archivos sin logo no se tocan.
 - **Biblioteca de personajes** - guarda un personaje una vez (imagen de referencia + voz + notas) y llámalo con `@name` en los prompts de Flow Imagen, Flow Vídeo y Google Vids para mantener las escenas coherentes.
 - **Flujo de trabajo (grafo de nodos)** - conecta nodos en una tubería: prompt → imagen → video → extraer el último fotograma → siguiente video, además de un nodo **Unir vídeo** que une dos clips con una transición.
 - **Herramientas de Video** - edición de video en línea de tiempo, presentaciones de imágenes sincronizadas con subtítulos, división de video, extracción de fotogramas y eliminación del logo de video, dentro de la propia app.
-- **Ampliador de imágenes** en tu propio equipo y una **API de Webhook** para automatización.
+- **Ampliador de imágenes** en tu propio equipo y un**MCP & REST API** para automatización.
 - **Resiliente** - los resultados se verifican y guardan automáticamente; las sesiones se restauran; las filas fallidas se reintentan.
 - **Tema claro / oscuro**, interfaz según el nivel, y **15 idiomas**.
 
@@ -161,6 +161,18 @@ Crea imágenes y videos en Meta Vibes en cuatro pestañas: **Texto → Imagen**,
 
 Texto → Imagen, Imagen → Imagen, Texto → Vídeo e Imagen → Vídeo a través de Grok Imagine (tu pestaña de `grok.com` con sesión iniciada, mediante la extensión Auth Helper). Las imágenes vienen en **8 proporciones** (incl. 4:3, 21:9, 5:2); los videos se renderizan en **480p / 720p / 1080p**. Imagen → Vídeo tiene dos modos: **Primer fotograma** (la imagen abre el clip) e **Imágenes ref.** (hasta 14 imágenes guía).
 
+### 🌙 Dreamina
+
+![Dreamina](../screenshots/en/dreamina.webp)
+
+Genera imágenes y videos por lotes en Dreamina con tus propias cuentas - tres pestañas (Texto | Imagen → Imagen, Texto | Imagen → Video, Componentes → Video), con soporte para las ejecuciones Unlimited de Dreamina.
+
+### 🪄 Meta Muse
+
+![Meta Muse](../screenshots/en/muse.webp)
+
+Genera imágenes y videos por lotes en Meta Muse con tus propias cuentas, en la misma tabla con cola que las demás páginas.
+
 ### 👤 Personajes
 
 ![Personajes](../screenshots/en/characters.webp)
@@ -203,11 +215,11 @@ Cinco pestañas en una página:
 
 Amplía y da nitidez a imágenes directamente en tu computadora - añade imágenes sueltas o una carpeta entera, elige un modelo de IA (Real-ESRGAN, UltraSharp, Remacri…) y una escala de 2x-8x, sigue el progreso por fila y compara antes/después.
 
-### 🌐 API de Webhook
+### 🌐 MCP & REST API
 
-![API de Webhook](../screenshots/en/webhook.webp)
+![MCP & REST API](../screenshots/en/webhook.webp)
 
-Convierte la app en un servidor de automatización local (plan MAX) para que n8n, Make, Zapier, scripts o agentes de IA puedan enviar trabajos a la cola de la app. Inícialo, copia tu API key, y haz POST de trabajos a `/api/image/generate`, `/api/video/generate`, `/api/grok/generate`, `/api/meta/generate`, `/api/openai/generate` o `/api/upscale/generate`, y luego consulta `/api/status/<id>`. La página lista cada modelo y sus proporciones admitidas. Esquema completo: [`WEBHOOK_INTEGRATION.en.md`](../../WEBHOOK_INTEGRATION.en.md).
+Deja que los agentes de IA y las herramientas de automatización manejen la app (plan MAX). **MCP:** inicia el servidor, copia el prompt de una línea de la página en Claude Code, Codex, Cursor o Claude Desktop, y el agente configura por sí mismo la conexión a `/mcp` y luego crea imágenes y videos según lo que le digas. **REST API:** n8n, Make, Zapier o tus propios scripts hacen POST de trabajos a `/api/image/generate`, `/api/video/generate`, `/api/grok/generate`, `/api/meta/generate`, `/api/openai/generate` o `/api/upscale/generate`, y luego consultan `/api/status/<id>`. Referencia completa: [`WEBHOOK_INTEGRATION.en.md`](../../WEBHOOK_INTEGRATION.en.md).
 
 ---
 
@@ -224,7 +236,7 @@ Cada página tiene su propia subcarpeta dentro de `output` (una carpeta más peq
 
 ## Solución de problemas
 
-**Todo está bloqueado / la pantalla de compra no deja de abrirse** - tu plan caducó, o la cuenta inició sesión en otra máquina. Comprueba la insignia de nivel (abajo a la izquierda) y renueva. Google Vids y Google Pics requieren un plan PLUS/MAX; la API de Webhook requiere MAX.
+**Todo está bloqueado / la pantalla de compra no deja de abrirse** - tu plan caducó, o la cuenta inició sesión en otra máquina. Comprueba la insignia de nivel (abajo a la izquierda) y renueva. Google Vids y Google Pics requieren un plan PLUS/MAX; lMCP & REST API requiere MAX.
 
 **Una generación de Grok no hace nada** - Grok funciona a través de tu pestaña de `grok.com`. Instala/activa la extensión de navegador **Auth Helper** (Configuración → Cuenta de Grok) y asegúrate de haber iniciado sesión en grok.com.
 
