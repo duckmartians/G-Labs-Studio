@@ -552,7 +552,7 @@ lớn vào cùng một request.
 | Trường | Kiểu | Bắt buộc | Mặc định | Ghi chú |
 |--------|------|:--------:|----------|---------|
 | `prompt` | string | ✅ | — | Mô tả ảnh. |
-| `model` | string | ❌ | `nano_banana_2` | Một trong `nano_banana_3` (từ bản 6.1.4), `nano_banana_pro`, `nano_banana_2`, `nano_banana_2_lite`, `nano_pics`, `meta_muse`, `dreamina`. Không hợp lệ → `nano_banana_2`. **`nano_pics`** = Google Pics, có trường riêng (`mode`, `keep`, `remove_logo`) và kiểm tra chặt — xem ghi chú Google Pics bên dưới. **`meta_muse`** = Meta Muse, có trường riêng (`mode`, `count`) và kiểm tra chặt - xem ghi chú Meta Muse bên dưới. **`dreamina`** = Dreamina (CapCut), có trường riêng (`dreamina_model`, `mode`, `resolution`, `count`, `quality`) - xem ghi chú Dreamina bên dưới. Danh sách sống kèm giới hạn từng model: `GET /v1/models` (§5.7). |
+| `model` | string | ❌ | `nano_banana_2` | Một trong `nano_banana_3` (từ bản 6.1.4), `nano_banana_pro` (**Google ngừng Nano Banana Pro từ 22/12/2026** - hãy chuyển sang `nano_banana_3`), `nano_banana_2`, `nano_banana_2_lite`, `nano_pics`, `meta_muse`, `dreamina`. Không hợp lệ → `nano_banana_2`. **`nano_pics`** = Google Pics, có trường riêng (`mode`, `keep`, `remove_logo`) và kiểm tra chặt — xem ghi chú Google Pics bên dưới. **`meta_muse`** = Meta Muse, có trường riêng (`mode`, `count`) và kiểm tra chặt - xem ghi chú Meta Muse bên dưới. **`dreamina`** = Dreamina (CapCut), có trường riêng (`dreamina_model`, `mode`, `resolution`, `count`, `quality`) - xem ghi chú Dreamina bên dưới. Danh sách sống kèm giới hạn từng model: `GET /v1/models` (§5.7). |
 | `aspect_ratio` | string | ❌ | `1:1` | Một trong `1:1`, `3:4`, `4:3`, `9:16`, `16:9`. Không hợp lệ → `1:1`. |
 | `reference_images` | array | ❌ | `[]` | Tối đa **10** ảnh base64 (xem §6). Mỗi ảnh có thể kèm `name` để gắn theo `@tên` trong prompt (§6.1). |
 | `upscale` | array | ❌ | `[]` | Bất kỳ `"2K"`, `"4K"`, `"8K"`. **4K và 8K cần tài khoản ULTRA** và model hỗ trợ upscale. **`"8K"` chỉ dùng với `nano_banana_3`** (app 6.1.4 trở lên); model khác bỏ qua giá trị này. Giá trị sai bị bỏ. **Nano Banana 3 có độ phân giải gốc:** không gửi `upscale` thì ảnh tạo ở 1K gốc; có `"2K"` thì ảnh tạo thẳng ở 2K (không gọi upscale, tính vào hạn mức 2K gốc chứ không phải "2K Upscale"); `"4K"` / `"8K"` nâng từ ảnh 2K gốc đó. Tài khoản không có gói Google AI không tạo được 2K gốc, khi đó app tạo 1K rồi upscale lên 2K như các model khác. |
@@ -727,7 +727,7 @@ Ví dụ Dreamina - ảnh tham chiếu có `@tag`:
 | Trường | Kiểu | Bắt buộc | Mặc định | Ghi chú |
 |--------|------|:--------:|----------|---------|
 | `prompt` | string | ✅ | — | Mô tả chuyển động / khung cảnh. Chỉ không bắt buộc với request `upscale` của `omni_vids`. |
-| `model` | string | ✅ | — | Một trong `veo_31_lite`, `veo_31_lite_relaxed`, `omni_flash_12`, `veo_31_fast`, `veo_31_quality`, `omni_flash`, `omni_vids`, `meta_muse`, `dreamina`. Thiếu → `400 MISSING_MODEL`; tên Veo lạ → model mặc định của máy chủ (`veo_31_fast`; từ 05/12/2026 là `veo_31_lite`). **Model Google đã tắt** (từ 05/12/2026: `veo_31_fast`, `veo_31_quality` → dùng `veo_31_lite`; `omni_flash` → dùng `omni_flash_12`) trả `400 MODEL_RETIRED` kèm tên id thay thế. **`omni_vids`** = Google Vids (xem ghi chú Google Vids bên dưới). **`meta_muse`** = Meta Muse (xem ghi chú Meta Muse bên dưới). **`dreamina`** = Dreamina, nhận thêm `reference_videos` / `reference_audios` ở chế độ `omni` (xem ghi chú Dreamina bên dưới). `veo_31_lite_relaxed` cần tài khoản **ULTRA**. **`omni_flash`** / **`omni_flash_12`**: xem ghi chú `mode`. Danh sách sống kèm giới hạn từng model: `GET /v1/models` (§5.7). |
+| `model` | string | ✅ | — | Một trong `veo_31_lite`, `veo_31_lite_relaxed`, `omni_flash_12`, `omni_vids`, `meta_muse`, `dreamina`. Thiếu → `400 MISSING_MODEL`; tên Veo lạ → model mặc định của máy chủ (`veo_31_lite`). **Model Google đã tắt** (từ 09/12/2026: `veo_31_fast`, `veo_31_quality` → dùng `veo_31_lite`; `omni_flash` → dùng `omni_flash_12`) trả `400 MODEL_RETIRED` kèm tên id thay thế. **`omni_vids`** = Google Vids (xem ghi chú Google Vids bên dưới). **`meta_muse`** = Meta Muse (xem ghi chú Meta Muse bên dưới). **`dreamina`** = Dreamina, nhận thêm `reference_videos` / `reference_audios` ở chế độ `omni` (xem ghi chú Dreamina bên dưới). `veo_31_lite_relaxed` cần tài khoản **ULTRA**. **`omni_flash_12`**: xem ghi chú `mode`. Danh sách sống kèm giới hạn từng model: `GET /v1/models` (§5.7). |
 | `aspect_ratio` | string | ❌ | `16:9` | `16:9` hoặc `9:16`. |
 | `mode` | string | ❌ | `text_to_video` | `text_to_video` (0 ảnh) · `start_image` (1 ảnh) · `start_end_image` (2 ảnh: khung đầu + khung cuối) · `components` (Veo tối đa 3 ảnh, Omni Flash tối đa 7; hỗ trợ `voice` và `reference_video`). **Mọi mode dùng được cho cả Veo lẫn Omni Flash** (`start_end_image` của Omni Flash cần server config có mapping `i2v_end` — thiếu sẽ bị từ chối kèm lý do rõ). |
 | `reference_images` | array | ❌ | `[]` | Tối đa **3** ảnh base64 (Veo); **Omni Flash `components` tối đa 7** (có `reference_video` thì tối đa **5**). **Bắt buộc khi `mode != text_to_video`** — riêng `components` có thể thay bằng `reference_video`, hoặc chỉ `@Tên` của nhân vật trong thư viện khi đang dùng nhân vật (§6.3). Mỗi ảnh có thể kèm `name` để gắn theo `@tên` trong prompt — Veo (§6.1). |
@@ -762,7 +762,7 @@ Ví dụ Dreamina - ảnh tham chiếu có `@tag`:
 > (Veo tối đa 3 ảnh tham chiếu, Omni Flash tối đa 7). **Riêng `omni_vids`** kiểm tra chặt
 > `mode`, `resolution`, `video_length`, `aspect_ratio` và trả `400` kèm tên lỗi (xem ghi chú Google Vids).
 >
-> **Dùng được cả Veo lẫn Omni Flash.** Omni Flash (`model: "omni_flash"` hoặc `"omni_flash_12"`) hỗ trợ
+> **Dùng được cả Veo lẫn Omni Flash.** Omni Flash (`model: "omni_flash_12"`; bản cũ `"omni_flash"` đã ngừng từ 09/12/2026) hỗ trợ
 > đủ `text_to_video`, `start_image`, `start_end_image`, `components` — và riêng nó
 > có thêm: mốc `video_length` **10s** (Omni Flash 1.2: **3–15s**), độ phân giải **360p**, và luồng **edit video**
 > (`reference_video` trong mode `components`). Nó không cần tài khoản ULTRA.
@@ -1264,7 +1264,7 @@ cấp khác thêm, đổi tên, ngừng model, G-Labs theo cấu hình server. �
 | `upscale/<model>` | Real-ESRGAN trên máy | `/api/upscale/generate` · `model` | model cài trong `bin/realesrgan/models/`; tỉ lệ 2-8 |
 
 Model Google đã ngừng nằm trong bảng `retired` của danh mục kèm model thay thế, gửi vào nhận
-`400 MODEL_RETIRED`. Từ **2026-12-05**: `veo_31_fast`, `veo_31_quality` → `veo_31_lite`; `omni_flash` →
+`400 MODEL_RETIRED`. Từ **2026-12-09**: `veo_31_fast`, `veo_31_quality` → `veo_31_lite`; `omni_flash` →
 `omni_flash_12`.
 
 ### 5.8 Thư viện nhân vật - `/api/characters`
