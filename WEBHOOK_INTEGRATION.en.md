@@ -560,7 +560,7 @@ request is the usual way to hit it.
 | Field | Type | Required | Default | Notes |
 |-------|------|:--------:|---------|-------|
 | `prompt` | string | ✅ | — | Image description. |
-| `model` | string | ❌ | `nano_banana_2` | One of `nano_banana_3` (from 6.1.4), `nano_banana_pro`, `nano_banana_2`, `nano_banana_2_lite`, `nano_pics`, `meta_muse`, `dreamina`. Unknown → `nano_banana_2`. **`nano_pics`** = Google Pics, with its own fields (`mode`, `keep`, `remove_logo`) and strict validation — see the Google Pics note below. **`meta_muse`** = Meta Muse, with its own fields (`mode`, `count`) and strict validation - see the Meta Muse note below. **`dreamina`** = Dreamina (CapCut), with its own fields (`dreamina_model`, `mode`, `resolution`, `count`, `quality`) - see the Dreamina note below. Live list with each model's limits: `GET /v1/models` (§5.7). |
+| `model` | string | ❌ | `nano_banana_2` | One of `nano_banana_3` (from 6.1.4), `nano_banana_pro` (**Google retires Nano Banana Pro on 2026-12-22** - move to `nano_banana_3`), `nano_banana_2`, `nano_banana_2_lite`, `nano_pics`, `meta_muse`, `dreamina`. Unknown → `nano_banana_2`. **`nano_pics`** = Google Pics, with its own fields (`mode`, `keep`, `remove_logo`) and strict validation — see the Google Pics note below. **`meta_muse`** = Meta Muse, with its own fields (`mode`, `count`) and strict validation - see the Meta Muse note below. **`dreamina`** = Dreamina (CapCut), with its own fields (`dreamina_model`, `mode`, `resolution`, `count`, `quality`) - see the Dreamina note below. Live list with each model's limits: `GET /v1/models` (§5.7). |
 | `aspect_ratio` | string | ❌ | `1:1` | One of `1:1`, `3:4`, `4:3`, `9:16`, `16:9`. Unknown → `1:1`. |
 | `reference_images` | array | ❌ | `[]` | Up to **10** base64 images (see §6). Each image may include a `name` to bind it via `@name` in the prompt (§6.1). |
 | `upscale` | array | ❌ | `[]` | Any of `"2K"`, `"4K"`, `"8K"`. **4K and 8K require an ULTRA account** and a model that supports upscaling. **`"8K"` is only for `nano_banana_3`** (app 6.1.4+); other models drop it. Invalid values are dropped. **Nano Banana 3 has native resolutions:** without `upscale` the image is generated at native 1K; with `"2K"` it is generated natively at 2K (no upscale call, counted against the native 2K limit, not "2K Upscale"); `"4K"` / `"8K"` are upscaled from that native 2K image. An account without a Google AI plan cannot generate native 2K, so there the app generates 1K and upscales to 2K as with the other models. |
@@ -741,7 +741,7 @@ Dreamina example - reference image with `@tag`:
 | Field | Type | Required | Default | Notes |
 |-------|------|:--------:|---------|-------|
 | `prompt` | string | ✅ | — | Motion / scene description. Optional only for an `omni_vids` `upscale` request. |
-| `model` | string | ✅ | — | One of `veo_31_lite`, `veo_31_lite_relaxed`, `omni_flash_12`, `veo_31_fast`, `veo_31_quality`, `omni_flash`, `omni_vids`, `meta_muse`, `dreamina`. Missing → `400 MISSING_MODEL`; an unknown Veo name → the server's default model (`veo_31_fast`; `veo_31_lite` from 2026-12-05). **A model Google retired** (from 2026-12-05: `veo_31_fast`, `veo_31_quality` → use `veo_31_lite`; `omni_flash` → use `omni_flash_12`) returns `400 MODEL_RETIRED` naming the replacement id. **`omni_vids`** = Google Vids (see the Google Vids note below). **`meta_muse`** = Meta Muse (see the Meta Muse note below). **`dreamina`** = Dreamina, also takes `reference_videos` / `reference_audios` on mode `omni` (see the Dreamina note below). `veo_31_lite_relaxed` requires **ULTRA** accounts. **`omni_flash`** / **`omni_flash_12`**: see the `mode` note. Live list with each model's limits: `GET /v1/models` (§5.7). |
+| `model` | string | ✅ | — | One of `veo_31_lite`, `veo_31_lite_relaxed`, `omni_flash_12`, `omni_vids`, `meta_muse`, `dreamina`. Missing → `400 MISSING_MODEL`; an unknown Veo name → the server's default model (`veo_31_lite`). **A model Google retired** (from 2026-12-09: `veo_31_fast`, `veo_31_quality` → use `veo_31_lite`; `omni_flash` → use `omni_flash_12`) returns `400 MODEL_RETIRED` naming the replacement id. **`omni_vids`** = Google Vids (see the Google Vids note below). **`meta_muse`** = Meta Muse (see the Meta Muse note below). **`dreamina`** = Dreamina, also takes `reference_videos` / `reference_audios` on mode `omni` (see the Dreamina note below). `veo_31_lite_relaxed` requires **ULTRA** accounts. **`omni_flash_12`**: see the `mode` note. Live list with each model's limits: `GET /v1/models` (§5.7). |
 | `aspect_ratio` | string | ❌ | `16:9` | `16:9` or `9:16`. |
 | `mode` | string | ❌ | `text_to_video` | `text_to_video` (0 refs) · `start_image` (1 ref) · `start_end_image` (2 refs: start + end frame) · `components` (Veo up to 3 refs, Omni Flash up to 7; supports `voice` and `reference_video`). **Every mode works on both Veo and Omni Flash** (Omni Flash `start_end_image` needs the server config's `i2v_end` mapping — without it the request is rejected with a clear reason). |
 | `reference_images` | array | ❌ | `[]` | Up to **3** base64 images (Veo); **Omni Flash `components` up to 7** (up to **5** when a `reference_video` is present). **Required when `mode != text_to_video`** — except `components`, which may use `reference_video` instead, or only `@Name` of a library character when characters are in use (§6.3). Each image may include a `name` to bind it via `@name` in the prompt — Veo (§6.1). |
@@ -778,7 +778,7 @@ Dreamina example - reference image with `@tag`:
 > it validates `mode`, `resolution`, `video_length` and `aspect_ratio` strictly and answers
 > `400` with a named reason (see the Google Vids note).
 >
-> **Both Veo and Omni Flash are available.** Omni Flash (`model: "omni_flash"` or `"omni_flash_12"`)
+> **Both Veo and Omni Flash are available.** Omni Flash (`model: "omni_flash_12"`; the older `"omni_flash"` was retired on 2026-12-09)
 > supports all of `text_to_video`, `start_image`, `start_end_image`, `components` —
 > and exclusively adds: the **10s** `video_length` option (Omni Flash 1.2: **3–15s**), **360p** output, and the
 > **edit-video** flow (`reference_video` in `components` mode). It needs no ULTRA account.
@@ -1290,7 +1290,7 @@ same data. Each entry says which `endpoint` to call and which fields (`params`) 
 | `upscale/<model>` | Local Real-ESRGAN | `/api/upscale/generate` · `model` | models installed in `bin/realesrgan/models/`; scale 2-8 |
 
 Models Google retired are listed in the catalogue's `retired` map with their replacement and answer
-`400 MODEL_RETIRED`. From **2026-12-05**: `veo_31_fast`, `veo_31_quality` → `veo_31_lite`; `omni_flash` →
+`400 MODEL_RETIRED`. From **2026-12-09**: `veo_31_fast`, `veo_31_quality` → `veo_31_lite`; `omni_flash` →
 `omni_flash_12`.
 
 ### 5.8 Character library - `/api/characters`
