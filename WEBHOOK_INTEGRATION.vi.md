@@ -237,7 +237,7 @@ Máy chủ nghe ở một địa chỉ khác `127.0.0.1` (mạng nội bộ) th�
 Tham số chính:
 
 - `generate_image`: `prompt`, `model` (bắt buộc); `aspect_ratio`, `count` (1-4, mỗi ảnh một task),
-  `reference_images` (đường dẫn file), `upscale` (`"2K"`, `"4K"`), `mode`, `options`, `wait_seconds`, `preview`.
+  `reference_images` (đường dẫn file), `upscale` (`"2K"`, `"4K"`; `"8K"` chỉ với model có liệt kê, vd `flow/nano_banana_3`), `mode`, `options`, `wait_seconds`, `preview`.
 - `generate_video`: `prompt`, `model` (bắt buộc); `aspect_ratio`, `resolution`, `seconds`, `start_image`,
   `end_image` (chỉ model Flow và Meta Vibes, phải kèm `start_image`), `reference_images` (phải ghi `mode`), `mode`,
   `options`, `wait_seconds`.
@@ -552,11 +552,11 @@ lớn vào cùng một request.
 | Trường | Kiểu | Bắt buộc | Mặc định | Ghi chú |
 |--------|------|:--------:|----------|---------|
 | `prompt` | string | ✅ | — | Mô tả ảnh. |
-| `model` | string | ❌ | `nano_banana_2` | Một trong `nano_banana_pro`, `nano_banana_2`, `nano_banana_2_lite`, `nano_pics`, `meta_muse`, `dreamina`. Không hợp lệ → `nano_banana_2`. **`nano_pics`** = Google Pics, có trường riêng (`mode`, `keep`, `remove_logo`) và kiểm tra chặt — xem ghi chú Google Pics bên dưới. **`meta_muse`** = Meta Muse, có trường riêng (`mode`, `count`) và kiểm tra chặt - xem ghi chú Meta Muse bên dưới. **`dreamina`** = Dreamina (CapCut), có trường riêng (`dreamina_model`, `mode`, `resolution`, `count`, `quality`) - xem ghi chú Dreamina bên dưới. Danh sách sống kèm giới hạn từng model: `GET /v1/models` (§5.7). |
+| `model` | string | ❌ | `nano_banana_2` | Một trong `nano_banana_3` (từ bản 6.1.4), `nano_banana_pro`, `nano_banana_2`, `nano_banana_2_lite`, `nano_pics`, `meta_muse`, `dreamina`. Không hợp lệ → `nano_banana_2`. **`nano_pics`** = Google Pics, có trường riêng (`mode`, `keep`, `remove_logo`) và kiểm tra chặt — xem ghi chú Google Pics bên dưới. **`meta_muse`** = Meta Muse, có trường riêng (`mode`, `count`) và kiểm tra chặt - xem ghi chú Meta Muse bên dưới. **`dreamina`** = Dreamina (CapCut), có trường riêng (`dreamina_model`, `mode`, `resolution`, `count`, `quality`) - xem ghi chú Dreamina bên dưới. Danh sách sống kèm giới hạn từng model: `GET /v1/models` (§5.7). |
 | `aspect_ratio` | string | ❌ | `1:1` | Một trong `1:1`, `3:4`, `4:3`, `9:16`, `16:9`. Không hợp lệ → `1:1`. |
 | `reference_images` | array | ❌ | `[]` | Tối đa **10** ảnh base64 (xem §6). Mỗi ảnh có thể kèm `name` để gắn theo `@tên` trong prompt (§6.1). |
-| `upscale` | array | ❌ | `[]` | Bất kỳ `"2K"`, `"4K"`. **4K cần tài khoản ULTRA** và model hỗ trợ upscale. Giá trị sai bị bỏ. |
-| `thinking_level` | string | ❌ | `high` | Mức suy luận của **Nano Banana 2.1** (`nano_banana_2`): `low`, `medium`, `high` - giống ô Thinking level ở trang Flow Image. Không gửi hoặc giá trị sai → `high`. Flow mô tả ba mức là "Quick and efficient" / "Balanced depth" / "Extra thorough". Model khác bỏ qua trường này; model nào nhận thì có `thinking_levels` trong `GET /v1/models` (§5.7). Có từ bản 6.0.3 (bản cũ hơn không gửi mức nào, Google dùng mức mặc định của họ). |
+| `upscale` | array | ❌ | `[]` | Bất kỳ `"2K"`, `"4K"`, `"8K"`. **4K và 8K cần tài khoản ULTRA** và model hỗ trợ upscale. **`"8K"` chỉ dùng với `nano_banana_3`** (app 6.1.4 trở lên); model khác bỏ qua giá trị này. Giá trị sai bị bỏ. **Nano Banana 3 có độ phân giải gốc:** không gửi `upscale` thì ảnh tạo ở 1K gốc; có `"2K"` thì ảnh tạo thẳng ở 2K (không gọi upscale, tính vào hạn mức 2K gốc chứ không phải "2K Upscale"); `"4K"` / `"8K"` nâng từ ảnh 2K gốc đó. Tài khoản không có gói Google AI không tạo được 2K gốc, khi đó app tạo 1K rồi upscale lên 2K như các model khác. |
+| `thinking_level` | string | ❌ | `high` | Mức suy luận của **Nano Banana 2.1** (`nano_banana_2`) và **Nano Banana 3** (`nano_banana_3`): `low`, `medium`, `high` - giống ô Thinking level ở trang Flow Image. Không gửi hoặc giá trị sai → `high`. Flow mô tả ba mức là "Quick and efficient" / "Balanced depth" / "Extra thorough". Model khác bỏ qua trường này; model nào nhận thì có `thinking_levels` trong `GET /v1/models` (§5.7). Có từ bản 6.0.3 (bản cũ hơn không gửi mức nào, Google dùng mức mặc định của họ). |
 | `use_characters` | bool | ❌ | (công tắc app) | Dùng (`true`) hay bỏ qua (`false`) **thư viện nhân vật** cho **riêng task này** - công tắc Nhân vật chung của app không đổi, task khác / lượt chạy trong app không bị ảnh hưởng. Không gửi hoặc `null` → theo công tắc (như trước khi có trường này). Riêng `nano_pics` và `meta_muse` chỉ dùng nhân vật khi gửi **rõ `true`** - công tắc app không áp dụng cho hai model này (§6.3). Không phải boolean → `400 INVALID_FIELD`. |
 | `auto_fix_prompt` | bool | ❌ | `true` | Máy chủ chặn yêu cầu vì **prompt** (người nổi tiếng, nội dung nhạy cảm, trẻ em, bản quyền...) thì app nhờ LLM viết lại rồi chạy lại, tối đa 2 lần, task vẫn `running` (model Flow; **từ bản 6.0.8** thêm Google Vids `omni_vids`, Google Pics `nano_pics`, Meta Muse `meta_muse`, Dreamina `dreamina` và OpenAI `POST /api/openai/generate` - các dịch vụ này chỉ báo "bị từ chối" chung, không nói do prompt hay ảnh, nên app vẫn sửa thử prompt, nếu lỗi do ảnh thì hết 2 lần task `failed` như cũ; cần gói PLUS+ và bật Cài đặt → Trợ lý LLM). **Ảnh tham chiếu / ảnh đầu vào** bị chặn thì không sửa. `false` → báo lỗi 400 gốc ngay (cho client tự viết lại prompt). Task đã được sửa có thêm `prompt_rewrites`, `original_prompt`, `final_prompt` trong `/api/status` và `/api/result` (`prompt` vẫn là prompt bạn gửi). Không phải boolean → `400 INVALID_FIELD`. |
 
@@ -573,7 +573,7 @@ lớn vào cùng một request.
 > Nếu yêu cầu `upscale` mà không tạo được độ phân giải đó (vd 4K hết quota), task sẽ
 > báo **failed** kèm lý do — **không** âm thầm trả về ảnh gốc độ phân giải thấp hơn.
 
-> **Tự đổi model khi hết giới hạn (Flow: `nano_banana_pro`, `nano_banana_2`, `nano_banana_2_lite`)** - khi bật công
+> **Tự đổi model khi hết giới hạn (Flow: `nano_banana_3`, `nano_banana_pro`, `nano_banana_2`, `nano_banana_2_lite`)** - khi bật công
 > tắc "Tự đổi model khi hết giới hạn" (trang Flow Ảnh → Cấu hình nâng cao; áp dụng cho cả Webhook): nếu model của
 > request đã hết giới hạn ngày trên mọi tài khoản, app tự tạo bằng model thuộc hạn mức khác (Nano Banana Pro ⇄
 > Nano Banana 2.1; Nano Banana 2 Lite → Nano Banana Pro) thay vì trả `429`. Khi đó phản hồi trạng thái có thêm
@@ -755,9 +755,10 @@ Ví dụ Dreamina - ảnh tham chiếu có `@tag`:
 > đầu, `reference_images[1]` là khung cuối. Với `start_image`, chỉ dùng
 > `reference_images[0]`.
 >
-> **`mode` không được kiểm tra chặt** (Veo / Omni Flash): mode không hợp lệ sẽ hoạt động như
-> `text_to_video` (bỏ qua ảnh tham chiếu). Giá trị phân biệt hoa thường: `"Components"` hay
-> `"START_IMAGE"` là mode lạ và chạy như `text_to_video` - hãy gửi chữ thường. Chỉ `components` đọc trường `voice`
+> **`mode` không được kiểm tra chặt** (Veo / Omni Flash): mode không hợp lệ và không kèm
+> `reference_images` sẽ hoạt động như `text_to_video`. Giá trị phân biệt hoa thường: `"Components"` hay
+> `"START_IMAGE"` là mode lạ - hãy gửi chữ thường. Mode lạ gửi **kèm** `reference_images` bị từ chối
+> với `400 INVALID_MODE` (trước đây chạy như `text_to_video` và lặng lẽ bỏ ảnh). Chỉ `components` đọc trường `voice`
 > (Veo tối đa 3 ảnh tham chiếu, Omni Flash tối đa 7). **Riêng `omni_vids`** kiểm tra chặt
 > `mode`, `resolution`, `video_length`, `aspect_ratio` và trả `400` kèm tên lỗi (xem ghi chú Google Vids).
 >
@@ -1715,7 +1716,7 @@ Các trường hợp phổ biến:
 Lưu ý riêng của app này:
 - **Video** yêu cầu độ phân giải không tạo được (vd `4K` mà không có tài khoản ULTRA)
   → `failed`.
-- **Ảnh** yêu cầu `upscale` (`2K`/`4K`) không tạo được → `failed` kèm lý do upscale
+- **Ảnh** yêu cầu `upscale` (`2K`/`4K`/`8K`) không tạo được → `failed` kèm lý do upscale
   (không trả về ảnh gốc nhỏ hơn).
 - **Upscale** có mã riêng (`503 ENGINE_MISSING`, `503 NO_VULKAN_DEVICE`,
   `507 GPU_OUT_OF_MEMORY`, `400 UNKNOWN_MODEL`, …) — xem bảng ở §5.6. Không bao giờ trả
@@ -1790,7 +1791,7 @@ Lưu ý riêng của app này:
   chỉ bind/connect hợp lệ. Muốn qua internet thì tự dựng tunnel.
 - **Tài khoản & hạng:**
   - Ảnh/Video cần tài khoản Google đã đăng nhập và **đang bật** trong app.
-  - Upscale ảnh `4K`, video **`4K`**, và `veo_31_lite_relaxed` cần tài khoản
+  - Upscale ảnh `4K` / `8K`, video **`4K`**, và `veo_31_lite_relaxed` cần tài khoản
     **ULTRA** (video `1080p` không cần ULTRA). Không có tài khoản hợp lệ thì task `failed`.
   - `video_length` Veo `4`/`6` cần **ULTRA**; Omni Flash 1.2 `11`–`15` cần tài khoản **không phải FREE**.
     Không có tài khoản như vậy thì dùng độ dài mặc định 8s (task vẫn chạy).
@@ -1852,6 +1853,11 @@ curl -X POST http://127.0.0.1:8765/api/image/generate \
 
 # --- Hỏi trạng thái tới khi xong ---
 curl http://127.0.0.1:8765/api/status/abc12345 -H "X-API-Key: YOUR_API_KEY"
+
+# --- Nano Banana 3: ảnh 2K gốc + upscale 8K (8K cần ULTRA, app 6.1.4 trở lên) ---
+curl -X POST http://127.0.0.1:8765/api/image/generate \
+  -H "Content-Type: application/json" -H "X-API-Key: YOUR_API_KEY" \
+  -d '{"prompt":"modern house at dusk","model":"nano_banana_3","aspect_ratio":"16:9","upscale":["2K","8K"]}'
 
 # --- Ảnh + tham chiếu + upscale 4K (cần ULTRA) ---
 curl -X POST http://127.0.0.1:8765/api/image/generate \
@@ -2233,7 +2239,7 @@ trả luôn `4xx`:
 | `meta/*` | `t2i` / `i2i`; ảnh điền `character_image`, `scene_image`, `style_image` | `t2v` / `i2v` (`input_reference` = `start_image`); bỏ qua `seconds` (độ dài cố định) |
 | `openai/*` | `size` → một tỉ lệ của model; `quality` low / medium / high | - |
 
-Những thứ khác (khung cuối, components / Omni nhiều ảnh, giọng, sửa video, upscale 2K / 4K, nhân vật
+Những thứ khác (khung cuối, components / Omni nhiều ảnh, giọng, sửa video, upscale 2K / 4K / 8K, nhân vật
 thư viện) dùng các trường mở rộng ở §5 - vd `"mode": "components"` + `"reference_images": [...]` trên
 `/v1/videos`.
 
