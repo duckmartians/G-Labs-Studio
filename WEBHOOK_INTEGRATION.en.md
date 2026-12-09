@@ -241,7 +241,7 @@ If the server listens on an address other than `127.0.0.1` (local network), appe
 Main parameters:
 
 - `generate_image`: `prompt`, `model` (required); `aspect_ratio`, `count` (1-4, one task per image),
-  `reference_images` (file paths), `upscale` (`"2K"`, `"4K"`), `mode`, `options`, `wait_seconds`, `preview`.
+  `reference_images` (file paths), `upscale` (`"2K"`, `"4K"`; `"8K"` only on models that list it, e.g. `flow/nano_banana_3`), `mode`, `options`, `wait_seconds`, `preview`.
 - `generate_video`: `prompt`, `model` (required); `aspect_ratio`, `resolution`, `seconds`, `start_image`,
   `end_image` (Flow and Meta Vibes models only, needs `start_image`), `reference_images` (needs `mode`), `mode`,
   `options`, `wait_seconds`.
@@ -560,11 +560,11 @@ request is the usual way to hit it.
 | Field | Type | Required | Default | Notes |
 |-------|------|:--------:|---------|-------|
 | `prompt` | string | ✅ | — | Image description. |
-| `model` | string | ❌ | `nano_banana_2` | One of `nano_banana_pro`, `nano_banana_2`, `nano_banana_2_lite`, `nano_pics`, `meta_muse`, `dreamina`. Unknown → `nano_banana_2`. **`nano_pics`** = Google Pics, with its own fields (`mode`, `keep`, `remove_logo`) and strict validation — see the Google Pics note below. **`meta_muse`** = Meta Muse, with its own fields (`mode`, `count`) and strict validation - see the Meta Muse note below. **`dreamina`** = Dreamina (CapCut), with its own fields (`dreamina_model`, `mode`, `resolution`, `count`, `quality`) - see the Dreamina note below. Live list with each model's limits: `GET /v1/models` (§5.7). |
+| `model` | string | ❌ | `nano_banana_2` | One of `nano_banana_3` (from 6.1.4), `nano_banana_pro`, `nano_banana_2`, `nano_banana_2_lite`, `nano_pics`, `meta_muse`, `dreamina`. Unknown → `nano_banana_2`. **`nano_pics`** = Google Pics, with its own fields (`mode`, `keep`, `remove_logo`) and strict validation — see the Google Pics note below. **`meta_muse`** = Meta Muse, with its own fields (`mode`, `count`) and strict validation - see the Meta Muse note below. **`dreamina`** = Dreamina (CapCut), with its own fields (`dreamina_model`, `mode`, `resolution`, `count`, `quality`) - see the Dreamina note below. Live list with each model's limits: `GET /v1/models` (§5.7). |
 | `aspect_ratio` | string | ❌ | `1:1` | One of `1:1`, `3:4`, `4:3`, `9:16`, `16:9`. Unknown → `1:1`. |
 | `reference_images` | array | ❌ | `[]` | Up to **10** base64 images (see §6). Each image may include a `name` to bind it via `@name` in the prompt (§6.1). |
-| `upscale` | array | ❌ | `[]` | Any of `"2K"`, `"4K"`. **4K requires an ULTRA account** and a model that supports upscaling. Invalid values are dropped. |
-| `thinking_level` | string | ❌ | `high` | Thinking level of **Nano Banana 2.1** (`nano_banana_2`): `low`, `medium`, `high` - the same control as Thinking level on the Flow Image page. Missing or invalid → `high`. Flow describes the three levels as "Quick and efficient" / "Balanced depth" / "Extra thorough". Other models ignore this field; a model that takes it lists `thinking_levels` in `GET /v1/models` (§5.7). Available from 6.0.3 (older builds send no level, so Google applies its own default). |
+| `upscale` | array | ❌ | `[]` | Any of `"2K"`, `"4K"`, `"8K"`. **4K and 8K require an ULTRA account** and a model that supports upscaling. **`"8K"` is only for `nano_banana_3`** (app 6.1.4+); other models drop it. Invalid values are dropped. **Nano Banana 3 has native resolutions:** without `upscale` the image is generated at native 1K; with `"2K"` it is generated natively at 2K (no upscale call, counted against the native 2K limit, not "2K Upscale"); `"4K"` / `"8K"` are upscaled from that native 2K image. An account without a Google AI plan cannot generate native 2K, so there the app generates 1K and upscales to 2K as with the other models. |
+| `thinking_level` | string | ❌ | `high` | Thinking level of **Nano Banana 2.1** (`nano_banana_2`) and **Nano Banana 3** (`nano_banana_3`): `low`, `medium`, `high` - the same control as Thinking level on the Flow Image page. Missing or invalid → `high`. Flow describes the three levels as "Quick and efficient" / "Balanced depth" / "Extra thorough". Other models ignore this field; a model that takes it lists `thinking_levels` in `GET /v1/models` (§5.7). Available from 6.0.3 (older builds send no level, so Google applies its own default). |
 | `use_characters` | bool | ❌ | (app switch) | Use (`true`) or ignore (`false`) the **character library** for **this task only** - the app's global Characters switch is not changed and other tasks / app runs are not affected. Omitted or `null` → follows the switch (the behaviour before this field existed). Exception: `nano_pics` and `meta_muse` use characters **only with an explicit `true`** - the switch alone does not apply to them (§6.3). Not a boolean → `400 INVALID_FIELD`. |
 | `auto_fix_prompt` | bool | ❌ | `true` | When the server blocks the request because of the **prompt** (celebrity, sensitive content, minor, copyright...), the app asks an LLM to rewrite it and runs again, at most 2 times, while the task stays `running` (Flow models; **from version 6.0.8** also Google Vids `omni_vids`, Google Pics `nano_pics`, Meta Muse `meta_muse`, Dreamina `dreamina` and OpenAI `POST /api/openai/generate` - these services only report a generic refusal, not whether the prompt or an image caused it, so the app still tries a prompt rewrite and, if an image was the cause, the task ends `failed` as before after 2 tries; needs PLUS+ and Settings → LLM assistant turned on). Blocked **reference / input images** are never rewritten. `false` → fail right away with the original 400 (for clients that rewrite prompts themselves). A rewritten task adds `prompt_rewrites`, `original_prompt`, `final_prompt` to `/api/status` and `/api/result` (`prompt` stays what you sent). Not a boolean → `400 INVALID_FIELD`. |
 
@@ -582,7 +582,7 @@ request is the usual way to hit it.
 > 4K quota exhausted), the task is reported **failed** with the reason — it does
 > **not** silently return the lower-resolution base image.
 
-> **Automatic model switch when the limit is reached (Flow: `nano_banana_pro`, `nano_banana_2`,
+> **Automatic model switch when the limit is reached (Flow: `nano_banana_3`, `nano_banana_pro`, `nano_banana_2`,
 > `nano_banana_2_lite`)** - with the "Switch model when the limit is reached" switch on (Flow Image page → Advanced
 > settings; it also applies to the Webhook): if the request's model has used up its daily limit on every account,
 > the app generates with a model from another limit (Nano Banana Pro ⇄ Nano Banana 2.1; Nano Banana 2 Lite → Nano
@@ -769,9 +769,11 @@ Dreamina example - reference image with `@tag`:
 > frame and `reference_images[1]` is the end frame. For `start_image`, only
 > `reference_images[0]` is used.
 >
-> **Mode is not strictly validated** (Veo / Omni Flash): an unrecognized `mode` behaves like
-> `text_to_video` (references are ignored). Values are case-sensitive: `"Components"` or
-> `"START_IMAGE"` is unknown and runs as `text_to_video` - send them in lowercase. Only `components` reads the `voice`
+> **Mode is not strictly validated** (Veo / Omni Flash): an unrecognized `mode` without
+> `reference_images` behaves like `text_to_video`. Values are case-sensitive: `"Components"` or
+> `"START_IMAGE"` is unknown - send them in lowercase. An unrecognized `mode` sent **with**
+> `reference_images` is rejected with `400 INVALID_MODE` (it used to run as `text_to_video` and
+> silently ignore the images). Only `components` reads the `voice`
 > field (Veo up to 3 reference images, Omni Flash up to 7). **`omni_vids` is the exception:**
 > it validates `mode`, `resolution`, `video_length` and `aspect_ratio` strictly and answers
 > `400` with a named reason (see the Google Vids note).
@@ -1750,7 +1752,7 @@ Common cases:
 Notes specific to this app:
 - **Video** that requests a resolution it cannot produce (e.g. `4K` without an
   ULTRA account) → `failed`.
-- **Image** that requests `upscale` (`2K`/`4K`) that cannot be produced → `failed`
+- **Image** that requests `upscale` (`2K`/`4K`/`8K`) that cannot be produced → `failed`
   with the upscale reason (it does not return the smaller base image).
 - **Upscale** has its own codes (`503 ENGINE_MISSING`, `503 NO_VULKAN_DEVICE`,
   `507 GPU_OUT_OF_MEMORY`, `400 UNKNOWN_MODEL`, …) — see the table in §5.6. It never
@@ -1827,7 +1829,7 @@ Notes specific to this app:
   is not a valid bind/connect address. For internet access, tunnel it yourself.
 - **Accounts & tiers:**
   - Image/Video need logged-in, **enabled** Google accounts in the app.
-  - `4K` image upscale, **`4K` video**, and `veo_31_lite_relaxed` require
+  - `4K` / `8K` image upscale, **`4K` video**, and `veo_31_lite_relaxed` require
     **ULTRA** accounts (`1080p` video works without ULTRA). Without an eligible
     account the task is `failed`.
   - `video_length` Veo `4`/`6` needs **ULTRA**; Omni Flash 1.2 `11`–`15` needs a **non-FREE** account.
@@ -1891,6 +1893,11 @@ curl -X POST http://127.0.0.1:8765/api/image/generate \
 
 # --- Poll until done ---
 curl http://127.0.0.1:8765/api/status/abc12345 -H "X-API-Key: YOUR_API_KEY"
+
+# --- Nano Banana 3: native 2K + 8K upscale (8K needs ULTRA, app 6.1.4+) ---
+curl -X POST http://127.0.0.1:8765/api/image/generate \
+  -H "Content-Type: application/json" -H "X-API-Key: YOUR_API_KEY" \
+  -d '{"prompt":"modern house at dusk","model":"nano_banana_3","aspect_ratio":"16:9","upscale":["2K","8K"]}'
 
 # --- Image + reference + 4K upscale (needs ULTRA) ---
 curl -X POST http://127.0.0.1:8765/api/image/generate \
@@ -2272,7 +2279,7 @@ model, mode, image...) come back as `4xx` at once:
 | `meta/*` | `t2i` / `i2i`; images fill `character_image`, `scene_image`, `style_image` | `t2v` / `i2v` (`input_reference` = `start_image`); `seconds` is ignored (fixed length) |
 | `openai/*` | `size` → one of its ratios; `quality` low / medium / high | - |
 
-Anything else (end frame, components / Omni with several images, voice, edit video, upscale 2K / 4K,
+Anything else (end frame, components / Omni with several images, voice, edit video, upscale 2K / 4K / 8K,
 library characters) goes through the extension fields of §5 - e.g. `"mode": "components"` +
 `"reference_images": [...]` on `/v1/videos`.
 
