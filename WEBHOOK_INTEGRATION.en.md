@@ -50,6 +50,8 @@ This document is long; you do not need all of it. Find your task on the left and
 | Limits by plan / account tier, concurrency | §9 |
 | Runnable examples (cURL, Python, JavaScript, PowerShell) | §10 |
 | Quick check before handing over | §11 |
+| See / change proxies (library, per-account proxy) | §5.10 |
+| Run a task on one chosen account | §5.11 |
 
 ---
 
@@ -144,7 +146,7 @@ complete cURL / Python / JavaScript examples (§10).
 > Available from version 6.0.9 (the build of 5 Dec 2026; a 6.0.9 installed before that date needs a re-download). In the app: the **MCP & REST API** page (formerly Webhook API).
 
 G-Labs Studio ships an **MCP server** (Model Context Protocol) on top of the REST server: same port, same API key,
-same queue. An AI agent (Claude Code, Codex, Cursor, Claude Desktop...) connects and gets 9 tools to generate images
+same queue. An AI agent (Claude Code, Codex, Cursor, Claude Desktop...) connects and gets 16 tools to generate images
 and videos, upscale images and fetch results, without writing a single HTTP call. The REST API in the numbered
 sections below is unchanged; MCP is another way to reach the same work.
 
@@ -249,6 +251,12 @@ Main parameters:
 - `get_task`: `task_id` (required); `wait_seconds`, `preview`.
 
 `tools/list` returns the full schema of every tool.
+
+**Proxy tools (since 6.2.0).** Seven more tools work on the Proxy library (§5.10): `list_proxies` (read-only: the
+library, which account uses which proxy, the verification-browser proxies; passwords are never returned),
+`add_proxies`, `update_proxy`, `remove_proxy`, `check_proxies`, `set_account_proxy`, `set_auth_browser_proxies`.
+The six write tools are allowed unless the user unticked **Allow proxy control via Webhook / MCP** in the app (on by
+default); when it is off they answer with that instruction. Nothing switches proxies on its own; change them only when the user asks.
 
 ### Picking a model: name + platform
 
@@ -423,7 +431,7 @@ handled, so browser-based clients work.
 | `GET`  | `/api/accounts` | ✅ | **Usable accounts + thread capacity of every provider** (also `/v1/accounts`, since 6.0.4) - see §7 |
 | `GET`  | `/api/models` | ✅ | **Model catalogue of every page** in the OpenAI format (also `/v1/models`, `/v1/models/{id}`) - see §7 |
 | `POST` | `/api/stop` | ✅ | **Stop** every pending / running task — or one: `/api/stop/{task_id}` or body `{"task_id": "..."}`. Needs the API key only (no MAX check), so a client can always cancel. |
-| `POST` | `/mcp` | ✅ | **MCP** server for AI agents: 9 tools on the same queue (see the MCP section) |
+| `POST` | `/mcp` | ✅ | **MCP** server for AI agents: 16 tools on the same queue (see the MCP section) |
 | `GET`  | `/mcp/setup?key=...` | ✅ | Instructions page for an agent to install the MCP itself (key in the `key` parameter or a header) |
 | `GET`  | `/api/setup?key=...` | ✅ | Short REST quick start for an AI agent (**MCP & REST API** page → REST API block → the AI agent tab copies a ready prompt) |
 | `POST` | `/v1/images/generations` | ✅ | **OpenAI-compatible** image generation (waits, returns `url` / `b64_json`) - see §12 |
@@ -439,6 +447,13 @@ handled, so browser-based clients work.
 | `DELETE` | `/api/characters/{name}` | ✅ | Delete a character and its picture |
 | `POST` | `/api/characters/preupload` | ✅ | **Pre-upload** character pictures to your accounts (§5.9) → `202` + `task_id` |
 | `POST` | `/api/preupload` | ✅ | **Pre-upload** reference images to your accounts (§5.9) → `202` + `task_id` |
+| `GET`  | `/api/proxies` | ✅ | **Proxy library**: proxies, which account uses which, verification-browser proxies (§5.10, since 6.2.0) |
+| `POST` | `/api/proxies` | ✅ | Add proxies (refused when the "Allow proxy control" switch is off, §5.10) |
+| `PUT` / `PATCH` | `/api/proxies/{id}` | ✅ | Rename a proxy or replace its address |
+| `DELETE` | `/api/proxies/{id}` | ✅ | Delete a proxy |
+| `POST` | `/api/proxies/check` | ✅ | Test proxies in the background |
+| `POST` | `/api/proxies/assign` | ✅ | Assign / remove / switch off / switch on the proxy of one account |
+| `POST` | `/api/proxies/auth-browser` | ✅ | Set the proxies of the Flow verification browser |
 
 Trailing slashes are tolerated (e.g. `/api/health/`).
 
@@ -1405,6 +1420,102 @@ curl -X POST http://127.0.0.1:8765/api/image/generate -H "Content-Type: applicat
 
 ---
 
+### 5.10 Proxy library - `/api/proxies` (since 6.2.0)
+
+Read and control the **Proxy library** of the app (Settings → Proxy library): the proxies, which account uses
+which proxy, and the proxies of the Flow verification browser. Nothing here switches proxies on its own - the
+app only does what you call.
+
+- **Reading** (`GET /api/proxies`) needs the API key only.
+- **Writing** is allowed while **Allow proxy control via Webhook / MCP** is ticked on the MCP & REST API page (on by
+  default). When the user unticks it every write answers `403 {"error": "...", "code": "forbidden"}`.
+- **Passwords are never returned.** A proxy is shown as `[socks5] 1.2.3.4:8080` and has an `id`; use the `id` in
+  every call.
+
+`GET /api/proxies` → `200`
+```json
+{ "object": "list", "control": true, "checking": 0,
+  "data": [ { "id": "3f9c2a71b0de", "name": "US 1", "proxy": "[http] 1.2.3.4:8080", "protocol": "http",
+              "host": "1.2.3.4", "port": "8080", "has_auth": true, "country": "US",
+              "check": { "ok": true, "ms": 420, "error": "", "checked_at": 1797260000 },
+              "used_by": [ { "provider": "google", "account": "a@x.com", "enabled": true } ] } ],
+  "auth_browser": ["3f9c2a71b0de"],
+  "accounts": [ { "provider": "google", "account": "a@x.com", "proxy_id": "3f9c2a71b0de", "enabled": true },
+                { "provider": "muse", "account": "m@x.com", "proxy_id": null, "enabled": false } ] }
+```
+`control` = writing is allowed. `checking` = proxies still being tested. `accounts` lists every account, with or
+without a proxy; `enabled: false` with a `proxy_id` means the proxy is kept but switched off.
+
+| Call | Body | Answer |
+|---|---|---|
+| `POST /api/proxies` | `{"proxy": "host:port:user:pass", "name": "US 1", "protocol": "http"}` or `{"proxies": [ ... ]}` (max 500; an item may be a plain string) | `{"added": [...], "exists": [...], "invalid": 0}` |
+| `PUT` / `PATCH /api/proxies/{id}` | any of `{"name", "proxy", "protocol"}` | the proxy. Accounts using it follow the new address |
+| `DELETE /api/proxies/{id}` | - | `{"deleted": true, "id", "detached": 2}` - accounts using it go back to a direct connection |
+| `POST /api/proxies/check` | `{"proxy_ids": ["..."]}`; empty body = the whole library | `{"checking": 3}` at once. The test runs in the background: read `check` / `country` from `GET /api/proxies` once `checking` is 0 |
+| `POST /api/proxies/assign` | `{"provider", "account", "proxy_id", "enabled"}` | `{"provider", "account", "proxy_id", "enabled", "note"}` |
+| `POST /api/proxies/auth-browser` | `{"proxy_ids": ["..."]}` (`[]` = direct connection) | `{"auth_browser": [...], "count": 1}` |
+
+`assign`:
+- `provider`: `google` (one Google account = Flow + Vids / Pics, they always share a proxy), `meta` (Meta Vibes),
+  `muse`, `dreamina`, `grok`, `openai`. `account`: exactly as listed in `accounts`.
+- `proxy_id`: an id assigns it; `null` removes the proxy; leave it out to keep the current proxy.
+- `enabled`: `false` keeps the proxy but stops using it, `true` uses it again.
+- The change applies to the account's **next request**; a running task is not interrupted. A new IP can make the
+  service ask the account to sign in again.
+
+Proxy strings accepted: `host:port`, `host:port:user:pass`, `user:pass@host:port`, or a full URL
+(`socks5://user:pass@host:port`). `protocol` (`http`, `https`, `socks5`, `socks5h`, `socks4`) is used when the
+string has no scheme.
+
+Errors: `400` (`code: invalid`), `403` (`forbidden`), `404` (`not_found`: unknown id / account), `409` (`exists`:
+that proxy is already in the library, or `busy`: a check is still running).
+
+```bash
+curl http://127.0.0.1:8765/api/proxies -H "X-API-Key: YOUR_KEY"
+curl -X POST http://127.0.0.1:8765/api/proxies -H "X-API-Key: YOUR_KEY" -H "Content-Type: application/json" \
+  -d '{"proxy": "1.2.3.4:8080:user:pass", "name": "US 1"}'
+curl -X POST http://127.0.0.1:8765/api/proxies/assign -H "X-API-Key: YOUR_KEY" -H "Content-Type: application/json" \
+  -d '{"provider": "google", "account": "a@x.com", "proxy_id": "3f9c2a71b0de"}'
+```
+
+---
+
+### 5.11 Choosing the account - `account` (since 6.2.0)
+
+Every generate body (`/api/image/generate`, `/api/video/generate`, `/api/grok/generate`, `/api/meta/generate`,
+`/api/openai/generate`) takes an optional field:
+
+```json
+{ "prompt": "...", "model": "nano_banana_2", "account": "a@x.com" }
+```
+
+- `account` = the account exactly as listed by `GET /api/accounts` (`list[].account`) or `GET /api/proxies`
+  (`accounts[].account`); not case-sensitive.
+- The task runs **on that account only**, so through that account's proxy (§5.10). It never fails over to another
+  account: if that account is out of quota, signed out or switched off, the task fails with the usual error of that
+  situation.
+- The platform has no usable account with that name → `404 ACCOUNT_NOT_FOUND`. Not a string → `400 INVALID_FIELD`.
+  Grok in browser-extension mode has a single account → `400 ACCOUNT_NOT_SUPPORTED`.
+- **Leave it out and the app picks an account as before** (rotation, quota, fail-over).
+- A pinned task whose account cannot run it (switched off, out of quota, wrong plan for the requested length or
+  resolution, resting after a rate limit) fails with `409 PINNED_ACCOUNT_UNAVAILABLE - <reason>` instead of the
+  pool-wide errors (`ALL_ACCOUNTS_FAILED`, `NO_..._ACCOUNT`), which stay unchanged for tasks without `account`.
+- Two accounts shown with the same name (e.g. masked Dreamina emails) → `409 ACCOUNT_AMBIGUOUS`: send that account's
+  `id` from `GET /api/accounts` instead.
+- `GET /api/accounts` now also gives, per group, `proxy_provider` (the provider name of §5.10; `/api/proxies/assign`
+  accepts `flow` / `pics` / `vids` / `meta-ai`... as well) and, per account, `proxy_id` (null = direct connection)
+  and `proxy_enabled`.
+
+Also since 6.2.0: every endpoint accepts `Authorization: Bearer YOUR_API_KEY` as well as `X-API-Key`;
+`GET /api/tasks?status=failed&limit=100` (limit 1-500, default 50; rows carry `account` and, when failed,
+`error_code` / `error`); `GET /api/proxies/{id}` returns one proxy; `GET /api/result/{id}` of a failed task carries
+`error`, `error_code`, `error_detail`.
+- The MCP tools `generate_image` / `generate_video` take the same `account` parameter.
+
+Use it to decide which account (and so which proxy / IP) makes which kind of content.
+
+---
+
 ## 6. Reference image format
 
 Every endpoint that takes images accepts them **two ways** — inline base64, or a
@@ -1576,6 +1687,11 @@ the switch is on. The choice applies to that task only.
   Google Vids task also adds `meta` (§5.2), a Google Pics task too (§5.1), and a Meta Muse task adds `meta`
   `{mode, aspect_ratio, count, account, partial}` (§5.1 / §5.2).
 - `failed`: adds `error_code` (int), `error` (string), `error_detail` (string).
+- Since 6.2.0, any finished task may also carry `proxy` = `{"provider", "account", "id", "proxy"}`: the account and
+  proxy it ran on (`id` / `proxy` are `null` on a direct connection; `id` is the proxy id of §5.10). A task that
+  failed **because of its proxy** also carries `proxy_error` = `{"kind": "dead" | "auth", "http_status", "proxy_id"}`
+  (`dead` = the proxy could not be reached, `auth` = it refused the login). These are extra fields: `error_code`,
+  `error` and `error_detail` are unchanged. Grok tasks do not report `proxy`.
 - Unknown task id → `404 {"error": "Task <id> not found"}`. The server keeps the 200 most
   recent **finished** tasks; older ones are dropped and then answer `404` too.
 

@@ -48,6 +48,8 @@ Tài liệu dài; không cần đọc hết. Tìm việc của bạn ở cột t
 | Giới hạn theo gói / hạng tài khoản, số luồng | §9 |
 | Ví dụ chạy được (cURL, Python, JavaScript, PowerShell) | §10 |
 | Kiểm nhanh trước khi bàn giao | §11 |
+| Xem / đổi proxy (kho, proxy của từng tài khoản) | §5.10 |
+| Chạy tác vụ trên một tài khoản tự chọn | §5.11 |
 
 ---
 
@@ -141,7 +143,7 @@ Bạn là AI agent (Antigravity, Claude Code, Cursor, Codex...) được ngườ
 > Có từ bản 6.0.9 (bản build từ 05/12/2026; bản 6.0.9 cài trước ngày đó cần tải lại). Trong app: trang **MCP & REST API** (tên cũ: Webhook API).
 
 G-Labs Studio có sẵn một **máy chủ MCP** (Model Context Protocol) ngay trên máy chủ REST: cùng cổng, cùng API key,
-cùng hàng chờ. AI agent (Claude Code, Codex, Cursor, Claude Desktop...) nối vào là có sẵn 9 công cụ để tạo ảnh, tạo
+cùng hàng chờ. AI agent (Claude Code, Codex, Cursor, Claude Desktop...) nối vào là có sẵn 16 công cụ để tạo ảnh, tạo
 video, nâng cấp ảnh và lấy kết quả, không phải viết một dòng HTTP nào. Phần REST ở các mục đánh số bên dưới vẫn giữ
 nguyên; MCP chỉ là một cách gọi khác tới đúng những việc đó.
 
@@ -245,6 +247,13 @@ Tham số chính:
 - `get_task`: `task_id` (bắt buộc); `wait_seconds`, `preview`.
 
 Sơ đồ đầy đủ của từng công cụ lấy bằng `tools/list`.
+
+**Công cụ proxy (từ 6.2.0).** Thêm bảy công cụ làm việc với Kho proxy (§5.10): `list_proxies` (chỉ đọc: kho, tài
+khoản nào dùng proxy nào, proxy của trình duyệt xác thực; không bao giờ trả mật khẩu), `add_proxies`,
+`update_proxy`, `remove_proxy`, `check_proxies`, `set_account_proxy`, `set_auth_browser_proxies`. Sáu công cụ ghi
+được phép trừ khi người dùng bỏ tích ô **Cho phép Webhook / MCP điều khiển Kho proxy** trong ứng dụng (mặc định bật);
+khi ô tắt chúng trả về câu hướng dẫn.
+Không có gì tự đổi proxy; chỉ đổi khi người dùng yêu cầu.
 
 ### Chọn model: tên + nền tảng
 
@@ -417,7 +426,7 @@ client trên trình duyệt cũng dùng được.
 | `GET`  | `/api/accounts` | ✅ | **Tài khoản dùng được + số luồng từng nền tảng** (cũng là `/v1/accounts`, từ bản 6.0.4) - xem §7 |
 | `GET`  | `/api/models` | ✅ | **Danh mục model mọi trang** theo dạng OpenAI (cũng là `/v1/models`, `/v1/models/{id}`) - xem §7 |
 | `POST` | `/api/stop` | ✅ | **Dừng** mọi task đang chờ / đang chạy — hoặc một task: `/api/stop/{task_id}` hay body `{"task_id": "..."}`. Chỉ cần API key (không kiểm tra gói MAX), nên client luôn huỷ được. |
-| `POST` | `/mcp` | ✅ | Máy chủ **MCP** cho AI agent: 9 công cụ trên cùng hàng chờ (xem mục MCP) |
+| `POST` | `/mcp` | ✅ | Máy chủ **MCP** cho AI agent: 16 công cụ trên cùng hàng chờ (xem mục MCP) |
 | `GET`  | `/mcp/setup?key=...` | ✅ | Trang hướng dẫn cho agent tự cài MCP (khoá ở tham số `key` hoặc header) |
 | `GET`  | `/api/setup?key=...` | ✅ | Bản hướng dẫn REST ngắn cho AI agent (trang **MCP & REST API** → khối REST API → tab AI agent chép sẵn câu prompt) |
 | `POST` | `/v1/images/generations` | ✅ | Tạo ảnh **theo chuẩn OpenAI** (chờ xong, trả `url` / `b64_json`) - xem §12 |
@@ -433,6 +442,13 @@ client trên trình duyệt cũng dùng được.
 | `DELETE` | `/api/characters/{name}` | ✅ | Xoá nhân vật và ảnh của nó |
 | `POST` | `/api/characters/preupload` | ✅ | **Upload trước** ảnh nhân vật lên các tài khoản (§5.9) → `202` + `task_id` |
 | `POST` | `/api/preupload` | ✅ | **Upload trước** ảnh tham chiếu lên các tài khoản (§5.9) → `202` + `task_id` |
+| `GET`  | `/api/proxies` | ✅ | **Kho proxy**: các proxy, tài khoản nào dùng proxy nào, proxy của trình duyệt xác thực (§5.10, từ 6.2.0) |
+| `POST` | `/api/proxies` | ✅ | Thêm proxy (bị từ chối khi ô "Cho phép điều khiển Kho proxy" tắt, §5.10) |
+| `PUT` / `PATCH` | `/api/proxies/{id}` | ✅ | Đổi tên hoặc thay địa chỉ một proxy |
+| `DELETE` | `/api/proxies/{id}` | ✅ | Xoá một proxy |
+| `POST` | `/api/proxies/check` | ✅ | Kiểm tra proxy ở nền |
+| `POST` | `/api/proxies/assign` | ✅ | Gán / gỡ / tắt tạm / bật lại proxy của một tài khoản |
+| `POST` | `/api/proxies/auth-browser` | ✅ | Đặt proxy cho trình duyệt lấy mã xác thực Flow |
 
 Dấu `/` ở cuối được chấp nhận (vd `/api/health/`).
 
@@ -1376,6 +1392,99 @@ curl -X POST http://127.0.0.1:8765/api/image/generate -H "Content-Type: applicat
 
 ---
 
+### 5.10 Kho proxy - `/api/proxies` (từ 6.2.0)
+
+Xem và điều khiển **Kho proxy** của ứng dụng (Cài đặt → Kho proxy): các proxy, tài khoản nào dùng proxy nào, và
+proxy của trình duyệt lấy mã xác thực Flow. Không có gì tự đổi proxy - ứng dụng chỉ làm đúng lệnh bạn gọi.
+
+- **Đọc** (`GET /api/proxies`) chỉ cần khoá API.
+- **Ghi** được phép khi ô **Cho phép Webhook / MCP điều khiển Kho proxy** ở trang MCP & REST API đang tích (mặc định
+  bật). Người dùng bỏ tích thì mọi lệnh ghi trả `403 {"error": "...", "code": "forbidden"}`.
+- **Mật khẩu proxy không bao giờ được trả ra.** Proxy hiện dạng `[socks5] 1.2.3.4:8080` và có một `id`; mọi lệnh
+  gọi bằng `id`.
+
+`GET /api/proxies` → `200`
+```json
+{ "object": "list", "control": true, "checking": 0,
+  "data": [ { "id": "3f9c2a71b0de", "name": "US 1", "proxy": "[http] 1.2.3.4:8080", "protocol": "http",
+              "host": "1.2.3.4", "port": "8080", "has_auth": true, "country": "US",
+              "check": { "ok": true, "ms": 420, "error": "", "checked_at": 1797260000 },
+              "used_by": [ { "provider": "google", "account": "a@x.com", "enabled": true } ] } ],
+  "auth_browser": ["3f9c2a71b0de"],
+  "accounts": [ { "provider": "google", "account": "a@x.com", "proxy_id": "3f9c2a71b0de", "enabled": true },
+                { "provider": "muse", "account": "m@x.com", "proxy_id": null, "enabled": false } ] }
+```
+`control` = đang cho phép ghi. `checking` = số proxy còn đang được kiểm tra. `accounts` liệt kê mọi tài khoản, có
+hay không có proxy; `enabled: false` kèm `proxy_id` nghĩa là proxy vẫn được nhớ nhưng đang tắt.
+
+| Lệnh | Body | Trả về |
+|---|---|---|
+| `POST /api/proxies` | `{"proxy": "host:port:user:pass", "name": "US 1", "protocol": "http"}` hoặc `{"proxies": [ ... ]}` (tối đa 500; mỗi mục có thể là một chuỗi) | `{"added": [...], "exists": [...], "invalid": 0}` |
+| `PUT` / `PATCH /api/proxies/{id}` | một hay nhiều trong `{"name", "proxy", "protocol"}` | proxy đó. Tài khoản đang dùng tự theo địa chỉ mới |
+| `DELETE /api/proxies/{id}` | - | `{"deleted": true, "id", "detached": 2}` - tài khoản đang dùng về mạng thẳng |
+| `POST /api/proxies/check` | `{"proxy_ids": ["..."]}`; body trống = cả kho | `{"checking": 3}` ngay lập tức. Việc kiểm chạy ở nền: đọc `check` / `country` từ `GET /api/proxies` khi `checking` về 0 |
+| `POST /api/proxies/assign` | `{"provider", "account", "proxy_id", "enabled"}` | `{"provider", "account", "proxy_id", "enabled", "note"}` |
+| `POST /api/proxies/auth-browser` | `{"proxy_ids": ["..."]}` (`[]` = mạng thẳng) | `{"auth_browser": [...], "count": 1}` |
+
+`assign`:
+- `provider`: `google` (một tài khoản Google = Flow + Vids / Pics, luôn chung một proxy), `meta` (Meta Vibes),
+  `muse`, `dreamina`, `grok`, `openai`. `account`: đúng như trong danh sách `accounts`.
+- `proxy_id`: truyền id để gán; `null` để gỡ proxy; không truyền thì giữ proxy hiện có.
+- `enabled`: `false` giữ proxy nhưng ngừng dùng, `true` dùng lại.
+- Thay đổi áp cho **yêu cầu kế tiếp** của tài khoản; tác vụ đang chạy không bị cắt. IP mới có thể khiến dịch vụ
+  bắt tài khoản đăng nhập lại.
+
+Chuỗi proxy nhận: `host:port`, `host:port:user:pass`, `user:pass@host:port`, hoặc URL đầy đủ
+(`socks5://user:pass@host:port`). `protocol` (`http`, `https`, `socks5`, `socks5h`, `socks4`) dùng khi chuỗi không
+ghi giao thức.
+
+Lỗi: `400` (`code: invalid`), `403` (`forbidden`), `404` (`not_found`: id / tài khoản không có), `409` (`exists`:
+proxy đã có trong kho, hoặc `busy`: đang có lượt kiểm tra chạy).
+
+```bash
+curl http://127.0.0.1:8765/api/proxies -H "X-API-Key: YOUR_KEY"
+curl -X POST http://127.0.0.1:8765/api/proxies -H "X-API-Key: YOUR_KEY" -H "Content-Type: application/json" \
+  -d '{"proxy": "1.2.3.4:8080:user:pass", "name": "US 1"}'
+curl -X POST http://127.0.0.1:8765/api/proxies/assign -H "X-API-Key: YOUR_KEY" -H "Content-Type: application/json" \
+  -d '{"provider": "google", "account": "a@x.com", "proxy_id": "3f9c2a71b0de"}'
+```
+
+---
+
+### 5.11 Chọn tài khoản chạy - `account` (từ 6.2.0)
+
+Mọi body lệnh tạo (`/api/image/generate`, `/api/video/generate`, `/api/grok/generate`, `/api/meta/generate`,
+`/api/openai/generate`) nhận thêm một trường không bắt buộc:
+
+```json
+{ "prompt": "...", "model": "nano_banana_2", "account": "a@x.com" }
+```
+
+- `account` = tài khoản đúng như `GET /api/accounts` (`list[].account`) hoặc `GET /api/proxies`
+  (`accounts[].account`) liệt kê; không phân biệt hoa thường.
+- Tác vụ **chỉ chạy trên tài khoản đó**, tức là qua proxy của tài khoản đó (§5.10). Không tự chuyển sang tài khoản
+  khác: tài khoản đó hết hạn mức, bị đăng xuất hoặc đang tắt thì tác vụ báo lỗi như bình thường của tình huống đó.
+- Nền tảng không có tài khoản dùng được nào tên như vậy → `404 ACCOUNT_NOT_FOUND`. Không phải chuỗi →
+  `400 INVALID_FIELD`. Grok ở chế độ extension trình duyệt chỉ có một tài khoản → `400 ACCOUNT_NOT_SUPPORTED`.
+- **Không gửi thì ứng dụng tự chọn tài khoản như trước** (xoay vòng, hạn mức, tự chuyển khi lỗi).
+- Tác vụ có `account` mà tài khoản đó không chạy được (đang tắt, hết hạn mức, gói không hợp thời lượng / độ phân giải
+  yêu cầu, đang nghỉ vì giới hạn tốc độ) báo `409 PINNED_ACCOUNT_UNAVAILABLE - <lý do>` thay cho các lỗi nói về cả
+  nhóm (`ALL_ACCOUNTS_FAILED`, `NO_..._ACCOUNT`); các lỗi đó giữ nguyên với tác vụ không gửi `account`.
+- Hai tài khoản hiện cùng một tên (vd email Dreamina đã che) → `409 ACCOUNT_AMBIGUOUS`: gửi `id` của tài khoản lấy từ
+  `GET /api/accounts`.
+- `GET /api/accounts` nay kèm `proxy_provider` ở mỗi nhóm (tên nhà cung cấp của §5.10; `/api/proxies/assign` cũng
+  nhận `flow` / `pics` / `vids` / `meta-ai`...) và `proxy_id` (null = mạng thẳng), `proxy_enabled` ở mỗi tài khoản.
+
+Cũng từ 6.2.0: mọi endpoint nhận `Authorization: Bearer YOUR_API_KEY` bên cạnh `X-API-Key`;
+`GET /api/tasks?status=failed&limit=100` (limit 1-500, mặc định 50; mỗi dòng kèm `account` và, khi lỗi,
+`error_code` / `error`); `GET /api/proxies/{id}` trả một proxy; `GET /api/result/{id}` của tác vụ lỗi kèm `error`,
+`error_code`, `error_detail`.
+- Công cụ MCP `generate_image` / `generate_video` nhận cùng tham số `account`.
+
+Dùng nó để quyết định tài khoản nào (và do đó proxy / IP nào) tạo loại nội dung nào.
+
+---
+
 ## 6. Định dạng ảnh tham chiếu
 
 Mọi endpoint có nhận ảnh đều chấp nhận **hai kiểu** — base64 nhúng thẳng, hoặc đường
@@ -1544,6 +1653,11 @@ app. `use_characters: false` bỏ qua nhân vật cho task đó kể cả khi c�
   còn có thêm `meta` (§5.2), task Google Pics cũng vậy (§5.1), task Meta Muse thêm `meta`
   `{mode, aspect_ratio, count, account, partial}` (§5.1 / §5.2).
 - `failed`: thêm `error_code` (int), `error` (string), `error_detail` (string).
+- Từ 6.2.0, tác vụ đã xong có thể có thêm `proxy` = `{"provider", "account", "id", "proxy"}`: tài khoản và proxy mà
+  tác vụ đã chạy (`id` / `proxy` là `null` khi mạng thẳng; `id` là mã proxy ở §5.10). Tác vụ hỏng **vì proxy** có
+  thêm `proxy_error` = `{"kind": "dead" | "auth", "http_status", "proxy_id"}` (`dead` = không nối được tới proxy,
+  `auth` = proxy từ chối đăng nhập). Đây là trường thêm: `error_code`, `error`, `error_detail` giữ nguyên. Tác vụ
+  Grok không báo `proxy`.
 - task_id không tồn tại → `404 {"error": "Task <id> not found"}`. Máy chủ giữ 200 task **đã
   xong** gần nhất; task cũ hơn bị xoá và cũng trả `404`.
 
