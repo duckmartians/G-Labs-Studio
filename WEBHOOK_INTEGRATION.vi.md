@@ -238,11 +238,17 @@ Máy chủ nghe ở một địa chỉ khác `127.0.0.1` (mạng nội bộ) th�
 
 Tham số chính:
 
-- `generate_image`: `prompt`, `model` (bắt buộc); `aspect_ratio`, `count` (1-4, mỗi ảnh một task),
-  `reference_images` (đường dẫn file), `upscale` (`"2K"`, `"4K"`; `"8K"` chỉ với model có liệt kê, vd `flow/nano_banana_3`), `mode`, `options`, `wait_seconds`, `preview`.
+- `generate_image`: `prompt`, `model` (bắt buộc); `aspect_ratio`, `count` (1-4; từ bản 6.3.0 Google Pics, Meta Muse, Dreamina, Meta Vibes
+  và Grok tạo trong **một** task, model khác vẫn mỗi ảnh một task), `reference_images` (đường dẫn file),
+  `character_image` / `scene_image` / `style_image` (từ bản 6.3.0, chỉ Meta Vibes: đường dẫn ảnh nhân vật / bối cảnh /
+  phong cách; không dùng cùng `reference_images`), `upscale` (`"2K"`, `"4K"`; `"8K"` chỉ với model có liệt kê, vd `flow/nano_banana_3`), `mode`, `options`, `wait_seconds`, `preview`.
 - `generate_video`: `prompt`, `model` (bắt buộc); `aspect_ratio`, `resolution`, `seconds`, `start_image`,
-  `end_image` (chỉ model Flow và Meta Vibes, phải kèm `start_image`), `reference_images` (phải ghi `mode`), `mode`,
-  `options`, `wait_seconds`.
+  `end_image` (model Flow, Meta Vibes và, từ bản 6.3.0, Dreamina và Grok; phải kèm `start_image`), `count` (từ bản
+  6.3.0: số video mỗi lần gọi, mặc định 1; lớn hơn 1 chỉ với model có liệt kê `counts`: Google Flow, Meta Muse,
+  Dreamina, Meta Vibes), `reference_images` (phải ghi `mode`), `reference_videos` (từ bản 6.3.0: danh sách đường dẫn
+  tuyệt đối; Meta Muse và Dreamina nhận nhiều video, Google Flow Omni Flash và Google Vids nhận đúng một),
+  `reference_audios` (từ bản 6.3.0: danh sách đường dẫn tuyệt đối; Meta Muse và Dreamina), `mode`, `options`,
+  `wait_seconds`.
 - `upscale_image`: `image_path` (bắt buộc); `model`, `scale` (2-8), `format`, `options`, `wait_seconds`, `preview`.
 - `get_task`: `task_id` (bắt buộc); `wait_seconds`, `preview`.
 
@@ -569,9 +575,11 @@ lớn vào cùng một request.
 |--------|------|:--------:|----------|---------|
 | `prompt` | string | ✅ | — | Mô tả ảnh. |
 | `model` | string | ❌ | `nano_banana_2` | Một trong `nano_banana_3` (từ bản 6.1.4), `nano_banana_2`, `nano_banana_2_lite`, `nano_pics`, `meta_muse`, `dreamina`. Không hợp lệ → `nano_banana_2`. Google đã đóng Nano Banana Pro từ 22/12/2026: mã `nano_banana_pro` không còn, gửi mã này thì chạy bằng `nano_banana_2` như mọi mã không hợp lệ - hãy chuyển sang `nano_banana_3`. **`nano_pics`** = Google Pics, có trường riêng (`mode`, `keep`, `remove_logo`) và kiểm tra chặt — xem ghi chú Google Pics bên dưới. **`meta_muse`** = Meta Muse, có trường riêng (`mode`, `count`) và kiểm tra chặt - xem ghi chú Meta Muse bên dưới. **`dreamina`** = Dreamina (CapCut), có trường riêng (`dreamina_model`, `mode`, `resolution`, `count`, `quality`) - xem ghi chú Dreamina bên dưới. Danh sách sống kèm giới hạn từng model: `GET /v1/models` (§5.7). |
-| `aspect_ratio` | string | ❌ | `1:1` | Một trong `1:1`, `3:4`, `4:3`, `9:16`, `16:9`. Không hợp lệ → `1:1`. |
+| `aspect_ratio` | string | ❌ | `1:1` | Model Flow nhận 14 tỉ lệ: `16:9`, `9:16`, `1:1`, `3:4`, `4:3`, `3:2`, `2:3`, `5:4`, `4:5`, `21:9`, `4:1`, `8:1`, `1:4`, `1:8`. Tỉ lệ từng model dùng được: `aspect_ratios` trong `GET /v1/models` (§5.7). Không hợp lệ → `1:1`. |
 | `reference_images` | array | ❌ | `[]` | Tối đa **10** ảnh base64 (xem §6). Mỗi ảnh có thể kèm `name` để gắn theo `@tên` trong prompt (§6.1). |
 | `upscale` | array | ❌ | `[]` | Bất kỳ `"2K"`, `"4K"`, `"8K"`. **4K và 8K cần tài khoản ULTRA** và model hỗ trợ upscale. **`"8K"` chỉ dùng với `nano_banana_3`** (app 6.1.4 trở lên); model khác bỏ qua giá trị này. Giá trị sai bị bỏ. **Nano Banana 3 có độ phân giải gốc:** không gửi `upscale` thì ảnh tạo ở 1K gốc; có `"2K"` thì ảnh tạo thẳng ở 2K (không gọi upscale, tính vào hạn mức 2K gốc chứ không phải "2K Upscale"); `"4K"` / `"8K"` nâng từ ảnh 2K gốc đó. Tài khoản không có gói Google AI không tạo được 2K gốc, khi đó app tạo 1K rồi upscale lên 2K như các model khác. |
+| `remove_logo` | bool | ❌ | (công tắc logo của ứng dụng) | **Model Flow** (từ bản 6.3.0): xoá logo cho **riêng yêu cầu này**. `true` xoá, `false` giữ; không gửi hoặc `null` → theo công tắc logo của ứng dụng như trước. Nhận cả `"true"` / `"false"` và `1` / `0`; giá trị khác → `400 INVALID_FIELD`. `nano_pics` và `dreamina` đọc trường này theo cách riêng (xem ghi chú bên dưới). |
+| `keep_original` | bool | ❌ | `false` | **Model Flow** (từ bản 6.3.0): gửi cùng `upscale` thì `results` có thêm **ảnh gốc** (đứng đầu) ngoài các cỡ đã upscale, như tích thêm ô 1K ở trang Flow Image. Không có `upscale` thì không có tác dụng. Giá trị không phải true / false → `400 INVALID_FIELD`. |
 | `thinking_level` | string | ❌ | `high` | Mức suy luận của **Nano Banana 2.1** (`nano_banana_2`) và **Nano Banana 3** (`nano_banana_3`): `low`, `medium`, `high` - giống ô Thinking level ở trang Flow Image. Không gửi hoặc giá trị sai → `high`. Flow mô tả ba mức là "Quick and efficient" / "Balanced depth" / "Extra thorough". Model khác bỏ qua trường này; model nào nhận thì có `thinking_levels` trong `GET /v1/models` (§5.7). Có từ bản 6.0.3 (bản cũ hơn không gửi mức nào, Google dùng mức mặc định của họ). |
 | `use_characters` | bool | ❌ | (công tắc app) | Dùng (`true`) hay bỏ qua (`false`) **thư viện nhân vật** cho **riêng task này** - công tắc Nhân vật chung của app không đổi, task khác / lượt chạy trong app không bị ảnh hưởng. Không gửi hoặc `null` → theo công tắc (như trước khi có trường này). Riêng `nano_pics` và `meta_muse` chỉ dùng nhân vật khi gửi **rõ `true`** - công tắc app không áp dụng cho hai model này (§6.3). Không phải boolean → `400 INVALID_FIELD`. |
 | `auto_fix_prompt` | bool | ❌ | `true` | Máy chủ chặn yêu cầu vì **prompt** (người nổi tiếng, nội dung nhạy cảm, trẻ em, bản quyền...) thì app nhờ LLM viết lại rồi chạy lại, tối đa 2 lần, task vẫn `running` (model Flow; **từ bản 6.0.8** thêm Google Vids `omni_vids`, Google Pics `nano_pics`, Meta Muse `meta_muse`, Dreamina `dreamina` và OpenAI `POST /api/openai/generate` - các dịch vụ này chỉ báo "bị từ chối" chung, không nói do prompt hay ảnh, nên app vẫn sửa thử prompt, nếu lỗi do ảnh thì hết 2 lần task `failed` như cũ; cần gói PLUS+ và bật Cài đặt → Trợ lý LLM). **Ảnh tham chiếu / ảnh đầu vào** bị chặn thì không sửa. `false` → báo lỗi 400 gốc ngay (cho client tự viết lại prompt). Task đã được sửa có thêm `prompt_rewrites`, `original_prompt`, `final_prompt` trong `/api/status` và `/api/result` (`prompt` vẫn là prompt bạn gửi). Không phải boolean → `400 INVALID_FIELD`. |
@@ -720,6 +728,16 @@ Ví dụ Meta Muse - ảnh sang ảnh, 16:9, 2 ảnh:
 >   `medium` / `high` ...). Sai → `400 INVALID_ASPECT_RATIO` / `INVALID_RESOLUTION` / `INVALID_COUNT`
 >   / `INVALID_QUALITY`.
 > - Tên trường thay thế cũng được nhận: `model_key` = `dreamina_model`, `num_images` = `count`.
+> - `remove_logo` (không bắt buộc): `false` = giữ nguyên tệp Dreamina trả về, kể cả nhãn "AI" trên ảnh của tài
+>   khoản miễn phí; `true` hoặc không gửi = ứng dụng bóc nhãn đó như trước. Không phải boolean →
+>   `400 INVALID_FIELD`.
+> - **Nâng cấp ảnh / video Dreamina đã tạo** (từ bản 6.3.0): task tạo ảnh / video Dreamina hoàn thành trả thêm
+>   `meta.item_ids` (mỗi kết quả một mã; `""` khi không rõ). Gửi `{"model": "dreamina", "mode": "upscale",
+>   "item_id": "<mã>"}` kèm đích: ảnh (`/api/image/generate`) `resolution` = `2k` / `4k` / `8k`; video
+>   (`/api/video/generate`) đúng MỘT trong `resolution` = `2k` / `4k` hoặc `fps` = `30` / `60`. Không cần `prompt`.
+>   Chạy trên đúng tài khoản đã tạo mục đó; mã chỉ dùng được trong phiên ứng dụng đang mở. Lỗi: mã lạ / sai loại /
+>   thiếu hoặc thừa đích → `400 INVALID_FIELD`; cỡ sai → `400 INVALID_RESOLUTION`; tài khoản đó đang tắt →
+>   `503 NO_DREAMINA_ACCOUNT`; Dreamina từ chối → `502 DREAMINA_FAILED`.
 > - **Tài khoản:** tài khoản Dreamina đang bật (cột Ảnh bật) và chưa hết credit; trần số việc mỗi tài
 >   khoản do máy chủ cấp; xoay vòng; cookie hết hạn / hết credit trước khi tạo ra file thì chuyển sang
 >   tài khoản kế; mọi tài khoản bận thì chờ slot tối đa 15 phút (`503 NO_FREE_SLOT`).
@@ -751,6 +769,8 @@ Ví dụ Dreamina - ảnh tham chiếu có `@tag`:
 | `resolution` | array | ❌ | `["720p"]` | Bất kỳ `"360p"`, `"720p"`, `"1080p"`, `"4K"`. **`360p` chỉ có ở Omni Flash** (server config quyết định) — bản gốc tạo ở 360p, rẻ credit hơn; **nguồn 360p chỉ upscale được lên 720p** nên tổ hợp hợp lệ là `["360p"]` hoặc `["360p", "720p"]` (kèm `1080p`/`4K` sẽ bị từ chối). `1080p`/`4K` tạo bằng upscale từ nguồn 720p; **chỉ `4K` cần tài khoản ULTRA**. Giá trị sai → `720p`. Mỗi độ phân giải tạo ra một file: `results` trả **mọi** độ phân giải đã yêu cầu theo thứ tự xử lý (trước 07/10/2026 chỉ trả file của độ phân giải cuối). |
 | `voice` | string | ❌ | `""` | Tên giọng (chữ thường). Chỉ dùng ở mode `components`. |
 | `video_length` | int | ❌ | (mặc định model) | Độ dài clip (giây). Veo: `4`/`6`/`8`; Omni Flash 1.2: `3`–`15` (`11`–`15` cần gói Google AI trả phí; `start_end_image` quá 10s thì chỉ dùng ảnh đầu, giống web Flow). Mode `components` của Veo chỉ chạy `8` (giá trị khác → 8s). Giá trị không hỗ trợ → dùng mặc định (8s). **Veo `4`/`6` cần tài khoản ULTRA** (Omni Flash không cần); không có tài khoản ULTRA (Veo `4`/`6`) hoặc không có tài khoản trả phí (Omni Flash 1.2 `11`–`15`) → dùng mặc định 8s. Luồng edit (`reference_video`) bỏ qua trường này — độ dài theo clip gốc. |
+| `count` | int | ❌ | `1` | **Veo / Omni Flash** (từ bản 6.3.0): số video mỗi prompt, số nguyên **1-4**; một tác vụ, một tài khoản, mọi tệp nằm trong `results`. Ngoài khoảng → `400 INVALID_COUNT`. `meta_muse` và `dreamina` có `count` riêng (xem ghi chú từng dịch vụ bên dưới). |
+| `clip_id` | string | ❌ | — | **Veo / Omni Flash** (từ bản 6.3.0): nâng cấp clip của một task đã xong. Task tạo video Flow hoàn thành trả `meta.clip_id` và `meta.upscale_available`; gửi `{"model": "<model Flow>", "mode": "upscale", "clip_id": "<meta.clip_id>", "resolution": "1080p"}` (`1080p` hoặc `4K`; `720p` cho clip 360p). Không cần `prompt`. Chạy trên đúng tài khoản đã tạo clip, trong phiên ứng dụng đang mở. Lỗi: `400 UNKNOWN_CLIP`, `400 INVALID_RESOLUTION`, `400 ALREADY_UPSCALED`, `409 CLIP_ACCOUNT_UNAVAILABLE` (tài khoản đó đang tắt), `503 RUNTIME_CONFIG`. |
 | `remove_logo` | bool | ❌ | (theo công tắc trang Flow Video) | Xoá logo khỏi video tạo bằng tài khoản **Pro/Free**: chữ "Veo" (Veo) hoặc dấu ✦ (Omni Flash), cho 720p và 1080p (360p / 4K giữ nguyên). `true` xoá, `false` giữ; không gửi → theo công tắc "Hiển thị logo Veo / Gemini" của trang Flow Video (tắt = xoá) **và** công tắc tổng "Tự động xoá logo khi tải video" (tab Xoá logo video; tắt = không xoá). `true` gửi rõ thì xoá dù công tắc tổng tắt. Tài khoản **ULTRA**: khi không gửi, Google tắt logo tận gốc theo công tắc đó (app không xử lý thêm); gửi `true` thì app vẫn kiểm tra và xoá nếu video còn logo. Sai kiểu → `400 INVALID_FIELD`. Các video xoá logo chạy lần lượt từng cái (thêm ~1–4 giây/video). |
 | `use_characters` | bool | ❌ | (công tắc app) | Dùng / bỏ qua **thư viện nhân vật** cho riêng task này (Veo, Omni Flash, `omni_vids`, `meta_muse`, `dreamina`) - xem §5.1 và §6.3. Dreamina theo công tắc app khi không gửi trường này (không cần `true` rõ ràng, khác `meta_muse`); `false` tắt cho riêng tác vụ đó. Không phải boolean → `400 INVALID_FIELD`. |
 | `auto_fix_prompt` | bool | ❌ | `true` | Máy chủ chặn yêu cầu vì **prompt** (người nổi tiếng, nội dung nhạy cảm, trẻ em, bản quyền...) thì app nhờ LLM viết lại rồi chạy lại, tối đa 2 lần, task vẫn `running` (model Flow; **từ bản 6.0.8** thêm Google Vids `omni_vids`, Google Pics `nano_pics`, Meta Muse `meta_muse`, Dreamina `dreamina` và OpenAI `POST /api/openai/generate` - các dịch vụ này chỉ báo "bị từ chối" chung, không nói do prompt hay ảnh, nên app vẫn sửa thử prompt, nếu lỗi do ảnh thì hết 2 lần task `failed` như cũ; cần gói PLUS+ và bật Cài đặt → Trợ lý LLM). **Ảnh tham chiếu / ảnh đầu vào** bị chặn thì không sửa. `false` → báo lỗi 400 gốc ngay (cho client tự viết lại prompt). Task đã được sửa có thêm `prompt_rewrites`, `original_prompt`, `final_prompt` trong `/api/status` và `/api/result` (`prompt` vẫn là prompt bạn gửi). Không phải boolean → `400 INVALID_FIELD`. |
@@ -941,10 +961,25 @@ Ví dụ Google Vids — nâng phân giải clip của một task đã xong:
 >   phần tử cùng dạng với `reference_images` (`{"path": ...}` hoặc `{"data": "data:video/mp4;base64,...",
 >   "name": ...}` hoặc chuỗi base64). `reference_video` (một video) cũng được nhận. Định dạng theo danh
 >   sách máy chủ (hiện `.mp4`), tối đa **11,5 MB** mỗi video và khoảng **11,5 MB** video cho cả request (trần đo 29/11/2026: 11,3 MB gửi được, lớn hơn thì máy chủ Muse ngắt kết nối).
->   **Muse không biến đổi video gốc**: agent lấy khung hình tĩnh từ video làm ảnh tham chiếu rồi sinh
->   video mới - chuyển động và âm thanh gốc không được giữ, hãy tả chuyển động trong prompt. Video được
->   gửi trước ảnh. Lỗi: sai định dạng → `400 INVALID_REFERENCE`; quá dung lượng →
+>   Mặc định video là **tham chiếu** (nhân vật / bối cảnh / hành động): Muse sinh một video mới dựa trên
+>   đó, không giữ nguyên video gốc - hãy tả cảnh mới trong prompt. Muốn sửa hoặc nối tiếp chính video đó
+>   thì dùng `video_mode` bên dưới. Video được gửi trước ảnh. Lỗi: sai định dạng → `400 INVALID_REFERENCE`; quá dung lượng →
 >   `400 REFERENCE_TOO_LARGE`; gửi lên `/api/image/generate` hoặc máy chủ chưa bật → `400 INVALID_FIELD`.
+> - `reference_audios` (không bắt buộc, từ bản 6.3.0): danh sách **âm thanh tham chiếu** (`.mp3`, `.wav`, `.m4a` theo
+>   danh sách máy chủ), mỗi phần tử cùng dạng với `reference_videos`. Gọi trong prompt bằng `@Audio1`, `@Audio2`...
+>   theo thứ tự gửi. Hiện công cụ video của Muse chưa nhận âm thanh làm đầu vào, nên Muse **ghép đúng tệp đó làm tiếng
+>   của video** sau khi tạo (đo 27/12/2026): giọng là bản thu của bạn, khẩu hình chỉ khớp theo câu thoại trong prompt.
+>   Chỉ có âm thanh (không ảnh / video) vẫn chạy. Lỗi: sai định dạng → `400 INVALID_REFERENCE`; quá dung lượng →
+>   `400 REFERENCE_TOO_LARGE`; gửi lên `/api/image/generate` hoặc máy chủ chưa bật → `400 INVALID_FIELD`.
+> - `video_mode` (không bắt buộc, từ bản 6.3.0): video gửi kèm dùng để làm gì. `reference` (mặc
+>   định) = tham chiếu; `edit` = **sửa video**: giữ cảnh, chuyển động, độ dài của video gốc và đổi theo
+>   prompt (vd "đổi áo sang màu đỏ, thêm tuyết rơi"); `extend` = **nối tiếp video**: quay tiếp từ khung
+>   cuối của video gốc, kết quả chỉ gồm đoạn mới (ghi độ dài đoạn mới trong prompt hoặc `video_length`).
+>   `edit` / `extend` cần `reference_videos` (video đầu tiên là bản gốc; ảnh gửi kèm là tham chiếu phụ),
+>   thiếu → `400 MISSING_REFERENCE`. Giá trị khác, gửi lên `/api/image/generate`, hoặc máy chủ chưa
+>   bật kiểu đó → `400 INVALID_FIELD`. Qua MCP: đặt trong `options` (`{"video_mode": "edit"}`).
+>   Trong ứng dụng: hai nút **Sửa video** / **Nối tiếp video** ở cột Tiến độ của dòng video đã tạo xong
+>   (trang Meta Muse), và ô **Video đính kèm dùng để** của node Muse trong Workflow.
 > - Tổng ảnh + video tối đa theo trần máy chủ (hiện **14**); quá trần → `400 TOO_MANY_REFERENCES`.
 > - `aspect_ratio`: một giá trị trong danh sách máy chủ - hiện là `16:9, 9:16, 1:1, 4:3, 3:4, 21:9`.
 >   Mặc định `16:9`. Giá trị khác → `400 INVALID_ASPECT_RATIO`.
@@ -1054,6 +1089,9 @@ Ví dụ Dreamina - Omni với một ảnh, một video và một âm thanh tham
 | `video_length` | int | ❌ | `6` | `6`, `10` hoặc `15` (giây). **Chỉ mode video** (`t2v`/`i2v`). Giá trị khác → `6`. |
 | `resolution` | string | ❌ | `480p` | `480p`, `720p` hoặc `1080p`. **Chỉ mode video.** Mode ảnh (`t2i`/`i2i`) luôn xuất **1K**. |
 | `first_frame` | bool | ❌ | `false` | **Chỉ `i2v`.** `true` = ảnh làm khung hình: 1 ảnh = khung đầu, 2 ảnh = khung đầu + cuối, 3 ảnh = khung đầu + giữa + cuối (gửi quá 3 → `400 TOO_MANY_REFERENCES`); `false` = ảnh thành phần tham chiếu (nhiều ảnh). |
+| `count` | int | ❌ | `1` | **Chỉ mode ảnh** (`t2i`/`i2i`), từ bản 6.3.0: số ảnh mỗi request, số nguyên **1-4**; mọi ảnh nằm trong `results`. Ngoài khoảng → `400 INVALID_COUNT`. Mode video không đọc trường này (một clip mỗi request). |
+| `sound` | bool | ❌ | `true` | **Chỉ mode video** (`t2v`/`i2v`), từ bản 6.3.0: `false` = clip không có tiếng. Giá trị không phải true / false → `400 INVALID_FIELD`. |
+| `speed_mode` | bool | ❌ | `false` | **Chỉ `t2i`**, từ bản 6.3.0: `true` = lựa chọn "Speed" của trang Grok; mặc định là "Quality". Giá trị không phải true / false → `400 INVALID_FIELD`. |
 
 ```json
 {
@@ -1067,8 +1105,8 @@ Ví dụ Dreamina - Omni với một ảnh, một video và một âm thanh tham
 }
 ```
 
-> Grok luôn tạo **một** ảnh/video mỗi request và trả về kết quả đầu tiên. Không có
-> tham số `image_generation_count`.
+> Mode video tạo **một** clip mỗi request. Mode ảnh (`t2i`/`i2i`) tạo `count` ảnh, mặc định 1 (từ bản 6.3.0;
+> trước đó luôn một ảnh). Không có tham số `image_generation_count`.
 > - **Tài khoản** (cách chạy ở Cài đặt → Grok):
 >   - **Tài khoản Grok** (mặc định): chỉ dùng tài khoản đang bật, tích ô **Ảnh** cho `t2i`/`i2i`
 >     và ô **Video** cho `t2v`/`i2v`. Xoay vòng, mỗi tài khoản nhận tối đa số việc đồng thời máy chủ
@@ -1095,14 +1133,18 @@ các endpoint kia, ảnh tham chiếu được truyền qua **trường có tên
 | `resolution` | string | ❌ | `720p` | `480p` hoặc `720p`. **Chỉ mode video** (`t2v`/`i2v`). Ảnh tự suy theo site: `1:1` → 1280p, còn lại → 720p. |
 | `count` | int | ❌ | `1` | Số đầu ra mỗi prompt, **1–4** (kẹp về khoảng này). Ảnh: `count` ảnh trong một lô; video: `count` clip. |
 | `remove_logo` | bool | ❌ | (theo công tắc trang Meta AI) | **Chỉ ảnh** (`t2i` / `i2i`): xoá logo "◯ Meta AI" góc dưới phải (khôi phục điểm ảnh, ảnh 810×1440 / 1440×810 / 1280×1280). `true` xoá, `false` giữ; không gửi → theo công tắc "Hiển thị logo Meta AI" của trang Meta AI (tắt = xoá). Ảnh không có logo được giữ nguyên. Sai kiểu → `400 INVALID_FIELD`. |
+| `extend_10s` | bool | ❌ | `false` | **Chỉ mode video** (`t2v`/`i2v`), từ bản 6.3.0: `true` = tạo clip rồi kéo dài lên **10 giây**, như công tắc của trang Meta AI; tạo lâu hơn. Mode ảnh bỏ qua. Giá trị không phải true / false → `400 INVALID_FIELD`. |
 | `character_image` | base64 | i2i¹ | — | Thành phần nhân vật/chủ thể (§6.2). Cũng chấp nhận `subject_image`. |
 | `scene_image` | base64 | i2i¹ | — | Thành phần bối cảnh. |
 | `style_image` | base64 | i2i¹ | — | Thành phần phong cách. |
-| `start_image` | base64 | i2v | — | **Bắt buộc cho `i2v`** — khung đầu. |
+| `start_image` | base64 | i2v¹ | — | Khung đầu của `i2v`. Từ bản 6.3.0 không bắt buộc khi đã gửi ảnh thành phần (xem ¹). |
 | `end_image` | base64 | ❌ | — | Khung cuối tùy chọn cho `i2v` (nội suy đầu→cuối). |
 
 ¹ **i2i** cần **ít nhất một** trong `character_image` / `scene_image` / `style_image`.
-**i2v** cần `start_image`. Mode văn bản (`t2i` / `t2v`) bỏ qua mọi ảnh gửi kèm.
+**i2v** cần `start_image`, hoặc (từ bản 6.3.0) ít nhất một trong `character_image` / `scene_image` / `style_image`
+mà không có `start_image` (thành phần → video: video tạo từ prompt, dẫn theo các ảnh thành phần; `end_image` gửi
+mà không có `start_image` thì không được dùng). Không có cả khung đầu lẫn ảnh thành phần → task thất bại.
+Mode văn bản (`t2i` / `t2v`) bỏ qua mọi ảnh gửi kèm.
 
 ```json
 {
@@ -1150,7 +1192,8 @@ theo **VỊ TRÍ** (không có `@tag`).
 | `prompt_mode` | string | ❌ | `auto` | `auto` (model tinh chỉnh prompt) hoặc `direct` (dùng nguyên văn). Không hợp lệ → `auto`. |
 | `reasoning` | string | ❌ | `none` | Mức suy luận: `none`, `low`, `medium`, `high`, `xhigh`, `max`. Không hợp lệ → `none`. |
 | `web_search` | bool | ❌ | `false` | Cho phép tra cứu web trước khi tạo. |
-| `reference_images` | array | ❌ | `[]` | Tối đa theo model mặc định trên máy chủ (hiện **15** ảnh), base64 hoặc `path` (xem §6); gửi quá → `400 TOO_MANY_REFERENCES`. Truyền theo **vị trí** — GPT Image **không** hỗ trợ `@tag`. |
+| `openai_model` | string | ❌ | (model mặc định) | Từ bản 6.3.0: chọn model ảnh bằng khoá model trong danh sách của máy chủ (không phân biệt hoa thường, cũng nhận dạng `openai/<khoá>`). Không gửi hoặc rỗng → model mặc định như trước. Khoá không có → `400 INVALID_FIELD` kèm danh sách khoá dùng được; không phải chuỗi → `400 INVALID_FIELD`. |
+| `reference_images` | array | ❌ | `[]` | Tối đa theo model đang chạy: model mặc định trên máy chủ (hiện **15** ảnh), hoặc model chọn bằng `openai_model`, base64 hoặc `path` (xem §6); gửi quá → `400 TOO_MANY_REFERENCES`. Truyền theo **vị trí** — GPT Image **không** hỗ trợ `@tag`. |
 
 ```json
 {
@@ -1165,7 +1208,7 @@ theo **VỊ TRÍ** (không có `@tag`).
 ```
 
 > **Không cần trường `model`** — endpoint chạy model mặc định của máy chủ. Gửi `model`
-> cũng bị bỏ qua.
+> cũng bị bỏ qua. Muốn chạy model khác thì gửi `openai_model` (từ bản 6.3.0).
 > **Độ phân giải native bị cap ~1.57 MP** ở backend OpenAI (giữ đúng tỉ lệ, không ra
 > đủ 2K/4K theo số pixel tuyệt đối). Endpoint này **không** có `upscale`. Xem §9.
 
@@ -1292,7 +1335,7 @@ cấp khác thêm, đổi tên, ngừng model, G-Labs theo cấu hình server. �
 | `muse/image`, `muse/video` | Meta Muse | `/api/image/generate`, `/api/video/generate` · `model: meta_muse` | tham chiếu theo vị trí; tài khoản Muse trong Cài đặt |
 | `grok/image`, `grok/video` | Grok Imagine | `/api/grok/generate` · `mode` | `t2i` / `i2i` / `t2v` / `i2v` (§5.3) |
 | `meta/image`, `meta/video` | Meta AI (Vibes) | `/api/meta/generate` · `mode` | các trường tham chiếu có tên (§6.2) |
-| `openai/<model>` | GPT Image (tài khoản ChatGPT) | `/api/openai/generate` | chạy model GPT Image mặc định của server; tham chiếu theo vị trí |
+| `openai/<model>` | GPT Image (tài khoản ChatGPT) | `/api/openai/generate` | chạy model GPT Image mặc định của server, hoặc model chọn bằng `openai_model`; tham chiếu theo vị trí |
 | `dreamina/image/<key>`, `dreamina/video/<key>` | Dreamina (CapCut) | endpoint ảnh / video · `model: dreamina`, `dreamina_model` | danh sách sống của tài khoản Dreamina; `@tag`; Omni nhận ảnh + video + âm thanh tham chiếu |
 | `upscale/<model>` | Real-ESRGAN trên máy | `/api/upscale/generate` · `model` | model cài trong `bin/realesrgan/models/`; tỉ lệ 2-8 |
 
@@ -1616,15 +1659,17 @@ cùng thiết bị:
 
 | Trường | Mode | Vai trò |
 |--------|------|---------|
-| `character_image` (hoặc `subject_image`) | `i2i` | Thành phần nhân vật / chủ thể |
-| `scene_image` | `i2i` | Thành phần bối cảnh |
-| `style_image` | `i2i` | Thành phần phong cách |
-| `start_image` | `i2v` | Khung đầu (**bắt buộc** cho i2v) |
+| `character_image` (hoặc `subject_image`) | `i2i`, `i2v` | Thành phần nhân vật / chủ thể |
+| `scene_image` | `i2i`, `i2v` | Thành phần bối cảnh |
+| `style_image` | `i2i`, `i2v` | Thành phần phong cách |
+| `start_image` | `i2v` | Khung đầu (từ bản 6.3.0 không bắt buộc khi gửi ảnh thành phần) |
 | `end_image` | `i2v` | Khung cuối (tùy chọn; bật nội suy đầu→cuối) |
 
 - **i2i** dùng tổ hợp bất kỳ của `character_image` / `scene_image` / `style_image`
   (ít nhất một).
-- **i2v** dùng `start_image` (và tùy chọn `end_image`).
+- **i2v** dùng `start_image` (và tùy chọn `end_image`), hoặc (từ bản 6.3.0) `character_image` / `scene_image` /
+  `style_image` không kèm `start_image` (thành phần → video). Không có cả khung đầu lẫn ảnh thành phần thì
+  yêu cầu bị từ chối.
 - `t2i` / `t2v` **không** nhận ảnh — ảnh gửi kèm sẽ bị bỏ qua.
 - Meta AI **không có `@tag`**; tên trường quyết định vai trò.
 
@@ -1772,6 +1817,11 @@ cấp chưa có cấu hình (hoặc gói chưa mở) thì vắng mặt, không �
   `components`), `max_reference_images`, `max_frames`, `end_frame` (nhận khung cuối), `counts`, `qualities`,
   `upscale`, `keep`, `scale_range`, `reference_video_max_seconds`, `thinking_levels` + `default_thinking_level`
   (model ảnh Flow nhận trường `thinking_level`).
+- Từ bản 6.3.0: `counts` có thêm ở model video Flow (`[1, 2, 3, 4]`) và `grok/image`; `muse/video` có
+  `reference_video_formats`, `reference_audio_formats` (đuôi tệp video / âm thanh tham chiếu được nhận, theo danh
+  sách máy chủ; danh sách rỗng thì trường vắng mặt) và `video_modes` (các giá trị của `video_mode`); `grok/video` có
+  `sound: true` (nhận trường `sound`); `grok/image` có `speed_mode: true`; `meta/video` có `extend_10s: true`;
+  `vids/omni_vids` liệt kê thêm mode `video_to_video`.
 - `reference_binding`: `tag` = ảnh gắn theo `@tên` (§6.1), `position` = theo thứ tự gửi, `named` = các trường
   có tên của Meta AI (§6.2).
 - `requires`: yêu cầu gói, vd `{"model": "ULTRA"}`, `{"4K": "ULTRA"}`, `{"durations": {"ULTRA": [4, 6], "paid": [11, 12]}}`.

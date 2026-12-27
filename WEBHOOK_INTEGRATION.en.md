@@ -242,11 +242,16 @@ If the server listens on an address other than `127.0.0.1` (local network), appe
 
 Main parameters:
 
-- `generate_image`: `prompt`, `model` (required); `aspect_ratio`, `count` (1-4, one task per image),
-  `reference_images` (file paths), `upscale` (`"2K"`, `"4K"`; `"8K"` only on models that list it, e.g. `flow/nano_banana_3`), `mode`, `options`, `wait_seconds`, `preview`.
+- `generate_image`: `prompt`, `model` (required); `aspect_ratio`, `count` (1-4; since 6.3.0 Google Pics, Meta Muse, Dreamina,
+  Meta Vibes and Grok make them in **one** task, other models still run one task per image), `reference_images`
+  (file paths), `character_image` / `scene_image` / `style_image` (since 6.3.0, Meta Vibes only: path of the
+  character / scene / style image; not together with `reference_images`), `upscale` (`"2K"`, `"4K"`; `"8K"` only on models that list it, e.g. `flow/nano_banana_3`), `mode`, `options`, `wait_seconds`, `preview`.
 - `generate_video`: `prompt`, `model` (required); `aspect_ratio`, `resolution`, `seconds`, `start_image`,
-  `end_image` (Flow and Meta Vibes models only, needs `start_image`), `reference_images` (needs `mode`), `mode`,
-  `options`, `wait_seconds`.
+  `end_image` (Flow, Meta Vibes and, since 6.3.0, Dreamina and Grok models; needs `start_image`), `count` (since
+  6.3.0: videos per call, default 1; more than 1 only where the model lists `counts`: Google Flow, Meta Muse,
+  Dreamina, Meta Vibes), `reference_images` (needs `mode`), `reference_videos` (since 6.3.0: list of absolute paths;
+  Meta Muse and Dreamina take several, Google Flow Omni Flash and Google Vids take exactly one), `reference_audios`
+  (since 6.3.0: list of absolute paths; Meta Muse and Dreamina), `mode`, `options`, `wait_seconds`.
 - `upscale_image`: `image_path` (required); `model`, `scale` (2-8), `format`, `options`, `wait_seconds`, `preview`.
 - `get_task`: `task_id` (required); `wait_seconds`, `preview`.
 
@@ -576,9 +581,11 @@ request is the usual way to hit it.
 |-------|------|:--------:|---------|-------|
 | `prompt` | string | ✅ | — | Image description. |
 | `model` | string | ❌ | `nano_banana_2` | One of `nano_banana_3` (from 6.1.4), `nano_banana_2`, `nano_banana_2_lite`, `nano_pics`, `meta_muse`, `dreamina`. Unknown → `nano_banana_2`. Google closed Nano Banana Pro on 2026-12-22: the id `nano_banana_pro` is gone, and sending it runs `nano_banana_2` like any unknown id - move to `nano_banana_3`. **`nano_pics`** = Google Pics, with its own fields (`mode`, `keep`, `remove_logo`) and strict validation — see the Google Pics note below. **`meta_muse`** = Meta Muse, with its own fields (`mode`, `count`) and strict validation - see the Meta Muse note below. **`dreamina`** = Dreamina (CapCut), with its own fields (`dreamina_model`, `mode`, `resolution`, `count`, `quality`) - see the Dreamina note below. Live list with each model's limits: `GET /v1/models` (§5.7). |
-| `aspect_ratio` | string | ❌ | `1:1` | One of `1:1`, `3:4`, `4:3`, `9:16`, `16:9`. Unknown → `1:1`. |
+| `aspect_ratio` | string | ❌ | `1:1` | Flow models take 14 ratios: `16:9`, `9:16`, `1:1`, `3:4`, `4:3`, `3:2`, `2:3`, `5:4`, `4:5`, `21:9`, `4:1`, `8:1`, `1:4`, `1:8`. The ratios each model can use: `aspect_ratios` in `GET /v1/models` (§5.7). Unknown → `1:1`. |
 | `reference_images` | array | ❌ | `[]` | Up to **10** base64 images (see §6). Each image may include a `name` to bind it via `@name` in the prompt (§6.1). |
 | `upscale` | array | ❌ | `[]` | Any of `"2K"`, `"4K"`, `"8K"`. **4K and 8K require an ULTRA account** and a model that supports upscaling. **`"8K"` is only for `nano_banana_3`** (app 6.1.4+); other models drop it. Invalid values are dropped. **Nano Banana 3 has native resolutions:** without `upscale` the image is generated at native 1K; with `"2K"` it is generated natively at 2K (no upscale call, counted against the native 2K limit, not "2K Upscale"); `"4K"` / `"8K"` are upscaled from that native 2K image. An account without a Google AI plan cannot generate native 2K, so there the app generates 1K and upscales to 2K as with the other models. |
+| `remove_logo` | bool | ❌ | (the app's logo switch) | **Flow models** (since 6.3.0): logo removal for **this request only**. `true` removes, `false` keeps; omitted or `null` → follows the app's logo switch as before. `"true"` / `"false"` and `1` / `0` are accepted too; anything else → `400 INVALID_FIELD`. `nano_pics` and `dreamina` read this field in their own way (see the notes below). |
+| `keep_original` | bool | ❌ | `false` | **Flow models** (since 6.3.0): sent together with `upscale`, `results` also carries the **original image** (first) in addition to the upscaled sizes, like ticking the 1K box on the Flow Image page. No effect without `upscale`. A value that is not true / false → `400 INVALID_FIELD`. |
 | `thinking_level` | string | ❌ | `high` | Thinking level of **Nano Banana 2.1** (`nano_banana_2`) and **Nano Banana 3** (`nano_banana_3`): `low`, `medium`, `high` - the same control as Thinking level on the Flow Image page. Missing or invalid → `high`. Flow describes the three levels as "Quick and efficient" / "Balanced depth" / "Extra thorough". Other models ignore this field; a model that takes it lists `thinking_levels` in `GET /v1/models` (§5.7). Available from 6.0.3 (older builds send no level, so Google applies its own default). |
 | `use_characters` | bool | ❌ | (app switch) | Use (`true`) or ignore (`false`) the **character library** for **this task only** - the app's global Characters switch is not changed and other tasks / app runs are not affected. Omitted or `null` → follows the switch (the behaviour before this field existed). Exception: `nano_pics` and `meta_muse` use characters **only with an explicit `true`** - the switch alone does not apply to them (§6.3). Not a boolean → `400 INVALID_FIELD`. |
 | `auto_fix_prompt` | bool | ❌ | `true` | When the server blocks the request because of the **prompt** (celebrity, sensitive content, minor, copyright...), the app asks an LLM to rewrite it and runs again, at most 2 times, while the task stays `running` (Flow models; **from version 6.0.8** also Google Vids `omni_vids`, Google Pics `nano_pics`, Meta Muse `meta_muse`, Dreamina `dreamina` and OpenAI `POST /api/openai/generate` - these services only report a generic refusal, not whether the prompt or an image caused it, so the app still tries a prompt rewrite and, if an image was the cause, the task ends `failed` as before after 2 tries; needs PLUS+ and Settings → LLM assistant turned on). Blocked **reference / input images** are never rewritten. `false` → fail right away with the original 400 (for clients that rewrite prompts themselves). A rewritten task adds `prompt_rewrites`, `original_prompt`, `final_prompt` to `/api/status` and `/api/result` (`prompt` stays what you sent). Not a boolean → `400 INVALID_FIELD`. |
@@ -733,6 +740,16 @@ Meta Muse example - image to image, 16:9, 2 images:
 >   `high` ...). Invalid → `400 INVALID_ASPECT_RATIO` / `INVALID_RESOLUTION` / `INVALID_COUNT` /
 >   `INVALID_QUALITY`.
 > - Alternative field names are accepted too: `model_key` = `dreamina_model`, `num_images` = `count`.
+> - `remove_logo` (optional): `false` = keep the file exactly as Dreamina returns it, including the "AI" badge on
+>   images from free accounts; `true` or omitted = the app strips that badge as before. Not a boolean →
+>   `400 INVALID_FIELD`.
+> - **Upscale a Dreamina image / video made earlier** (since 6.3.0): a completed Dreamina create task also returns
+>   `meta.item_ids` (one id per result; `""` when unknown). Send `{"model": "dreamina", "mode": "upscale",
+>   "item_id": "<id>"}` with the target: image (`/api/image/generate`) `resolution` = `2k` / `4k` / `8k`; video
+>   (`/api/video/generate`) exactly ONE of `resolution` = `2k` / `4k` or `fps` = `30` / `60`. No `prompt` needed.
+>   It runs on the account that made the item; ids are valid for the running app session only. Errors: unknown id /
+>   wrong kind / missing or extra target → `400 INVALID_FIELD`; wrong size → `400 INVALID_RESOLUTION`; that account
+>   is off → `503 NO_DREAMINA_ACCOUNT`; Dreamina refused → `502 DREAMINA_FAILED`.
 > - **Accounts:** enabled Dreamina accounts (Image column on) with credit left; per-account job cap
 >   from the server; round-robin; expired cookie / no credit before any file was made → the next
 >   account; every account busy → the task waits for a slot up to 15 minutes (`503 NO_FREE_SLOT`).
@@ -764,6 +781,8 @@ Dreamina example - reference image with `@tag`:
 | `resolution` | array | ❌ | `["720p"]` | Any of `"360p"`, `"720p"`, `"1080p"`, `"4K"`. **`360p` is Omni Flash only** (server-config gated) — the base video generates at 360p, cheaper on credits; **a 360p source upscales to 720p only**, so valid combos are `["360p"]` or `["360p", "720p"]` (adding `1080p`/`4K` is rejected). `1080p`/`4K` are produced by upscaling a 720p base; **only `4K` requires an ULTRA account**. Invalid values → `720p`. One output file per produced resolution: `results` carries **every** requested resolution in processing order (before 2026-10-07 only the last resolution's file was returned). |
 | `voice` | string | ❌ | `""` | Lowercase voice name. Only used in `components` mode. |
 | `video_length` | int | ❌ | (model default) | Clip length in seconds. Veo: `4`/`6`/`8`; Omni Flash 1.2: `3`–`15` (`11`–`15` need a paid Google AI plan; `start_end_image` over 10s uses the start frame only, like the Flow web). Veo `components` mode runs `8` only (other values → 8s). Unsupported values → default (8s). **Veo `4`/`6` require an ULTRA account** (Omni Flash doesn't); with no ULTRA account (Veo `4`/`6`) or no paid account (Omni Flash 1.2 `11`–`15`) the default 8s is used. The edit flow (`reference_video`) ignores this — length follows the source clip. |
+| `count` | int | ❌ | `1` | **Veo / Omni Flash** (since 6.3.0): videos per prompt, an integer **1-4**; one job, one account, every file is returned in `results`. Out of range → `400 INVALID_COUNT`. `meta_muse` and `dreamina` have their own `count` (see each provider's note below). |
+| `clip_id` | string | ❌ | — | **Veo / Omni Flash** (since 6.3.0): upscale the clip of a completed task. A completed Flow video task returns `meta.clip_id` and `meta.upscale_available`; send `{"model": "<Flow model>", "mode": "upscale", "clip_id": "<meta.clip_id>", "resolution": "1080p"}` (`1080p` or `4K`; `720p` for a 360p clip). No `prompt` needed. It runs on the account that made the clip, within the running app session. Errors: `400 UNKNOWN_CLIP`, `400 INVALID_RESOLUTION`, `400 ALREADY_UPSCALED`, `409 CLIP_ACCOUNT_UNAVAILABLE` (that account is off), `503 RUNTIME_CONFIG`. |
 | `remove_logo` | bool | ❌ | (Flow Video page switch) | Remove the logo from videos made on **Pro/Free** accounts: the "Veo" text (Veo) or the ✦ mark (Omni Flash), at 720p and 1080p (360p / 4K are left as is). `true` removes, `false` keeps; omitted → follows the Flow Video page's "Show Veo / Gemini logo" switch (off = remove) **and** the master "Auto-remove logo on download" switch (Remove video logo tab; off = keep). An explicit `true` removes even when the master switch is off. **ULTRA** accounts: when omitted, Google turns the logo off at the source per that switch (no extra processing); with `true` the app still checks and removes the logo if the video has one. Wrong type → `400 INVALID_FIELD`. Logo removal runs one video at a time (adds ~1–4 s per video). |
 | `use_characters` | bool | ❌ | (app switch) | Use / ignore the **character library** for this task only (Veo, Omni Flash, `omni_vids`, `meta_muse`, `dreamina`) - see §5.1 and §6.3. Dreamina follows the app switch when the field is omitted (no explicit `true` needed, unlike `meta_muse`); `false` turns it off for the task. Not a boolean → `400 INVALID_FIELD`. |
 | `auto_fix_prompt` | bool | ❌ | `true` | When the server blocks the request because of the **prompt** (celebrity, sensitive content, minor, copyright...), the app asks an LLM to rewrite it and runs again, at most 2 times, while the task stays `running` (Flow models; **from version 6.0.8** also Google Vids `omni_vids`, Google Pics `nano_pics`, Meta Muse `meta_muse`, Dreamina `dreamina` and OpenAI `POST /api/openai/generate` - these services only report a generic refusal, not whether the prompt or an image caused it, so the app still tries a prompt rewrite and, if an image was the cause, the task ends `failed` as before after 2 tries; needs PLUS+ and Settings → LLM assistant turned on). Blocked **reference / input images** are never rewritten. `false` → fail right away with the original 400 (for clients that rewrite prompts themselves). A rewritten task adds `prompt_rewrites`, `original_prompt`, `final_prompt` to `/api/status` and `/api/result` (`prompt` stays what you sent). Not a boolean → `400 INVALID_FIELD`. |
@@ -961,11 +980,29 @@ Google Vids example — upscale the clip of a completed task:
 >   `{"data": "data:video/mp4;base64,...", "name": ...}` or a bare base64 string). `reference_video`
 >   (one video) is accepted too. Formats follow the server list (today `.mp4`), up to **11.5 MB** per
 >   video and about **11.5 MB** of video per request (measured 29 Nov 2026: 11.3 MB goes through, larger
->   ones make the Muse server drop the connection). **Muse does not transform the source video**: the
->   agent takes still frames from it as image references and generates a new video - the original
->   motion and sound are not kept, so describe the motion in the prompt. Videos are sent before images.
+>   ones make the Muse server drop the connection). By default a video is a **reference** (characters /
+>   setting / action): Muse generates a new video based on it and does not keep the source video - describe
+>   the new scene in the prompt. To edit or continue that very video use `video_mode` below. Videos are
+>   sent before images.
 >   Errors: wrong format → `400 INVALID_REFERENCE`; too large → `400 REFERENCE_TOO_LARGE`; sent to
 >   `/api/image/generate` or not enabled by the server → `400 INVALID_FIELD`.
+> - `reference_audios` (optional, since 6.3.0): a list of **audio references** (`.mp3`, `.wav`, `.m4a` per the server
+>   list), each entry shaped like a `reference_videos` entry. Name them in the prompt as `@Audio1`, `@Audio2`... in
+>   the order sent. Today Muse's video tool does not take audio as an input, so Muse **puts that exact file on the
+>   video as its soundtrack** after generating it (measured 27 Dec 2026): the voice is your recording, lip movement
+>   only follows the line written in the prompt. Audio alone (no image / video) still runs. Errors: wrong format →
+>   `400 INVALID_REFERENCE`; too large → `400 REFERENCE_TOO_LARGE`; sent to `/api/image/generate` or not enabled by
+>   the server → `400 INVALID_FIELD`.
+> - `video_mode` (optional, since 6.3.0): what the attached video is for. `reference`
+>   (default) = a reference; `edit` = **edit the video**: keeps the scene, motion and length of the source
+>   and changes it per the prompt (e.g. "make the coat red and add falling snow"); `extend` = **continue
+>   the video** from its last frame - the result holds only the new part (write its length in the prompt
+>   or `video_length`). `edit` / `extend` need `reference_videos` (the first video is the source; images
+>   are extra references), missing → `400 MISSING_REFERENCE`. Any other value, sending it to
+>   `/api/image/generate`, or a mode the server has not enabled → `400 INVALID_FIELD`. Over MCP: put it
+>   in `options` (`{"video_mode": "edit"}`). In the app: the **Edit video** / **Continue video** buttons in the
+>   Progress column of a finished video row (Meta Muse page), and the **Use the attached video to** box of the
+>   Muse node in Workflow.
 > - Images + videos together are capped by the server (today **14**); over the cap →
 >   `400 TOO_MANY_REFERENCES`.
 > - `aspect_ratio`: one of the server list - today `16:9, 9:16, 1:1, 4:3, 3:4, 21:9`. Default
@@ -1078,6 +1115,9 @@ Dreamina example - Omni with one image, one video and one audio reference:
 | `video_length` | int | ❌ | `6` | `6`, `10` or `15` (seconds). **Video modes only** (`t2v`/`i2v`). Other values → `6`. |
 | `resolution` | string | ❌ | `480p` | `480p`, `720p` or `1080p`. **Video modes only.** Image modes (`t2i`/`i2i`) always output **1K**. |
 | `first_frame` | bool | ❌ | `false` | **`i2v` only.** `true` = images are frames: 1 image = opening frame, 2 = opening + closing frame, 3 = opening + middle + closing frame (more than 3 → `400 TOO_MANY_REFERENCES`); `false` = reference ingredients (multiple refs). |
+| `count` | int | ❌ | `1` | **Image modes only** (`t2i`/`i2i`), since 6.3.0: images per request, an integer **1-4**; all images are returned in `results`. Out of range → `400 INVALID_COUNT`. Video modes do not read it (one clip per request). |
+| `sound` | bool | ❌ | `true` | **Video modes only** (`t2v`/`i2v`), since 6.3.0: `false` = a clip without sound. A value that is not true / false → `400 INVALID_FIELD`. |
+| `speed_mode` | bool | ❌ | `false` | **`t2i` only**, since 6.3.0: `true` = the Grok page's "Speed" choice; the default is "Quality". A value that is not true / false → `400 INVALID_FIELD`. |
 
 ```json
 {
@@ -1091,8 +1131,8 @@ Dreamina example - Omni with one image, one video and one audio reference:
 }
 ```
 
-> Grok always generates **one** image/video per request and returns the first
-> result. There is no `image_generation_count` parameter.
+> Video modes make **one** clip per request. Image modes (`t2i`/`i2i`) make `count` images, default 1 (since
+> 6.3.0; before that always one image). There is no `image_generation_count` parameter.
 > - **Accounts** (run mode in Settings → Grok):
 >   - **Grok accounts** (default): only enabled accounts are used, with the **Image** box ticked for
 >     `t2i`/`i2i` and the **Video** box for `t2v`/`i2v`. Round-robin; each account takes at most the
@@ -1119,14 +1159,18 @@ other endpoints, reference images are passed as **named fields** (not a
 | `resolution` | string | ❌ | `720p` | `480p` or `720p`. **Video modes only** (`t2v`/`i2v`). Images are site-derived: `1:1` → 1280p, else 720p. |
 | `count` | int | ❌ | `1` | Outputs per prompt, **1–4** (clamped). Images: `count` in one batch; video: `count` clips. |
 | `remove_logo` | bool | ❌ | (Meta AI page switch) | **Images only** (`t2i` / `i2i`): remove the "◯ Meta AI" logo in the bottom-right corner (pixel restore; 810×1440 / 1440×810 / 1280×1280 images). `true` removes, `false` keeps; omitted → follows the Meta AI page's "Show Meta AI logo" switch (off = remove). Images without the logo are left as is. Wrong type → `400 INVALID_FIELD`. |
+| `extend_10s` | bool | ❌ | `false` | **Video modes only** (`t2v`/`i2v`), since 6.3.0: `true` = make the clip, then extend it to **10 seconds**, like the Meta AI page's switch; takes longer. Image modes ignore it. A value that is not true / false → `400 INVALID_FIELD`. |
 | `character_image` | base64 | i2i¹ | — | Subject/character component (§6.2). Also accepts `subject_image`. |
 | `scene_image` | base64 | i2i¹ | — | Scene component. |
 | `style_image` | base64 | i2i¹ | — | Style component. |
-| `start_image` | base64 | i2v | — | **Required for `i2v`** — the start frame. |
+| `start_image` | base64 | i2v¹ | — | The start frame of `i2v`. Since 6.3.0 not required when component images are sent (see ¹). |
 | `end_image` | base64 | ❌ | — | Optional end frame for `i2v` (start→end interpolation). |
 
 ¹ **i2i** requires **at least one** of `character_image` / `scene_image` / `style_image`.
-**i2v** requires `start_image`. Text modes (`t2i` / `t2v`) ignore any images sent.
+**i2v** requires `start_image`, or (since 6.3.0) at least one of `character_image` / `scene_image` / `style_image`
+without `start_image` (components to video: the video is made from the prompt, guided by those components; an
+`end_image` sent without `start_image` is not used). With neither a start frame nor a component the task fails.
+Text modes (`t2i` / `t2v`) ignore any images sent.
 
 ```json
 {
@@ -1175,7 +1219,8 @@ result). Reference images are **positional** (no `@tag`).
 | `prompt_mode` | string | ❌ | `auto` | `auto` (model refines the prompt) or `direct` (use the prompt verbatim). Unknown → `auto`. |
 | `reasoning` | string | ❌ | `none` | Reasoning effort: `none`, `low`, `medium`, `high`, `xhigh`, `max`. Unknown → `none`. |
 | `web_search` | bool | ❌ | `false` | Allow web-search grounding before generating. |
-| `reference_images` | array | ❌ | `[]` | Up to the server's default model cap (currently **15** images), base64 or `path` (see §6); more than that → `400 TOO_MANY_REFERENCES`. Passed **positionally** — GPT Image does **not** support `@tag` name-binding. |
+| `openai_model` | string | ❌ | (default model) | Since 6.3.0: picks the image model by a model key of the server's list (case-insensitive, also accepted as `openai/<key>`). Omitted or empty → the default model as before. Unknown key → `400 INVALID_FIELD` listing the valid keys; not a string → `400 INVALID_FIELD`. |
+| `reference_images` | array | ❌ | `[]` | Up to the cap of the model that runs: the server's default model (currently **15** images), or the one picked with `openai_model`, base64 or `path` (see §6); more than that → `400 TOO_MANY_REFERENCES`. Passed **positionally** — GPT Image does **not** support `@tag` name-binding. |
 
 ```json
 {
@@ -1190,7 +1235,7 @@ result). Reference images are **positional** (no `@tag`).
 ```
 
 > **No `model` field needed** — the endpoint runs the server's default model. A
-> `model` value, if sent, is ignored.
+> `model` value, if sent, is ignored. To run another model send `openai_model` (since 6.3.0).
 > **Native resolution is capped ~1.57 MP** by the OpenAI backend (aspect ratio is
 > honored, absolute 2K/4K pixel sizes are not). There is no `upscale` option on this
 > endpoint. See §9.
@@ -1317,7 +1362,7 @@ same data. Each entry says which `endpoint` to call and which fields (`params`) 
 | `muse/image`, `muse/video` | Meta Muse | `/api/image/generate`, `/api/video/generate` · `model: meta_muse` | positional references; Muse accounts in Settings |
 | `grok/image`, `grok/video` | Grok Imagine | `/api/grok/generate` · `mode` | `t2i` / `i2i` / `t2v` / `i2v` (§5.3) |
 | `meta/image`, `meta/video` | Meta AI (Vibes) | `/api/meta/generate` · `mode` | named reference fields (§6.2) |
-| `openai/<model>` | GPT Image (ChatGPT accounts) | `/api/openai/generate` | runs the server's default GPT Image model; positional references |
+| `openai/<model>` | GPT Image (ChatGPT accounts) | `/api/openai/generate` | runs the server's default GPT Image model, or the one picked with `openai_model`; positional references |
 | `dreamina/image/<key>`, `dreamina/video/<key>` | Dreamina (CapCut) | image / video endpoint · `model: dreamina`, `dreamina_model` | the live list of your Dreamina accounts; `@tag`; Omni image + video + audio references |
 | `upscale/<model>` | Local Real-ESRGAN | `/api/upscale/generate` · `model` | models installed in `bin/realesrgan/models/`; scale 2-8 |
 
@@ -1646,15 +1691,17 @@ with the same same-machine caveat:
 
 | Field | Mode | Role |
 |-------|------|------|
-| `character_image` (or `subject_image`) | `i2i` | Character / subject component |
-| `scene_image` | `i2i` | Scene component |
-| `style_image` | `i2i` | Style component |
-| `start_image` | `i2v` | Start frame (**required** for i2v) |
+| `character_image` (or `subject_image`) | `i2i`, `i2v` | Character / subject component |
+| `scene_image` | `i2i`, `i2v` | Scene component |
+| `style_image` | `i2i`, `i2v` | Style component |
+| `start_image` | `i2v` | Start frame (since 6.3.0 not required when component images are sent) |
 | `end_image` | `i2v` | End frame (optional; enables start→end interpolation) |
 
 - **i2i** uses any combination of `character_image` / `scene_image` / `style_image`
   (at least one).
-- **i2v** uses `start_image` (and optionally `end_image`).
+- **i2v** uses `start_image` (and optionally `end_image`), or (since 6.3.0) `character_image` / `scene_image` /
+  `style_image` without `start_image` (components to video). With neither a start frame nor a component the
+  request is refused.
 - `t2i` / `t2v` take **no** images — any sent are ignored.
 - There is **no `@tag`** binding for Meta AI; the field name determines the role.
 
@@ -1810,6 +1857,11 @@ absent rather than guessed. Auth: `X-API-Key`, or `Authorization: Bearer <key>` 
   `max_reference_images`, `max_frames`, `end_frame` (takes an end frame), `counts`, `qualities`, `upscale`,
   `keep`, `scale_range`, `reference_video_max_seconds`, `thinking_levels` + `default_thinking_level` (Flow image models
   that take the `thinking_level` field).
+- Since 6.3.0: `counts` is also on Flow video models (`[1, 2, 3, 4]`) and `grok/image`; `muse/video` has
+  `reference_video_formats`, `reference_audio_formats` (accepted file extensions of reference videos / audio, from
+  the server's list; absent when that list is empty) and `video_modes` (the `video_mode` values); `grok/video` has
+  `sound: true` (takes the `sound` field); `grok/image` has `speed_mode: true`; `meta/video` has `extend_10s: true`;
+  `vids/omni_vids` also lists the mode `video_to_video`.
 - `reference_binding`: `tag` = images bind by `@name` (§6.1), `position` = in the order sent, `named` = the
   Meta AI named fields (§6.2).
 - `requires`: plan needs, e.g. `{"model": "ULTRA"}`, `{"4K": "ULTRA"}`, `{"durations": {"ULTRA": [4, 6], "paid": [11, 12]}}`.
