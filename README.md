@@ -102,7 +102,7 @@ Mỗi tiêu đề trang mang một **thanh trạng thái** trực tiếp - *Đan
 
 ## Tính năng
 
-![G-Labs Studio](docs/screenshots/vi/flow-image.webp)
+![G-Labs Studio](docs/screenshots/vi/cover.webp)
 
 - **Mọi trình tạo lớn, trong một ứng dụng** - Google Flow (ảnh + video), Google Vids, Google Pics, GPT Image, Meta Vibes, Meta Muse, Dreamina và Grok, mỗi cái trên trang riêng với các mô hình và tỷ lệ mà nhà cung cấp đó hỗ trợ.
 - **Được thiết kế để làm hàng loạt** - dán một danh sách prompt (mỗi dòng một prompt) hoặc nhập tệp `.txt`/Excel; mỗi prompt thành một dòng. Ảnh tham chiếu tự khớp theo tên tệp. Chạy cả danh sách với số luồng đồng thời bạn chọn.
