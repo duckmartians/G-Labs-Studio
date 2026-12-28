@@ -36,11 +36,11 @@
 
 नवीनतम बिल्ड **[duckspace.net](https://duckspace.net/g-labs-studio/)** से डाउनलोड करें, फिर अपने कंप्यूटर से मेल खाती फ़ाइल चुनें:
 
-| आपका कंप्यूटर | डाउनलोड | Google Drive | टिप्पणियाँ |
-|---|---|---|---|
-| 🪟 **Windows 10/11 (64-बिट)** | [Windows](https://glab.duckmartians.info/download/studio/win) · [Microsoft Store](https://apps.microsoft.com/detail/XPDF7DMQV1VL5G) | [Windows](https://drive.google.com/drive/u/0/folders/1ovx97E2UJ4qeIoiHg-_0dinDQC1rjR46) | किसी भी Windows PC के लिए |
-| 🍎 **Apple चिप वाला Mac (M1/M2/M3/M4)** | [macOS ARM](https://glab.duckmartians.info/download/studio/mac-arm64) | [macOS ARM](https://drive.google.com/drive/u/0/folders/1kfENU5CPWq_Djo641XvWiZERdKNun26Q) | लगभग 2020 के अंत से आगे के Mac |
-| 🍎 **Intel चिप वाला Mac** | [macOS Intel](https://glab.duckmartians.info/download/studio/mac-intel) | [macOS Intel](https://drive.google.com/drive/u/0/folders/1qvFV8P5k6FpHfGfnwbL8CccrwXgGoYg0) | पुराने Mac (2020 से पहले) |
+| आपका कंप्यूटर | डाउनलोड | टिप्पणियाँ |
+|---|---|---|
+| 🪟 **Windows 10/11 (64-बिट)** | [Windows](https://glab.duckmartians.info/download/studio/win) · [Microsoft Store](https://apps.microsoft.com/detail/XPDF7DMQV1VL5G) | किसी भी Windows PC के लिए |
+| 🍎 **Apple चिप वाला Mac (M1/M2/M3/M4)** | [macOS ARM](https://glab.duckmartians.info/download/studio/mac-arm64) | लगभग 2020 के अंत से आगे के Mac |
+| 🍎 **Intel चिप वाला Mac** | [macOS Intel](https://glab.duckmartians.info/download/studio/mac-intel) | पुराने Mac (2020 से पहले) |
 
 **पता नहीं आपके Mac में कौन-सी चिप है?** ऊपर बाईं ओर  मेनू → **About This Mac** पर क्लिक करें:
 - **Chip** पंक्ति में “Apple M1 / M2 / M3…” दिखे → **arm64** बिल्ड डाउनलोड करें।

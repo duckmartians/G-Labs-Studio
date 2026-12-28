@@ -36,11 +36,11 @@
 
 تازہ ترین ورژن **[duckspace.net](https://duckspace.net/g-labs-studio/)** سے ڈاؤن لوڈ کریں، پھر اپنی مشین سے مطابقت رکھنے والی فائل منتخب کریں:
 
-| آپ کی مشین | ڈاؤن لوڈ | Google Drive | نوٹس |
-|---|---|---|---|
-| 🪟 **Windows 10/11 (64-bit)** | [Windows](https://glab.duckmartians.info/download/studio/win) · [Microsoft Store](https://apps.microsoft.com/detail/XPDF7DMQV1VL5G) | [Windows](https://drive.google.com/drive/u/0/folders/1ovx97E2UJ4qeIoiHg-_0dinDQC1rjR46) | کسی بھی Windows PC کے لیے |
-| 🍎 **Apple چپ والا Mac (M1/M2/M3/M4)** | [macOS ARM](https://glab.duckmartians.info/download/studio/mac-arm64) | [macOS ARM](https://drive.google.com/drive/u/0/folders/1kfENU5CPWq_Djo641XvWiZERdKNun26Q) | تقریباً 2020 کے آخر سے آگے کے Mac |
-| 🍎 **Intel چپ والا Mac** | [macOS Intel](https://glab.duckmartians.info/download/studio/mac-intel) | [macOS Intel](https://drive.google.com/drive/u/0/folders/1qvFV8P5k6FpHfGfnwbL8CccrwXgGoYg0) | پرانے Mac (2020 سے پہلے) |
+| آپ کی مشین | ڈاؤن لوڈ | نوٹس |
+|---|---|---|
+| 🪟 **Windows 10/11 (64-bit)** | [Windows](https://glab.duckmartians.info/download/studio/win) · [Microsoft Store](https://apps.microsoft.com/detail/XPDF7DMQV1VL5G) | کسی بھی Windows PC کے لیے |
+| 🍎 **Apple چپ والا Mac (M1/M2/M3/M4)** | [macOS ARM](https://glab.duckmartians.info/download/studio/mac-arm64) | تقریباً 2020 کے آخر سے آگے کے Mac |
+| 🍎 **Intel چپ والا Mac** | [macOS Intel](https://glab.duckmartians.info/download/studio/mac-intel) | پرانے Mac (2020 سے پہلے) |
 
 **یقین نہیں کہ آپ کے Mac میں کون سی چپ ہے؟** اوپر بائیں  مینو → **About This Mac** پر کلک کریں:
 - **Chip** والی سطر میں “Apple M1 / M2 / M3…” ہو → **arm64** ورژن ڈاؤن لوڈ کریں۔

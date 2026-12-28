@@ -36,11 +36,11 @@
 
 সর্বশেষ বিল্ড **[duckspace.net](https://duckspace.net/g-labs-studio/)** থেকে ডাউনলোড করুন, তারপর আপনার কম্পিউটারের সাথে মানানসই ফাইলটি বেছে নিন:
 
-| আপনার কম্পিউটার | ডাউনলোড | Google Drive | মন্তব্য |
-|---|---|---|---|
-| 🪟 **Windows 10/11 (64-বিট)** | [Windows](https://glab.duckmartians.info/download/studio/win) · [Microsoft Store](https://apps.microsoft.com/detail/XPDF7DMQV1VL5G) | [Windows](https://drive.google.com/drive/u/0/folders/1ovx97E2UJ4qeIoiHg-_0dinDQC1rjR46) | যেকোনো Windows PC-র জন্য |
-| 🍎 **Apple চিপযুক্ত Mac (M1/M2/M3/M4)** | [macOS ARM](https://glab.duckmartians.info/download/studio/mac-arm64) | [macOS ARM](https://drive.google.com/drive/u/0/folders/1kfENU5CPWq_Djo641XvWiZERdKNun26Q) | প্রায় ২০২০-এর শেষ থেকে পরবর্তী Mac |
-| 🍎 **Intel চিপযুক্ত Mac** | [macOS Intel](https://glab.duckmartians.info/download/studio/mac-intel) | [macOS Intel](https://drive.google.com/drive/u/0/folders/1qvFV8P5k6FpHfGfnwbL8CccrwXgGoYg0) | পুরনো Mac (২০২০-এর আগে) |
+| আপনার কম্পিউটার | ডাউনলোড | মন্তব্য |
+|---|---|---|
+| 🪟 **Windows 10/11 (64-বিট)** | [Windows](https://glab.duckmartians.info/download/studio/win) · [Microsoft Store](https://apps.microsoft.com/detail/XPDF7DMQV1VL5G) | যেকোনো Windows PC-র জন্য |
+| 🍎 **Apple চিপযুক্ত Mac (M1/M2/M3/M4)** | [macOS ARM](https://glab.duckmartians.info/download/studio/mac-arm64) | প্রায় ২০২০-এর শেষ থেকে পরবর্তী Mac |
+| 🍎 **Intel চিপযুক্ত Mac** | [macOS Intel](https://glab.duckmartians.info/download/studio/mac-intel) | পুরনো Mac (২০২০-এর আগে) |
 
 **আপনার Mac-এ কোন চিপ তা নিশ্চিত নন?** উপরে বাঁদিকে  মেনু → **About This Mac**-এ ক্লিক করুন:
 - **Chip** লাইনে “Apple M1 / M2 / M3…” থাকলে → **arm64** বিল্ড ডাউনলোড করুন।

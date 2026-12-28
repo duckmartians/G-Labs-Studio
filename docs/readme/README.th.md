@@ -36,11 +36,11 @@
 
 ดาวน์โหลดเวอร์ชันล่าสุดจาก **[duckspace.net](https://duckspace.net/g-labs-studio/)** แล้วเลือกไฟล์ที่ตรงกับเครื่องของคุณ:
 
-| เครื่องของคุณ | ดาวน์โหลด | Google Drive | หมายเหตุ |
-|---|---|---|---|
-| 🪟 **Windows 10/11 (64 บิต)** | [Windows](https://glab.duckmartians.info/download/studio/win) · [Microsoft Store](https://apps.microsoft.com/detail/XPDF7DMQV1VL5G) | [Windows](https://drive.google.com/drive/u/0/folders/1ovx97E2UJ4qeIoiHg-_0dinDQC1rjR46) | สำหรับพีซี Windows ทุกเครื่อง |
-| 🍎 **Mac ชิป Apple (M1/M2/M3/M4)** | [macOS ARM](https://glab.duckmartians.info/download/studio/mac-arm64) | [macOS ARM](https://drive.google.com/drive/u/0/folders/1kfENU5CPWq_Djo641XvWiZERdKNun26Q) | Mac ตั้งแต่ราวปลายปี 2020 เป็นต้นมา |
-| 🍎 **Mac ชิป Intel** | [macOS Intel](https://glab.duckmartians.info/download/studio/mac-intel) | [macOS Intel](https://drive.google.com/drive/u/0/folders/1qvFV8P5k6FpHfGfnwbL8CccrwXgGoYg0) | Mac รุ่นเก่า (ก่อนปี 2020) |
+| เครื่องของคุณ | ดาวน์โหลด | หมายเหตุ |
+|---|---|---|
+| 🪟 **Windows 10/11 (64 บิต)** | [Windows](https://glab.duckmartians.info/download/studio/win) · [Microsoft Store](https://apps.microsoft.com/detail/XPDF7DMQV1VL5G) | สำหรับพีซี Windows ทุกเครื่อง |
+| 🍎 **Mac ชิป Apple (M1/M2/M3/M4)** | [macOS ARM](https://glab.duckmartians.info/download/studio/mac-arm64) | Mac ตั้งแต่ราวปลายปี 2020 เป็นต้นมา |
+| 🍎 **Mac ชิป Intel** | [macOS Intel](https://glab.duckmartians.info/download/studio/mac-intel) | Mac รุ่นเก่า (ก่อนปี 2020) |
 
 **ไม่แน่ใจว่า Mac ของคุณใช้ชิปอะไร?** คลิกเมนู  (มุมบนซ้าย) → **About This Mac**:
 - มีบรรทัด **Chip** ระบุ “Apple M1 / M2 / M3…” → ดาวน์โหลดไฟล์ **arm64**

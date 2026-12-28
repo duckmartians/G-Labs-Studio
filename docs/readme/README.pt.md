@@ -36,11 +36,11 @@
 
 Baixe a versão mais recente em **[duckspace.net](https://duckspace.net/g-labs-studio/)** e escolha o arquivo que corresponde à sua máquina:
 
-| Sua máquina | Baixar | Google Drive | Observações |
-|---|---|---|---|
-| 🪟 **Windows 10/11 (64 bits)** | [Windows](https://glab.duckmartians.info/download/studio/win) · [Microsoft Store](https://apps.microsoft.com/detail/XPDF7DMQV1VL5G) | [Windows](https://drive.google.com/drive/u/0/folders/1ovx97E2UJ4qeIoiHg-_0dinDQC1rjR46) | Para qualquer PC com Windows |
-| 🍎 **Mac com chip Apple (M1/M2/M3/M4)** | [macOS ARM](https://glab.duckmartians.info/download/studio/mac-arm64) | [macOS ARM](https://drive.google.com/drive/u/0/folders/1kfENU5CPWq_Djo641XvWiZERdKNun26Q) | Macs a partir do fim de 2020 |
-| 🍎 **Mac com chip Intel** | [macOS Intel](https://glab.duckmartians.info/download/studio/mac-intel) | [macOS Intel](https://drive.google.com/drive/u/0/folders/1qvFV8P5k6FpHfGfnwbL8CccrwXgGoYg0) | Macs mais antigos (antes de 2020) |
+| Sua máquina | Baixar | Observações |
+|---|---|---|
+| 🪟 **Windows 10/11 (64 bits)** | [Windows](https://glab.duckmartians.info/download/studio/win) · [Microsoft Store](https://apps.microsoft.com/detail/XPDF7DMQV1VL5G) | Para qualquer PC com Windows |
+| 🍎 **Mac com chip Apple (M1/M2/M3/M4)** | [macOS ARM](https://glab.duckmartians.info/download/studio/mac-arm64) | Macs a partir do fim de 2020 |
+| 🍎 **Mac com chip Intel** | [macOS Intel](https://glab.duckmartians.info/download/studio/mac-intel) | Macs mais antigos (antes de 2020) |
 
 **Não sabe qual chip o seu Mac tem?** Clique no menu  (canto superior esquerdo) → **About This Mac**:
 - Uma linha **Chip** com “Apple M1 / M2 / M3…” → baixe a versão **arm64**.

@@ -36,11 +36,11 @@
 
 Unduh versi terbaru dari **[duckspace.net](https://duckspace.net/g-labs-studio/)**, lalu pilih berkas yang cocok dengan perangkatmu:
 
-| Perangkatmu | Unduh | Google Drive | Catatan |
-|---|---|---|---|
-| 🪟 **Windows 10/11 (64-bit)** | [Windows](https://glab.duckmartians.info/download/studio/win) · [Microsoft Store](https://apps.microsoft.com/detail/XPDF7DMQV1VL5G) | [Windows](https://drive.google.com/drive/u/0/folders/1ovx97E2UJ4qeIoiHg-_0dinDQC1rjR46) | Untuk PC Windows apa pun |
-| 🍎 **Mac dengan chip Apple (M1/M2/M3/M4)** | [macOS ARM](https://glab.duckmartians.info/download/studio/mac-arm64) | [macOS ARM](https://drive.google.com/drive/u/0/folders/1kfENU5CPWq_Djo641XvWiZERdKNun26Q) | Mac dari sekitar akhir 2020 ke atas |
-| 🍎 **Mac dengan chip Intel** | [macOS Intel](https://glab.duckmartians.info/download/studio/mac-intel) | [macOS Intel](https://drive.google.com/drive/u/0/folders/1qvFV8P5k6FpHfGfnwbL8CccrwXgGoYg0) | Mac lama (sebelum 2020) |
+| Perangkatmu | Unduh | Catatan |
+|---|---|---|
+| 🪟 **Windows 10/11 (64-bit)** | [Windows](https://glab.duckmartians.info/download/studio/win) · [Microsoft Store](https://apps.microsoft.com/detail/XPDF7DMQV1VL5G) | Untuk PC Windows apa pun |
+| 🍎 **Mac dengan chip Apple (M1/M2/M3/M4)** | [macOS ARM](https://glab.duckmartians.info/download/studio/mac-arm64) | Mac dari sekitar akhir 2020 ke atas |
+| 🍎 **Mac dengan chip Intel** | [macOS Intel](https://glab.duckmartians.info/download/studio/mac-intel) | Mac lama (sebelum 2020) |
 
 **Tidak yakin chip Mac-mu apa?** Klik menu  (kiri atas) → **About This Mac**:
 - Baris **Chip** bertuliskan “Apple M1 / M2 / M3…” → unduh versi **arm64**.

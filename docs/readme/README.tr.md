@@ -36,11 +36,11 @@
 
 En son sürümü **[duckspace.net](https://duckspace.net/g-labs-studio/)** üzerinden indir, sonra makinene uygun dosyayı seç:
 
-| Makinen | İndir | Google Drive | Notlar |
-|---|---|---|---|
-| 🪟 **Windows 10/11 (64 bit)** | [Windows](https://glab.duckmartians.info/download/studio/win) · [Microsoft Store](https://apps.microsoft.com/detail/XPDF7DMQV1VL5G) | [Windows](https://drive.google.com/drive/u/0/folders/1ovx97E2UJ4qeIoiHg-_0dinDQC1rjR46) | Her Windows PC için |
-| 🍎 **Apple çipli Mac (M1/M2/M3/M4)** | [macOS ARM](https://glab.duckmartians.info/download/studio/mac-arm64) | [macOS ARM](https://drive.google.com/drive/u/0/folders/1kfENU5CPWq_Djo641XvWiZERdKNun26Q) | Yaklaşık 2020 sonundan itibaren Mac'ler |
-| 🍎 **Intel çipli Mac** | [macOS Intel](https://glab.duckmartians.info/download/studio/mac-intel) | [macOS Intel](https://drive.google.com/drive/u/0/folders/1qvFV8P5k6FpHfGfnwbL8CccrwXgGoYg0) | Daha eski Mac'ler (2020 öncesi) |
+| Makinen | İndir | Notlar |
+|---|---|---|
+| 🪟 **Windows 10/11 (64 bit)** | [Windows](https://glab.duckmartians.info/download/studio/win) · [Microsoft Store](https://apps.microsoft.com/detail/XPDF7DMQV1VL5G) | Her Windows PC için |
+| 🍎 **Apple çipli Mac (M1/M2/M3/M4)** | [macOS ARM](https://glab.duckmartians.info/download/studio/mac-arm64) | Yaklaşık 2020 sonundan itibaren Mac'ler |
+| 🍎 **Intel çipli Mac** | [macOS Intel](https://glab.duckmartians.info/download/studio/mac-intel) | Daha eski Mac'ler (2020 öncesi) |
 
 **Mac'inin hangi çipe sahip olduğundan emin değil misin?**  menüsü (sol üst) → **About This Mac**:
 - “Apple M1 / M2 / M3…” yazan bir **Chip** satırı → **arm64** sürümünü indir.

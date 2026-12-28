@@ -36,11 +36,11 @@
 
 Завантажте найновішу збірку з **[duckspace.net](https://duckspace.net/g-labs-studio/)**, а потім виберіть файл, що відповідає вашому комп'ютеру:
 
-| Ваш комп'ютер | Завантажити | Google Drive | Примітки |
-|---|---|---|---|
-| 🪟 **Windows 10/11 (64-біт)** | [Windows](https://glab.duckmartians.info/download/studio/win) · [Microsoft Store](https://apps.microsoft.com/detail/XPDF7DMQV1VL5G) | [Windows](https://drive.google.com/drive/u/0/folders/1ovx97E2UJ4qeIoiHg-_0dinDQC1rjR46) | Для будь-якого ПК з Windows |
-| 🍎 **Mac із чипом Apple (M1/M2/M3/M4)** | [macOS ARM](https://glab.duckmartians.info/download/studio/mac-arm64) | [macOS ARM](https://drive.google.com/drive/u/0/folders/1kfENU5CPWq_Djo641XvWiZERdKNun26Q) | Mac приблизно з кінця 2020 року |
-| 🍎 **Mac із чипом Intel** | [macOS Intel](https://glab.duckmartians.info/download/studio/mac-intel) | [macOS Intel](https://drive.google.com/drive/u/0/folders/1qvFV8P5k6FpHfGfnwbL8CccrwXgGoYg0) | Старіші Mac (до 2020 року) |
+| Ваш комп'ютер | Завантажити | Примітки |
+|---|---|---|
+| 🪟 **Windows 10/11 (64-біт)** | [Windows](https://glab.duckmartians.info/download/studio/win) · [Microsoft Store](https://apps.microsoft.com/detail/XPDF7DMQV1VL5G) | Для будь-якого ПК з Windows |
+| 🍎 **Mac із чипом Apple (M1/M2/M3/M4)** | [macOS ARM](https://glab.duckmartians.info/download/studio/mac-arm64) | Mac приблизно з кінця 2020 року |
+| 🍎 **Mac із чипом Intel** | [macOS Intel](https://glab.duckmartians.info/download/studio/mac-intel) | Старіші Mac (до 2020 року) |
 
 **Не знаєте, який чип у вашому Mac?** Натисніть меню  (угорі ліворуч) → **About This Mac**:
 - Рядок **Chip** зі значенням "Apple M1 / M2 / M3…" → завантажуйте збірку **arm64**.
