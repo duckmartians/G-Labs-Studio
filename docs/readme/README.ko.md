@@ -3,8 +3,8 @@
 <p align="center"><b>모든 주요 AI에서 이미지 &amp; 비디오를 일괄 생성하는 하나의 데스크톱 앱 - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image, Meta Vibes, Meta Muse, Dreamina 및 Grok - 여기에 동영상 도구, 노드 워크플로, MCP &amp; REST API까지.</b></p>
 
 <p align="center">
-  <a href="README.en.md">English</a> ·
-  <a href="../../README.md">Tiếng Việt</a> ·
+  <a href="../../README.md">English</a> ·
+  <a href="../../README.vi.md">Tiếng Việt</a> ·
   <a href="README.zh.md">简体中文</a> ·
   <a href="README.es.md">Español</a> ·
   <a href="README.pt.md">Português</a> ·
@@ -26,7 +26,12 @@
   <a href="https://apps.microsoft.com/detail/XPDF7DMQV1VL5G"><img alt="다운로드 - Microsoft Store" src="https://img.shields.io/badge/%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-Microsoft%20Store-0067B8?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTAgMGgxMS40djExLjRIMHpNMTIuNiAwSDI0djExLjRIMTIuNnpNMCAxMi42aDExLjRWMjRIMHpNMTIuNiAxMi42SDI0VjI0SDEyLjZ6Ii8%2BPC9zdmc%2B&logoColor=white"></a><br>
   <a href="https://glab.duckmartians.info/download/studio/mac-arm64"><img alt="다운로드 - macOS (Apple Silicon)" src="https://img.shields.io/badge/%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-macOS%20Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white"></a>&nbsp;
   <a href="https://glab.duckmartians.info/download/studio/mac-intel"><img alt="다운로드 - macOS (Intel)" src="https://img.shields.io/badge/%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-macOS%20Intel-555555?style=for-the-badge&logo=apple&logoColor=white"></a>
+  <a href="https://duckspace.net/en/g-labs-studio/"><img alt="duckspace.net" src="https://img.shields.io/badge/Website-duckspace.net-E8590C?style=for-the-badge"></a>
 </p>
+
+<p align="center"><a href="https://duckspace.net/en/g-labs-studio/"><img alt="G-Labs Studio - Every AI platform and creative tool in one app" src="../../docs/screenshots/en/cover.webp" width="860"></a></p>
+
+<p align="center"><b><a href="https://duckspace.net/en/g-labs-studio/">duckspace.net/en/g-labs-studio</a></b></p>
 
 ---
 

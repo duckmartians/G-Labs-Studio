@@ -3,8 +3,8 @@
 <p align="center"><b>一款桌面应用，在所有主流 AI 上批量生成图像与视频 -- Google Flow（Veo 3.1、Omni Flash、Nano Banana）、Google Vids、Google Pics、ChatGPT GPT Image、Meta Vibes、Meta Muse、Dreamina 和 Grok -- 另有视频工具、节点工作流和 MCP &amp; REST API。</b></p>
 
 <p align="center">
-  <a href="README.en.md">English</a> ·
-  <a href="../../README.md">Tiếng Việt</a> ·
+  <a href="../../README.md">English</a> ·
+  <a href="../../README.vi.md">Tiếng Việt</a> ·
   <b>简体中文</b> ·
   <a href="README.es.md">Español</a> ·
   <a href="README.pt.md">Português</a> ·
@@ -26,7 +26,12 @@
   <a href="https://apps.microsoft.com/detail/XPDF7DMQV1VL5G"><img alt="下载 - Microsoft Store" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Microsoft%20Store-0067B8?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTAgMGgxMS40djExLjRIMHpNMTIuNiAwSDI0djExLjRIMTIuNnpNMCAxMi42aDExLjRWMjRIMHpNMTIuNiAxMi42SDI0VjI0SDEyLjZ6Ii8%2BPC9zdmc%2B&logoColor=white"></a><br>
   <a href="https://glab.duckmartians.info/download/studio/mac-arm64"><img alt="下载 - macOS (Apple Silicon)" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-macOS%20Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white"></a>&nbsp;
   <a href="https://glab.duckmartians.info/download/studio/mac-intel"><img alt="下载 - macOS (Intel)" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-macOS%20Intel-555555?style=for-the-badge&logo=apple&logoColor=white"></a>
+  <a href="https://duckspace.net/en/g-labs-studio/"><img alt="duckspace.net" src="https://img.shields.io/badge/Website-duckspace.net-E8590C?style=for-the-badge"></a>
 </p>
+
+<p align="center"><a href="https://duckspace.net/en/g-labs-studio/"><img alt="G-Labs Studio - Every AI platform and creative tool in one app" src="../../docs/screenshots/en/cover.webp" width="860"></a></p>
+
+<p align="center"><b><a href="https://duckspace.net/en/g-labs-studio/">duckspace.net/en/g-labs-studio</a></b></p>
 
 ---
 

@@ -3,8 +3,8 @@
 <p align="center"><b>প্রতিটি প্রধান AI-তে ছবি &amp; ভিডিও ব্যাচ-জেনারেট করার জন্য একটিই ডেস্কটপ অ্যাপ - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image, Meta Vibes, Meta Muse, Dreamina এবং Grok - সাথে ভিডিও টুলস, একটি নোড workflow এবং একটি MCP &amp; REST API।</b></p>
 
 <p align="center">
-  <a href="README.en.md">English</a> ·
-  <a href="../../README.md">Tiếng Việt</a> ·
+  <a href="../../README.md">English</a> ·
+  <a href="../../README.vi.md">Tiếng Việt</a> ·
   <a href="README.zh.md">简体中文</a> ·
   <a href="README.es.md">Español</a> ·
   <a href="README.pt.md">Português</a> ·
@@ -26,7 +26,12 @@
   <a href="https://apps.microsoft.com/detail/XPDF7DMQV1VL5G"><img alt="ডাউনলোড - Microsoft Store" src="https://img.shields.io/badge/%E0%A6%A1%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A6%B2%E0%A7%8B%E0%A6%A1-Microsoft%20Store-0067B8?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTAgMGgxMS40djExLjRIMHpNMTIuNiAwSDI0djExLjRIMTIuNnpNMCAxMi42aDExLjRWMjRIMHpNMTIuNiAxMi42SDI0VjI0SDEyLjZ6Ii8%2BPC9zdmc%2B&logoColor=white"></a><br>
   <a href="https://glab.duckmartians.info/download/studio/mac-arm64"><img alt="ডাউনলোড - macOS (Apple Silicon)" src="https://img.shields.io/badge/%E0%A6%A1%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A6%B2%E0%A7%8B%E0%A6%A1-macOS%20Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white"></a>&nbsp;
   <a href="https://glab.duckmartians.info/download/studio/mac-intel"><img alt="ডাউনলোড - macOS (Intel)" src="https://img.shields.io/badge/%E0%A6%A1%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A6%B2%E0%A7%8B%E0%A6%A1-macOS%20Intel-555555?style=for-the-badge&logo=apple&logoColor=white"></a>
+  <a href="https://duckspace.net/en/g-labs-studio/"><img alt="duckspace.net" src="https://img.shields.io/badge/Website-duckspace.net-E8590C?style=for-the-badge"></a>
 </p>
+
+<p align="center"><a href="https://duckspace.net/en/g-labs-studio/"><img alt="G-Labs Studio - Every AI platform and creative tool in one app" src="../../docs/screenshots/en/cover.webp" width="860"></a></p>
+
+<p align="center"><b><a href="https://duckspace.net/en/g-labs-studio/">duckspace.net/en/g-labs-studio</a></b></p>
 
 ---
 
