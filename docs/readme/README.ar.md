@@ -1,4 +1,4 @@
-<h1 align="center">G-Labs Studio</h1>
+<h1 align="center">G-Labs Studio: كل منصات الذكاء الاصطناعي والأدوات الإبداعية في تطبيق واحد</h1>
 
 <p align="center"><b>تطبيق سطح مكتب واحد لتوليد الصور ومقاطع الفيديو دفعةً واحدة عبر كل نماذج الذكاء الاصطناعي الكبرى - Google Flow (Veo 3.1 وOmni Flash وNano Banana) وGoogle Vids وGoogle Pics وChatGPT GPT Image وMeta Vibes, Meta Muse, Dreamina وGrok - إضافةً إلى أدوات فيديو، وسير عمل قائم على العقد، وMCP &amp; REST API.</b></p>
 
@@ -23,21 +23,23 @@
 
 <p align="center">
   <a href="https://glab.duckmartians.info/download/studio/win"><img alt="تنزيل - Windows" src="https://img.shields.io/badge/%D8%AA%D9%86%D8%B2%D9%8A%D9%84-Windows-0078D6?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTAgMGgxMS40djExLjRIMHpNMTIuNiAwSDI0djExLjRIMTIuNnpNMCAxMi42aDExLjRWMjRIMHpNMTIuNiAxMi42SDI0VjI0SDEyLjZ6Ii8%2BPC9zdmc%2B&logoColor=white"></a>&nbsp;
-  <a href="https://apps.microsoft.com/detail/XPDF7DMQV1VL5G"><img alt="تنزيل - Microsoft Store" src="https://img.shields.io/badge/%D8%AA%D9%86%D8%B2%D9%8A%D9%84-Microsoft%20Store-0067B8?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTAgMGgxMS40djExLjRIMHpNMTIuNiAwSDI0djExLjRIMTIuNnpNMCAxMi42aDExLjRWMjRIMHpNMTIuNiAxMi42SDI0VjI0SDEyLjZ6Ii8%2BPC9zdmc%2B&logoColor=white"></a><br>
+  <a href="https://apps.microsoft.com/detail/XPDF7DMQV1VL5G"><img alt="تنزيل - Microsoft Store" src="https://img.shields.io/badge/%D8%AA%D9%86%D8%B2%D9%8A%D9%84-Microsoft%20Store-0067B8?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTAgMGgxMS40djExLjRIMHpNMTIuNiAwSDI0djExLjRIMTIuNnpNMCAxMi42aDExLjRWMjRIMHpNMTIuNiAxMi42SDI0VjI0SDEyLjZ6Ii8%2BPC9zdmc%2B&logoColor=white"></a>
   <a href="https://glab.duckmartians.info/download/studio/mac-arm64"><img alt="تنزيل - macOS (Apple Silicon)" src="https://img.shields.io/badge/%D8%AA%D9%86%D8%B2%D9%8A%D9%84-macOS%20Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white"></a>&nbsp;
   <a href="https://glab.duckmartians.info/download/studio/mac-intel"><img alt="تنزيل - macOS (Intel)" src="https://img.shields.io/badge/%D8%AA%D9%86%D8%B2%D9%8A%D9%84-macOS%20Intel-555555?style=for-the-badge&logo=apple&logoColor=white"></a>
-  <a href="https://duckspace.net/en/g-labs-studio/"><img alt="duckspace.net" src="https://img.shields.io/badge/Website-duckspace.net-E8590C?style=for-the-badge"></a>
+  <a href="https://duckspace.net/en/g-labs-studio/"><img alt="الموقع الإلكتروني" src="https://img.shields.io/badge/%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A-duckspace.net-E8590C?style=for-the-badge"></a>
 </p>
 
 <p align="center"><a href="https://duckspace.net/en/g-labs-studio/"><img alt="G-Labs Studio - Every AI platform and creative tool in one app" src="../../docs/screenshots/en/cover.webp" width="860"></a></p>
 
-<p align="center"><b><a href="https://duckspace.net/en/g-labs-studio/">duckspace.net/en/g-labs-studio</a></b></p>
+تطبيق لتوليد الصور ومقاطع الفيديو بالذكاء الاصطناعي دفعةً واحدة عبر 8 منصات (Google Flow وVids وPics وGPT Image وMeta Vibes وMeta Muse وGrok وDreamina) إضافةً إلى 19 أداة: Flow Agent، وسير العمل، وتحرير الفيديو، وإزالة الشعارات، وMCP &amp; REST API لوكلاء الذكاء الاصطناعي.
+
+**الدليل الكامل ولقطات الشاشة ومقاطع الفيديو: [duckspace.net/en/g-labs-studio](https://duckspace.net/en/g-labs-studio/)**
 
 ---
 
-## التثبيت
+## ابدأ الآن
 
-### الخطوة 1 - اختر النسخة المناسبة لجهازك
+### تنزيل
 
 نزّل أحدث نسخة من **[duckspace.net](https://duckspace.net/g-labs-studio/)** ثم اختر الملف المناسب لجهازك:
 
@@ -53,7 +55,7 @@
 
 > نسخة **Intel** تعمل أيضًا على Mac بمعالج Apple (لكن أبطأ)، أما نسخة **arm64** فلن **تُفتح** على Mac بمعالج Intel - لذا اختر الصحيحة.
 
-### الخطوة 2 - التثبيت
+### التثبيت
 
 <details open>
 <summary><b>🪟 على Windows</b></summary>
@@ -78,17 +80,7 @@
 
 </details>
 
-### الخطوة 3 - سجّل الدخول واختر خطة
-
-**تحتاج إلى حساب G-Labs.** افتح التطبيق، سجّل الدخول عبر Google واختر خطة. الخطط (**BASIC / PLUS / MAX**) تفتح أدوات ونماذج مختلفة؛ يمكنك الشراء من داخل التطبيق. يعمل الحساب الواحد على **جهاز واحد في المرة** - تسجيل الدخول في مكان آخر يُخرج الجهاز السابق. الشارة في أسفل يسار الشريط الجانبي تُظهر مستواك الحالي. تحتاج إلى عدة أجهزة في وقت واحد؟ يمكنك شراء خطة **Team** (يرتفع السعر بحسب عدد الأجهزة الإضافية التي تختارها).
-
-> **انتقلت للتو من النسخة القديمة؟** النسخة الجديدة **لا** تنقل حساباتك. عليك **تسجيل الدخول إلى جميع الحسابات من جديد** (Google/Flow، ChatGPT، Meta…) في G-Labs Studio الجديد.
-
-التطبيق **يُحدّث نفسه**: يتحقق من GitHub Releases عند التشغيل ويمكنه تنزيل النسخة الجديدة وتثبيتها من داخل التطبيق.
-
----
-
-## التشغيل الأول
+### الخطوات الأولى
 
 1. **افتح التطبيق وسجّل الدخول عبر Google.** تؤكد شارة المستوى (أسفل اليسار: **BASIC / PLUS / MAX**) خطتك.
 2. **اربط الحسابات الخاصة بالأدوات التي ستستخدمها** (**الإعدادات** → علامة تبويب الحسابات المطابقة):
@@ -103,11 +95,11 @@
 
 يحمل رأس كل صفحة **شريط حالة** حيًّا - *قيد التشغيل · في الطابور · تم · فشل · الحسابات* - لترى الدفعة كاملةً بلمحة. انقر **في الطابور** لفتح مدير الطابور، وانقر **الحسابات** للانتقال إلى إعدادات الحسابات.
 
+[شاهد الشرح بالفيديو](https://www.youtube.com/watch?v=XFCw-pKBBZw&list=PLGHIReR0l_N0-c4wAJ518BNyEvsPnhCn_)
+
 ---
 
 ## المزايا
-
-![G-Labs Studio](../screenshots/en/flow-image.webp)
 
 - **كل مولّد كبير في تطبيق واحد** - Google Flow (صورة + فيديو) وGoogle Vids وGoogle Pics وGPT Image وMeta Vibes, Meta Muse, Dreamina وGrok، كلٌّ في صفحته الخاصة مع النماذج والنسب التي يدعمها ذلك المزوّد.
 - **مصمَّم للدفعات** - الصق قائمة مطالبات (واحدة لكل سطر) أو استورد `.txt`/Excel؛ تصبح كل مطالبة صفًّا. تتطابق الصور المرجعية تلقائيًا حسب اسم الملف. شغّل القائمة كاملةً بعدد الخيوط المتوازية الذي تختاره.
@@ -121,31 +113,33 @@
 - **الإبلاغ من داخل التطبيق** - زر **إبلاغ** في كل صفحة توليد للإبلاغ عن الصور أو مقاطع الفيديو المولَّدة بالذكاء الاصطناعي ذات المحتوى غير اللائق، وزر **الإبلاغ عن خطأ** في تبويب السجلات يرسل أحدث السجلات إلى الفريق.
 - **سمة فاتحة / داكنة**، وواجهة مدركة للمستوى، و**16 لغة**.
 
----
-
-## الصفحات
-
 ### 🖼 صورة Flow - توليد الصور عبر Google Flow
 
-![صورة Flow](../screenshots/en/flow-image.webp)
+<img alt="G-Labs Studio: صورة Flow" src="../screenshots/en/flow-image.webp" width="760">
 
 ولّد الصور دفعةً واحدة بـ **Nano Banana 3 / 2.1 / 2 Lite**. اختر النموذج ونسبة العرض إلى الارتفاع والدقة (**1K / 2K / 4K** - تستخدم 2K/4K مُكبِّر النموذج)، وحدّد عدد الصفوف التي تعمل في آنٍ واحد والتأخير بينها. الصِق المطالبات (أو استورد ملفًا)، وأرفِق صورًا مرجعية لكل صف (أفلِت مجلدًا فتتطابق تلقائيًا حسب اسم الملف)، واستخدم `@name` لجلب شخصية. مفتاح **إظهار شعار Veo / Gemini** (مُطفأ افتراضيًا) مشترك مع صفحة فيديو Flow. يرسل **Run** القائمة كاملةً إلى الطابور. تتوفر 14 نسبة عرض إلى ارتفاع، من 8:1 إلى 1:8 (منها 21:9, 3:2, 5:4, 4:5, 2:3).
 
 ### 🎬 فيديو Flow - Veo &amp; Omni Flash
 
-![فيديو Flow](../screenshots/en/flow-video.webp)
+<img alt="G-Labs Studio: فيديو Flow" src="../screenshots/en/flow-video.webp" width="760">
 
 ثلاث علامات تبويب: **نص / إطار → فيديو** (مطالبة نصية، أو إطارا بداية/نهاية)، و**صورة / مكوّنات فيديو → فيديو** (صور مرجعية أو فيديو مرجعي)، و**سلسلة مشاهد → فيديو**. النماذج: **Veo 3.1 Fast / Lite / Quality** و**Omni Flash**. اختر نسبة العرض إلى الارتفاع، والتكبير (720p / 1080p / 4K)، والبذرة (seed). مرّر المؤشر فوق **?** في شريط علامات التبويب لشرح مبسّط للفرق بين الإطارات والمكوّنات.
 
+### 💬 Flow Agent
+
+تحدّث مع وكيل الذكاء الاصطناعي في Google Flow لإنشاء الصور والفيديوهات وتحريرها بكلماتك العادية: رسالة واحدة تعطيك مجموعة منتج كاملة أو شخصية من عدة زوايا. تعمل عدة حسابات بالتوازي، ويرسل **Run a batch** أمرًا واحدًا في كل سطر، ويربط **Step sequence** تعديلات متعددة الخطوات، ويُدرج `@name` الصور المرجعية. تأتي الصور والفيديوهات المُنزَّلة بدون شعار Flow.
+
+<img alt="G-Labs Studio: Flow Agent" src="../../docs/screenshots/en/flow-agent.webp" width="760">
+
 ### 📽 Google Vids
 
-![Google Vids](../screenshots/en/vids.webp)
+<img alt="G-Labs Studio: Google Vids" src="../screenshots/en/vids.webp" width="760">
 
 أنشئ مقاطع فيديو بحساب Google الخاص بك في ثلاث علامات تبويب: **نص → فيديو**، و**صورة → فيديو** (صورة افتتاحية واحدة)، و**مكونات → فيديو** (حتى 3 صور مكوّنات). اختر أفقي/عمودي، و720p / 1080p، ومدة من 3 إلى 10 ثوانٍ - أو ضع وسمًا مثل `[4s]` في المطالبة لتمنح كل صف طوله الخاص. يمكن تكبير مقاطع الفيديو المكتملة إلى 1080p مباشرةً من الجدول. لكل حساب حصة تُقاس بثوانٍ من الفيديو؛ أضِف مزيدًا من الحسابات للعمل بسرعة أكبر. يُزال شعار Gemini ✦ من مقاطع الفيديو المنزَّلة (720p / 1080p) تلقائيًا ما لم تفعّل **إظهار شعار Gemini**.
 
 ### 🖼 Google Pics
 
-![Google Pics](../screenshots/en/pics.webp)
+<img alt="G-Labs Studio: Google Pics" src="../screenshots/en/pics.webp" width="760">
 
 علامتا تبويب: **نص → صورة** و**صورة → صورة** مع **ما يصل إلى 14 صورة مرجعية** (شخصيات، أشياء، مشاهد، أسلوب). في كل مرة تُعيد Google من 3 إلى 9 صور؛ ويحدّد **الصور المحفوظة لكل مرة** عدد ما يُحتفظ به (1-4 أو الكل). 10 نسب للعرض إلى الارتفاع، منها 21:9 و3:2 و5:4. كل تشغيل يستهلك تشغيلًا واحدًا من Google Pics أيًّا كان عدد الصور؛ والمطالبة التي ترفضها سياسة المحتوى لا تكلّف شيئًا. يتشارك Pics **حسابات Google** مع Google Vids.
 
@@ -153,43 +147,43 @@
 
 ### ✨ GPT Image - OpenAI
 
-![GPT Image](../screenshots/en/gpt-image.webp)
+<img alt="G-Labs Studio: GPT Image" src="../screenshots/en/gpt-image.webp" width="760">
 
 ولّد باستخدام OpenAI **GPT Image** عبر حساب ChatGPT الخاص بك، مع ما يصل إلى 5 صور مرجعية. اختر النسبة (10 خيارات منها 21:9 و4:5 و**custom** - حيث تكتب النسبة في المطالبة)، والجودة، ووضع المطالبة، ومستوى الاستدلال، والبحث على الويب.
 
 ### 🎨 Meta Vibes
 
-![Meta Vibes](../screenshots/en/vibes.webp)
+<img alt="G-Labs Studio: Meta Vibes" src="../screenshots/en/vibes.webp" width="760">
 
 أنشئ صورًا ومقاطع فيديو على Meta Vibes في أربع علامات تبويب: **نص ← صورة**، و**نص ← فيديو**، و**صورة ← صورة** (صور الشخصية / المشهد / الأسلوب)، و**صورة ← فيديو** (إطار بداية / نهاية). تتم الإضافة إلى الطابور والتنزيل تلقائيًا.
 
 ### 🤖 Grok Imagen
 
-![Grok Imagen](../screenshots/en/grok.webp)
+<img alt="G-Labs Studio: Grok Imagen" src="../screenshots/en/grok.webp" width="760">
 
 نص → صورة، وصورة → صورة، ونص → فيديو، وصورة → فيديو عبر Grok Imagine (علامة التبويب `grok.com` التي سجّلت الدخول فيها، من خلال إضافة Auth Helper). تأتي الصور بـ **8 نسب للعرض إلى الارتفاع** (بما في ذلك 4:3 و21:9 و5:2)؛ وتُصيَّر مقاطع الفيديو بدقة **480p / 720p / 1080p**. لوضع صورة → فيديو وضعان: **الإطار الأول** (تفتتح الصورة المقطع) و**الصور المرجعية** (حتى 14 صورة موجِّهة).
 
 ### 🌙 Dreamina
 
-![Dreamina](../screenshots/en/dreamina.webp)
+<img alt="G-Labs Studio: Dreamina" src="../screenshots/en/dreamina.webp" width="760">
 
 أنشئ الصور ومقاطع الفيديو دفعةً واحدة على Dreamina بحساباتك الخاصة - ثلاث تبويبات (نص | صورة ← صورة، نص | صورة ← فيديو، مكوّنات ← فيديو)، مع دعم تشغيلات Unlimited في Dreamina.
 
 ### 🪄 Meta Muse
 
-![Meta Muse](../screenshots/en/muse.webp)
+<img alt="G-Labs Studio: Meta Muse" src="../screenshots/en/muse.webp" width="760">
 
 أنشئ الصور ومقاطع الفيديو دفعةً واحدة على Meta Muse بحساباتك الخاصة، في جدول الطابور نفسه المستخدم في الصفحات الأخرى.
 
 ### 👤 الشخصيات
 
-![الشخصيات](../screenshots/en/characters.webp)
+<img alt="G-Labs Studio: الشخصيات" src="../screenshots/en/characters.webp" width="760">
 
 ابنِ طاقمًا قابلًا لإعادة الاستخدام: صورة مرجعية، وصوت (أحد أصوات Flow الجاهزة، مع وصف اختياري لطريقة الأداء)، وملاحظات عن المظهر/الشخصية. ضع علامة عليها بـ `@name` في مطالبات صورة Flow وفيديو Flow وGoogle Vids ويحافظ التوليد على تلك الهوية (يستخدم فيديو Flow وحده الصوت؛ ويستخدم Google Vids الصورة).
 
 ### 🔗 سير العمل
 
-![سير العمل](../screenshots/en/workflow.webp)
+<img alt="G-Labs Studio: سير العمل" src="../screenshots/en/workflow.webp" width="760">
 
 لوحة عقد مرئية. انقر بالزر الأيمن على مقبس عقدة فتعرض القائمة العقد المناسبة فقط - اختر واحدة فتُربط تلقائيًا. تتوفر عقد لـ صورة Flow وفيديو Flow وGrok وMeta وGPT Image. اربط سلسلة مطالبة → صورة → فيديو → **استخراج إطار** → الفيديو التالي، واستخدم **دمج الفيديو** لدمج مقطعين (اقتطع كل طرف، واختر انتقالًا). احفظ/حمّل الرسم البياني كاملًا كملف `.json` (التنسيق: [`WORKFLOW_JSON_SPEC.md`](../../WORKFLOW_JSON_SPEC.md))؛ ويُنفّذه **Run Flow** من البداية إلى النهاية.
 
@@ -199,39 +193,62 @@
 
 **تحرير الفيديو** - خط زمني للفيديو وترجمات SRT والصوت: قصّ، وقسّم، وأعِد الترتيب، واضبط تلقائيًا، ثم صدّر فيديو واحدًا مكتملًا.
 
-![تحرير الفيديو](../screenshots/en/vt-video.webp)
+<img alt="G-Labs Studio: تحرير الفيديو" src="../screenshots/en/vt-video.webp" width="760">
 
 **عرض شرائح للصور مطابق لملف الترجمة** - حمّل الصور وملف `.srt`؛ تتطابق كل صورة مع سطر ترجمة تلقائيًا، مع مؤثرات حركة وطبقات وتنسيق للترجمة.
 
-![عرض شرائح للصور مطابق لملف الترجمة](../screenshots/en/vt-slideshow.webp)
+<img alt="G-Labs Studio: عرض شرائح للصور مطابق لملف الترجمة" src="../screenshots/en/vt-slideshow.webp" width="760">
 
 **تقسيم الفيديو إلى مقاطع** - حسب عدد الأجزاء، أو طول ثابت أو عشوائي، أو قائمة طوابع زمنية، أو قائمة نطاقات A-B؛ ملف واحد أو دفعة كاملة، مع تسريع GPU عند توفره.
 
-![تقسيم الفيديو إلى مقاطع](../screenshots/en/vt-slicer.webp)
+<img alt="G-Labs Studio: تقسيم الفيديو إلى مقاطع" src="../screenshots/en/vt-slicer.webp" width="760">
 
 **استخراج الإطارات من الفيديو** - حسب العدد الإجمالي، أو الفاصل الزمني، أو الفاصل بين الإطارات، أو الحركة؛ ملف واحد أو مجلد كامل.
 
-![استخراج الإطارات من الفيديو](../screenshots/en/vt-extractor.webp)
+<img alt="G-Labs Studio: استخراج الإطارات من الفيديو" src="../screenshots/en/vt-extractor.webp" width="760">
 
 **إزالة شعار الفيديو** - يزيل شعار ✦ من مقاطع فيديو Google Vids بدقة 720p و1080p (أفقية أو عمودية)، مع معاينة قبل/بعد داخل التطبيق. تُتخطّى مقاطع الفيديو التي لا تحمل الشعار؛ وتُحفظ الأصول كما هي وتُحفظ النتائج باسم `<الاسم>_nologo.mp4`.
 
-![إزالة شعار الفيديو](../screenshots/en/vt-logo.webp)
+<img alt="G-Labs Studio: إزالة شعار الفيديو" src="../screenshots/en/vt-logo.webp" width="760">
 
 ### 🔍 مُرقّي دقة الصور
 
-![مُرقّي دقة الصور](../screenshots/en/upscaler.webp)
+<img alt="G-Labs Studio: مُرقّي دقة الصور" src="../screenshots/en/upscaler.webp" width="760">
 
 كبّر الصور وزِد حدّتها على حاسوبك مباشرةً - أضِف صورًا مفردة أو مجلدًا كاملًا، واختر نموذج ذكاء اصطناعي (Real-ESRGAN، UltraSharp، Remacri…) ومقياسًا من 2x إلى 8x، وتابِع التقدّم لكل صف وقارن قبل/بعد.
 
-### 🌐 MCP & REST API
+### 🌐 MCP &amp; REST API
 
-![MCP & REST API](../screenshots/en/webhook.webp)
+<img alt="G-Labs Studio: MCP &amp; REST API" src="../screenshots/en/webhook.webp" width="760">
 
 دع وكلاء الذكاء الاصطناعي وأدوات الأتمتة يتحكمون في التطبيق (خطة MAX). **MCP:** شغّل الخادم، وانسخ الأمر النصي ذي السطر الواحد من الصفحة إلى Claude Code, Codex, Cursor أو Claude Desktop، فيُعِدّ الوكيل الاتصال بنفسه على `/mcp` ثم يُنشئ الصور ومقاطع الفيديو بحسب ما تقوله. **REST API:** ترسل n8n وMake وZapier أو سكربتاتك المهام عبر POST إلى `/api/image/generate`, `/api/video/generate`, `/api/grok/generate`, `/api/meta/generate`, `/api/openai/generate` أو `/api/upscale/generate`، ثم تستطلع `/api/status/<id>`. المرجع الكامل: [`WEBHOOK_INTEGRATION.en.md`](../../WEBHOOK_INTEGRATION.en.md).
 
 ---
 
-## أين توجد الأشياء
+## الخطط
+
+**تحتاج إلى حساب G-Labs.** افتح التطبيق، سجّل الدخول عبر Google واختر خطة. الخطط (**BASIC / PLUS / MAX**) تفتح أدوات ونماذج مختلفة؛ يمكنك الشراء من داخل التطبيق. يعمل الحساب الواحد على **جهاز واحد في المرة** - تسجيل الدخول في مكان آخر يُخرج الجهاز السابق. الشارة في أسفل يسار الشريط الجانبي تُظهر مستواك الحالي. تحتاج إلى عدة أجهزة في وقت واحد؟ يمكنك شراء خطة **Team** (يرتفع السعر بحسب عدد الأجهزة الإضافية التي تختارها).
+
+> **انتقلت للتو من النسخة القديمة؟** النسخة الجديدة **لا** تنقل حساباتك. عليك **تسجيل الدخول إلى جميع الحسابات من جديد** (Google/Flow، ChatGPT، Meta…) في G-Labs Studio الجديد.
+
+التطبيق **يُحدّث نفسه**: يتحقق من GitHub Releases عند التشغيل ويمكنه تنزيل النسخة الجديدة وتثبيتها من داخل التطبيق.
+
+---
+
+## المتطلبات والتفاصيل
+
+| | |
+|---|---|
+| **نظام التشغيل** | Windows 10/11 64-بت · macOS Apple Silicon · macOS Intel |
+| **يتطلب** | Google Chrome |
+| **الشبكة والحسابات** | اتصال بالإنترنت. حسابك (تسجيل الدخول عبر Google) إضافةً إلى حسابك الخاص في كل خدمة تستخدمها. |
+| **اللغات** | 16 لغة، منها الإنجليزية والفيتنامية |
+| **الإصدار** | زر التنزيل يقدّم دائمًا أحدث إصدار · التطبيق يُحدّث نفسه |
+| **ملاحظة التثبيت** | على Windows، المثبّت موقّع رقميًا من DUCKMARTIANS (إذا ظهر SmartScreen رغم ذلك مع إصدار جديد، فانقر *More info → Run anyway*)؛ وعلى macOS انقر بالزر الأيمن → *Open* في المرة الأولى. |
+
+---
+
+## أين توجد بياناتك
 
 | ماذا | macOS | Windows |
 |---|---|---|
@@ -257,3 +274,67 @@
 **يقول macOS إن التطبيق تالف / يتعذر فتحه** - إنه غير موقّع من Apple بعد. انقر بالزر الأيمن → **Open** في المرة الأولى، أو شغّل `xattr -dr com.apple.quarantine "/Applications/G-Labs Studio.app"`.
 
 **لم يُثبَّت التحديث** - نزّل أحدث إصدار يدويًا من [duckspace.net](https://duckspace.net/g-labs-studio/).
+
+---
+
+## الأسئلة الشائعة
+
+**هل يمكنني استخدامه مجانًا؟**<br>
+نعم - تمنحك خطة Basic خيطًا واحدًا، وما يصل إلى 5 مطالبات، وصورة/فيديو Flow بالميزات الأساسية، وتجربة لكلٍّ من Google Vids وGoogle Pics (تحويل النص إلى فيديو / صورة). أما التشغيل على دفعات، وVids وPics بكامل ميزاتهما، وGPT Image وMeta Vibes وMeta Muse وGrok وDreamina فتتطلب Plus أو Max.
+
+**هل يولّد التطبيق الصور ومقاطع الفيديو بنفسه؟**<br>
+لا. لا يشغّل G-Labs Studio أي نماذج ذكاء اصطناعي؛ بل يؤتمت الإجراءات على حسابات Google وChatGPT وMeta وGrok وDreamina التي تسجّل الدخول بها. وتظل حصص تلك الحسابات وأرصدتها سارية كالمعتاد.
+
+**على كم جهاز يعمل الحساب الواحد؟**<br>
+جهاز واحد في المرة - تسجيل الدخول على جهاز جديد يُخرج الجهاز القديم. ولاستخدام عدة أجهزة في وقت واحد، اشترِ خطة Team بحسب عدد المقاعد.
+
+**أي نسخة Mac ينبغي أن أنزّل؟**<br>
+افتح قائمة Apple → About This Mac: «Chip Apple M…» تعني Apple Silicon، و«Processor Intel» تعني Intel.
+
+**Grok لا يعمل؟**<br>
+ثبّت إضافة Auth Helper (الإعدادات → Grok) وسجّل الدخول إلى grok.com في Chrome.
+
+**إلى أين تذهب بياناتي؟**<br>
+تبقى المطالبات والصور ومقاطع الفيديو والإعدادات على حاسوبك. ولا يتلقى خادم الترخيص سوى بريدك الإلكتروني ومعرّف الجهاز وخطتك. راجع [سياسة الخصوصية](https://duckspace.net/privacy.html#en).
+
+**أين تُحفظ النتائج؟**<br>
+افتراضيًا في `Documents/G-Labs Studio/output` - مجلد لكل صفحة ومجلد فرعي لكل تشغيل؛ ويمكنك تغييره من حقل مجلد الحفظ في كل صفحة.
+
+**أين أرى الأسعار وأدفع؟**<br>
+اطّلع على الأسعار وادفع من داخل التطبيق (الإعدادات → الدفع). تُفعَّل الخطة على حساب Google الذي سجّلت الدخول به.
+
+**ماذا يحدث عند انتهاء خطتي؟**<br>
+لا تتجدد الخطط تلقائيًا أبدًا. عند انتهاء الخطة يعود التطبيق إلى Basic، وتبقى بياناتك ونتائجك على حاسوبك. جدِّد في أي وقت - فالمدة الجديدة تُضاف إلى المتبقية.
+
+**هل يمكنني الترقية من Plus إلى Max؟**<br>
+نعم. الترقية في منتصف المدة لا تكلّفك سوى الفرق، محسوبًا بحسب الأيام المتبقية في خطتك الحالية.
+
+**هل تشمل الخطط تطبيقات أخرى؟**<br>
+نعم: كل خطة مدفوعة تشمل [G-Labs Voiceover](https://duckspace.net/en/voiceover/)، كما تشمل Max أيضًا [G-Labs Story Machine](https://duckspace.net/en/story-machine/) - ما عليك سوى تسجيل الدخول بالحساب نفسه.
+
+**هل يمكنني استرداد المبلغ؟**<br>
+نعم، خلال أول 24 ساعة بعد الدفع إذا لم يُستخدم الترخيص كثيرًا - جرّب خطة Basic المجانية أولًا. التفاصيل في [سياسة الاسترداد](https://duckspace.net/refunds.html#en).
+
+---
+
+## الوثائق
+
+- [الدليل المفصّل (بالإنجليزية)](../../docs/GUIDE.md)
+- [مرجع MCP وREST API (بالإنجليزية)](../../WEBHOOK_INTEGRATION.en.md)
+- [تنسيق JSON لسير العمل (بالإنجليزية)](../../WORKFLOW_JSON_SPEC.md)
+
+---
+
+## أدوات أخرى
+
+- [G-Labs Story Machine](https://duckspace.net/en/story-machine/)
+- [G-Labs Voiceover](https://duckspace.net/en/voiceover/)
+- [Auto Flow](https://duckspace.net/en/auto-flow/)
+- [G-Labs Voice Studio](https://duckspace.net/en/voice-studio/)
+- [عرض كل التطبيقات](https://duckspace.net/en/apps/)
+
+---
+
+<p align="center"><a href="https://duckspace.net/en/">duckspace.net</a> · <a href="https://www.youtube.com/@duckmartians">YouTube</a> · <a href="https://t.me/+eXFkN4vi1Tg3Zjg9">Telegram</a></p>
+
+<sub>G-Labs Studio برنامج مستقل، غير تابع لشركات Google أو OpenAI أو Meta أو xAI أو ByteDance ولا يحظى برعايتها أو تأييدها. Google Flow وGoogle Vids وVeo وNano Banana وChatGPT وGPT Image وMeta Vibes وMeta Muse وGrok وDreamina علامات تجارية لأصحابها المعنيين. وأنت مسؤول عن الالتزام بشروط كل خدمة.</sub>

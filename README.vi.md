@@ -227,7 +227,7 @@ Chỉ một gói Plus đã mở mọi nền tảng tạo ảnh và video trong �
 | **Hệ điều hành** | Windows 10/11 64-bit · macOS Apple Silicon · macOS Intel |
 | **Cần cài sẵn** | Google Chrome |
 | **Mạng &amp; tài khoản** | Cần Internet. Tài khoản của bạn (đăng nhập Google) và tài khoản riêng của từng dịch vụ bạn dùng. |
-| **Ngôn ngữ** | 15 ngôn ngữ, gồm Tiếng Việt và English |
+| **Ngôn ngữ** | 16 ngôn ngữ, gồm Tiếng Việt và English |
 | **Phiên bản** | Nút tải luôn là bản mới nhất · ứng dụng tự cập nhật |
 | **Lưu ý khi cài** | Windows: bộ cài đã ký số, nhà phát hành DUCKMARTIANS (nếu SmartScreen vẫn hiện với bản mới, bấm *More info → Run anyway*); macOS chuột phải → *Open* lần đầu. |
 
@@ -286,7 +286,7 @@ Prompt, ảnh, video, cài đặt nằm trên máy bạn. Máy chủ bản quy�
 Mặc định trong `Documents/G-Labs Studio/output`, mỗi trang một thư mục và mỗi lần chạy một thư mục con; đổi được ở ô Thư mục lưu của từng trang.
 
 **Xem giá và thanh toán ở đâu?**<br>
-Xem giá và mua ngay trong ứng dụng (Cài đặt → Bản quyền). Gói kích hoạt trên tài khoản Google bạn đăng nhập.
+Xem giá và mua ngay trong ứng dụng (Cài đặt → Thanh toán). Gói kích hoạt trên tài khoản Google bạn đăng nhập.
 
 **Hết hạn gói thì sao?**<br>
 Gói không tự gia hạn. Hết hạn thì ứng dụng trở về Basic; dữ liệu và kết quả trên máy vẫn giữ nguyên. Gia hạn bất cứ lúc nào, thời hạn được cộng dồn.

@@ -227,7 +227,7 @@ A single Plus plan unlocks every image and video platform in the app, with no se
 | **Operating system** | Windows 10/11 64-bit · macOS Apple Silicon · macOS Intel |
 | **Requires** | Google Chrome |
 | **Network &amp; accounts** | Internet connection. Your account (Google sign-in) plus your own account for each service you use. |
-| **Languages** | 15 languages, including English and Vietnamese |
+| **Languages** | 16 languages, including English and Vietnamese |
 | **Version** | The download button is always the latest build · the app updates itself |
 | **Install note** | On Windows the installer is digitally signed by DUCKMARTIANS (if SmartScreen still appears for a new version, click *More info → Run anyway*); on macOS right-click → *Open* the first time. |
 
@@ -286,7 +286,7 @@ Prompts, images, videos and settings stay on your computer. The license server o
 By default in `Documents/G-Labs Studio/output` - one folder per page and one subfolder per run; change it in each page’s Save folder field.
 
 **Where do I see prices and pay?**<br>
-See prices and pay inside the app (Settings → License). The plan activates on the Google account you signed in with.
+See prices and pay inside the app (Settings → Payment). The plan activates on the Google account you signed in with.
 
 **What happens when my plan ends?**<br>
 Plans never auto-renew. When one ends the app returns to Basic; your data and results stay on your computer. Renew any time - time stacks.

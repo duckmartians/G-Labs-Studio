@@ -1,4 +1,4 @@
-<h1 align="center">G-Labs Studio</h1>
+<h1 align="center">G-Labs Studio: Все ИИ-платформы и творческие инструменты в одном приложении</h1>
 
 <p align="center"><b>Одно настольное приложение для пакетной генерации изображений и видео во всех крупных ИИ - Google Flow (Veo 3.1, Omni Flash, Nano Banana), Google Vids, Google Pics, ChatGPT GPT Image, Meta Vibes, Meta Muse, Dreamina и Grok - плюс видеоинструменты, workflow из узлов и MCP &amp; REST API.</b></p>
 
@@ -23,21 +23,23 @@
 
 <p align="center">
   <a href="https://glab.duckmartians.info/download/studio/win"><img alt="Скачать - Windows" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-Windows-0078D6?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTAgMGgxMS40djExLjRIMHpNMTIuNiAwSDI0djExLjRIMTIuNnpNMCAxMi42aDExLjRWMjRIMHpNMTIuNiAxMi42SDI0VjI0SDEyLjZ6Ii8%2BPC9zdmc%2B&logoColor=white"></a>&nbsp;
-  <a href="https://apps.microsoft.com/detail/XPDF7DMQV1VL5G"><img alt="Скачать - Microsoft Store" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-Microsoft%20Store-0067B8?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTAgMGgxMS40djExLjRIMHpNMTIuNiAwSDI0djExLjRIMTIuNnpNMCAxMi42aDExLjRWMjRIMHpNMTIuNiAxMi42SDI0VjI0SDEyLjZ6Ii8%2BPC9zdmc%2B&logoColor=white"></a><br>
+  <a href="https://apps.microsoft.com/detail/XPDF7DMQV1VL5G"><img alt="Скачать - Microsoft Store" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-Microsoft%20Store-0067B8?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTAgMGgxMS40djExLjRIMHpNMTIuNiAwSDI0djExLjRIMTIuNnpNMCAxMi42aDExLjRWMjRIMHpNMTIuNiAxMi42SDI0VjI0SDEyLjZ6Ii8%2BPC9zdmc%2B&logoColor=white"></a>
   <a href="https://glab.duckmartians.info/download/studio/mac-arm64"><img alt="Скачать - macOS (Apple Silicon)" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-macOS%20Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white"></a>&nbsp;
   <a href="https://glab.duckmartians.info/download/studio/mac-intel"><img alt="Скачать - macOS (Intel)" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-macOS%20Intel-555555?style=for-the-badge&logo=apple&logoColor=white"></a>
-  <a href="https://duckspace.net/en/g-labs-studio/"><img alt="duckspace.net" src="https://img.shields.io/badge/Website-duckspace.net-E8590C?style=for-the-badge"></a>
+  <a href="https://duckspace.net/en/g-labs-studio/"><img alt="Сайт" src="https://img.shields.io/badge/%D0%A1%D0%B0%D0%B9%D1%82-duckspace.net-E8590C?style=for-the-badge"></a>
 </p>
 
 <p align="center"><a href="https://duckspace.net/en/g-labs-studio/"><img alt="G-Labs Studio - Every AI platform and creative tool in one app" src="../../docs/screenshots/en/cover.webp" width="860"></a></p>
 
-<p align="center"><b><a href="https://duckspace.net/en/g-labs-studio/">duckspace.net/en/g-labs-studio</a></b></p>
+Приложение для пакетной генерации изображений и видео с ИИ на 8 платформах (Google Flow, Vids, Pics, GPT Image, Meta Vibes, Meta Muse, Grok, Dreamina) плюс 19 инструментов: Flow Agent, workflow, монтаж видео, удаление логотипов, MCP &amp; REST API для ИИ-агентов.
+
+**Полное руководство, скриншоты и видео: [duckspace.net/en/g-labs-studio](https://duckspace.net/en/g-labs-studio/)**
 
 ---
 
-## Установка
+## Начало работы
 
-### Шаг 1 - Выберите правильную сборку для вашего компьютера
+### Скачать
 
 Скачайте последнюю версию из **[duckspace.net](https://duckspace.net/g-labs-studio/)** и выберите файл, подходящий вашему компьютеру:
 
@@ -53,7 +55,7 @@
 
 > Сборка **Intel** всё равно запустится на Mac с чипом Apple (только медленнее), но сборка **arm64** **не откроется** на Intel Mac - поэтому выбирайте правильную.
 
-### Шаг 2 - Установка
+### Установка
 
 <details open>
 <summary><b>🪟 На Windows</b></summary>
@@ -78,17 +80,7 @@
 
 </details>
 
-### Шаг 3 - Войдите и выберите план
-
-**Вам нужен аккаунт G-Labs.** Откройте приложение, войдите через Google и выберите план. Планы (**BASIC / PLUS / MAX**) открывают разные инструменты и модели; купить можно прямо в приложении. Один аккаунт работает **на одной машине одновременно** - вход в другом месте выходит из предыдущей машины. Значок в левом нижнем углу боковой панели показывает ваш текущий уровень. Нужно несколько устройств одновременно? Можно купить план **Team** (цена растёт с числом добавленных устройств).
-
-> **Только что перешли со старой версии?** Новая версия **не** переносит ваши аккаунты. Нужно **заново войти во все аккаунты** (Google/Flow, ChatGPT, Meta…) в новой G-Labs Studio.
-
-Приложение **обновляется само**: при запуске проверяет GitHub Releases и может скачать и установить новую версию прямо из приложения.
-
----
-
-## Первый запуск
+### Первые шаги
 
 1. **Откройте приложение и войдите через Google.** Значок уровня (внизу слева: **BASIC / PLUS / MAX**) подтверждает ваш план.
 2. **Подключите аккаунты для инструментов, которыми будете пользоваться** (**Настройки** → соответствующая вкладка аккаунтов):
@@ -103,11 +95,11 @@
 
 В заголовке каждой страницы есть живая **строка состояния** - *Выполняется · В очереди · Готово · Ошибка · Аккаунты* - чтобы вы видели весь пакет одним взглядом. Нажмите **В очереди**, чтобы открыть менеджер очереди, **Аккаунты** - чтобы перейти к настройкам аккаунтов.
 
+[Смотреть видеоурок](https://www.youtube.com/watch?v=XFCw-pKBBZw&list=PLGHIReR0l_N0-c4wAJ518BNyEvsPnhCn_)
+
 ---
 
 ## Возможности
-
-![G-Labs Studio](../screenshots/en/flow-image.webp)
 
 - **Все крупные генераторы в одном приложении** - Google Flow (изображения + видео), Google Vids, Google Pics, GPT Image, Meta Vibes, Meta Muse, Dreamina и Grok, каждый на своей странице с моделями и соотношениями сторон, которые поддерживает провайдер.
 - **Создано для пакетной работы** - вставьте список промптов (по одному на строку) или импортируйте `.txt`/Excel; каждый промпт становится строкой. Референсные изображения автоматически сопоставляются по имени файла. Запускайте весь список с выбранным вами числом параллельных потоков.
@@ -121,31 +113,33 @@
 - **Жалобы прямо в приложении** - кнопка **Пожаловаться** на каждой странице генерации отправляет жалобу на неприемлемые изображения или видео, созданные ИИ, а **Сообщить об ошибке** на вкладке журналов отправляет команде последние журналы.
 - **Светлая / тёмная тема**, интерфейс с учётом уровня и **16 языков**.
 
----
-
-## Страницы
-
 ### 🖼 Flow Изображение - генерация изображений Google Flow
 
-![Flow Изображение](../screenshots/en/flow-image.webp)
+<img alt="G-Labs Studio: Flow Изображение" src="../screenshots/en/flow-image.webp" width="760">
 
 Пакетная генерация изображений с **Nano Banana 3 / 2.1 / 2 Lite**. Выберите модель, соотношение сторон и разрешение (**1K / 2K / 4K** - 2K/4K используют апскейлер модели), задайте, сколько строк выполняется одновременно, и задержку между ними. Вставьте промпты (или импортируйте файл), прикрепите референсные изображения к строкам (перетащите папку - они автоматически сопоставятся по имени файла) и используйте `@name`, чтобы подтянуть персонажа. Переключатель **Показывать логотип Veo / Gemini** (по умолчанию выключен) общий со страницей Flow Видео. **Run** отправляет весь список в очередь. Доступно 14 соотношений сторон, от 8:1 до 1:8 (включая 21:9, 3:2, 5:4, 4:5, 2:3).
 
 ### 🎬 Flow Видео - Veo &amp; Omni Flash
 
-![Flow Видео](../screenshots/en/flow-video.webp)
+<img alt="G-Labs Studio: Flow Видео" src="../screenshots/en/flow-video.webp" width="760">
 
 Три вкладки: **Текст / Кадр → Видео** (текстовый промпт или начальный/конечный кадры), **Изображение / Видео компоненты → Видео** (референсные изображения или референсное видео) и **Цепочка сцен → Видео**. Модели: **Veo 3.1 Fast / Lite / Quality** и **Omni Flash**. Выберите соотношение сторон, апскейл (720p / 1080p / 4K) и seed. Наведите курсор на **?** на панели вкладок для понятного объяснения различия кадров и компонентов.
 
+### 💬 Flow Agent
+
+Общайтесь с ИИ-агентом Google Flow, чтобы создавать и редактировать изображения и видео обычными словами: одно сообщение даёт полный набор кадров товара или персонажа с разных ракурсов. Несколько аккаунтов работают параллельно, **Run a batch** отправляет по одной команде на строку, **Step sequence** выстраивает цепочку правок, а `@name` подключает референсные изображения. Скачанные изображения и видео приходят без логотипа Flow.
+
+<img alt="G-Labs Studio: Flow Agent" src="../../docs/screenshots/en/flow-agent.webp" width="760">
+
 ### 📽 Google Vids
 
-![Google Vids](../screenshots/en/vids.webp)
+<img alt="G-Labs Studio: Google Vids" src="../screenshots/en/vids.webp" width="760">
 
 Создавайте видео с вашим аккаунтом Google на трёх вкладках: **Текст → Видео**, **Изображение → Видео** (одно начальное изображение) и **Компоненты → Видео** (до 3 изображений-компонентов). Выберите горизонтальную/вертикальную ориентацию, 720p / 1080p и длительность 3-10 секунд - или добавьте в промпт тег вроде `[4s]`, чтобы задать каждой строке свою длину. Готовые видео можно апскейлить до 1080p прямо из таблицы. У каждого аккаунта есть квота, измеряемая в секундах видео; добавьте больше аккаунтов, чтобы работать быстрее. Логотип Gemini ✦ на загруженных видео (720p / 1080p) удаляется автоматически, если вы не включите **Показывать логотип Gemini**.
 
 ### 🖼 Google Pics
 
-![Google Pics](../screenshots/en/pics.webp)
+<img alt="G-Labs Studio: Google Pics" src="../screenshots/en/pics.webp" width="760">
 
 Две вкладки: **Текст → Изображение** и **Изображение → Изображение** с **до 14 референсными изображениями** (персонажи, объекты, сцены, стиль). За каждый запуск Google возвращает 3-9 изображений; **Сохранять изображений за запуск** определяет, сколько оставить (1-4 или все). 10 соотношений сторон, включая 21:9, 3:2 и 5:4. Каждый запуск расходует 1 запуск Google Pics независимо от числа изображений; промпт, отклонённый политикой контента, ничего не стоит. Pics использует те же **Аккаунты Google**, что и Google Vids.
 
@@ -153,43 +147,43 @@
 
 ### ✨ GPT Image - OpenAI
 
-![GPT Image](../screenshots/en/gpt-image.webp)
+<img alt="G-Labs Studio: GPT Image" src="../screenshots/en/gpt-image.webp" width="760">
 
 Генерируйте с OpenAI **GPT Image**, используя ваш аккаунт ChatGPT, с до 5 референсными изображениями. Выберите соотношение сторон (10 вариантов, включая 21:9, 4:5 и **custom** - где вы пишете соотношение прямо в промпте), качество, режим промпта, уровень рассуждения и веб-поиск.
 
 ### 🎨 Meta Vibes
 
-![Meta Vibes](../screenshots/en/vibes.webp)
+<img alt="G-Labs Studio: Meta Vibes" src="../screenshots/en/vibes.webp" width="760">
 
 Создавайте изображения и видео в Meta Vibes на четырёх вкладках: **Текст → Изображение**, **Текст → Видео**, **Изображение → Изображение** (изображения персонажа / сцены / стиля) и **Изображение → Видео** (начальный / конечный кадр). Постановка в очередь и загрузка - автоматически.
 
 ### 🤖 Grok Imagen
 
-![Grok Imagen](../screenshots/en/grok.webp)
+<img alt="G-Labs Studio: Grok Imagen" src="../screenshots/en/grok.webp" width="760">
 
 Текст → Изображение, Изображение → Изображение, Текст → Видео и Изображение → Видео через Grok Imagine (ваша авторизованная вкладка `grok.com` через расширение Auth Helper). Для изображений доступно **8 соотношений сторон** (в т. ч. 4:3, 21:9, 5:2); видео рендерится в **480p / 720p / 1080p**. Изображение → Видео имеет два режима: **Первый кадр** (изображение открывает клип) и **Референсы** (до 14 направляющих изображений).
 
 ### 🌙 Dreamina
 
-![Dreamina](../screenshots/en/dreamina.webp)
+<img alt="G-Labs Studio: Dreamina" src="../screenshots/en/dreamina.webp" width="760">
 
 Пакетная генерация изображений и видео в Dreamina на ваших собственных аккаунтах - три вкладки (Текст | Изображение → Изображение, Текст | Изображение → Видео, Компоненты → Видео), с поддержкой запусков Unlimited в Dreamina.
 
 ### 🪄 Meta Muse
 
-![Meta Muse](../screenshots/en/muse.webp)
+<img alt="G-Labs Studio: Meta Muse" src="../screenshots/en/muse.webp" width="760">
 
 Пакетная генерация изображений и видео в Meta Muse на ваших собственных аккаунтах, в той же таблице с очередью, что и на других страницах.
 
 ### 👤 Персонажи
 
-![Персонажи](../screenshots/en/characters.webp)
+<img alt="G-Labs Studio: Персонажи" src="../screenshots/en/characters.webp" width="760">
 
 Соберите многоразовый актёрский состав: референсное изображение, голос (один из готовых голосов Flow, с необязательным описанием подачи) и заметки о внешности/характере. Отметьте их через `@name` в промптах Flow Изображение, Flow Видео и Google Vids, и генерация сохранит эту идентичность (голос используется только Flow Видео; Google Vids использует изображение).
 
 ### 🔗 Workflow
 
-![Workflow](../screenshots/en/workflow.webp)
+<img alt="G-Labs Studio: Workflow" src="../screenshots/en/workflow.webp" width="760">
 
 Визуальный холст узлов. Кликните правой кнопкой по сокету узла - меню предложит только подходящие узлы; выберите один, и он соединится сам. Есть узлы для Flow Изображение, Flow Видео, Grok, Meta и GPT Image. Соедините промпт → изображение → видео → **Извлечь кадр** → следующее видео и используйте **Склеить видео**, чтобы объединить два клипа (обрежьте каждый конец, выберите переход). Сохраняйте/загружайте весь граф как файл `.json` (формат: [`WORKFLOW_JSON_SPEC.md`](../../WORKFLOW_JSON_SPEC.md)); **Run Flow** выполняет его от начала до конца.
 
@@ -199,39 +193,62 @@
 
 **Редактор видео** - таймлайн для видео, субтитров SRT и аудио: обрезка, разделение, перестановка, автоподгонка, затем экспорт одного готового видео.
 
-![Редактор видео](../screenshots/en/vt-video.webp)
+<img alt="G-Labs Studio: Редактор видео" src="../screenshots/en/vt-video.webp" width="760">
 
 **Слайд-шоу из изображений по субтитрам** - загрузите изображения и файл `.srt`; каждое изображение автоматически сопоставляется со строкой субтитров, с эффектами движения, наложениями и оформлением субтитров.
 
-![Слайд-шоу из изображений по субтитрам](../screenshots/en/vt-slideshow.webp)
+<img alt="G-Labs Studio: Слайд-шоу из изображений по субтитрам" src="../screenshots/en/vt-slideshow.webp" width="760">
 
 **Разрезать видео на фрагменты** - по числу частей, фиксированной или случайной длине, списку временных меток или списку диапазонов A-B; один файл или целый пакет, с ускорением на GPU, если доступно.
 
-![Разрезать видео на фрагменты](../screenshots/en/vt-slicer.webp)
+<img alt="G-Labs Studio: Разрезать видео на фрагменты" src="../screenshots/en/vt-slicer.webp" width="760">
 
 **Извлечь кадры из видео** - по общему количеству, временному интервалу, интервалу кадров или движению; один файл или целая папка.
 
-![Извлечь кадры из видео](../screenshots/en/vt-extractor.webp)
+<img alt="G-Labs Studio: Извлечь кадры из видео" src="../screenshots/en/vt-extractor.webp" width="760">
 
 **Удалить логотип с видео** - удаляет логотип ✦ с видео Google Vids в 720p и 1080p (горизонтальных или вертикальных), с предпросмотром до/после в приложении. Видео без логотипа пропускаются; оригиналы сохраняются, а результаты записываются как `<имя>_nologo.mp4`.
 
-![Удалить логотип с видео](../screenshots/en/vt-logo.webp)
+<img alt="G-Labs Studio: Удалить логотип с видео" src="../screenshots/en/vt-logo.webp" width="760">
 
 ### 🔍 Апскейл изображений
 
-![Апскейл изображений](../screenshots/en/upscaler.webp)
+<img alt="G-Labs Studio: Апскейл изображений" src="../screenshots/en/upscaler.webp" width="760">
 
 Увеличивайте и повышайте резкость изображений прямо на своём компьютере - добавьте отдельные изображения или целую папку, выберите ИИ-модель (Real-ESRGAN, UltraSharp, Remacri…) и масштаб 2x-8x, следите за прогрессом по каждой строке и сравнивайте до/после.
 
-### 🌐 MCP & REST API
+### 🌐 MCP &amp; REST API
 
-![MCP & REST API](../screenshots/en/webhook.webp)
+<img alt="G-Labs Studio: MCP &amp; REST API" src="../screenshots/en/webhook.webp" width="760">
 
 Позвольте ИИ-агентам и инструментам автоматизации управлять приложением (план MAX). **MCP:** запустите сервер, скопируйте однострочный промпт со страницы в Claude Code, Codex, Cursor или Claude Desktop, и агент сам настроит подключение к `/mcp`, а затем будет создавать изображения и видео по вашим словам. **REST API:** n8n, Make, Zapier или ваши скрипты отправляют задачи POST на `/api/image/generate`, `/api/video/generate`, `/api/grok/generate`, `/api/meta/generate`, `/api/openai/generate` или `/api/upscale/generate`, затем опрашивают `/api/status/<id>`. Полный справочник: [`WEBHOOK_INTEGRATION.en.md`](../../WEBHOOK_INTEGRATION.en.md).
 
 ---
 
-## Где что хранится
+## Планы
+
+**Вам нужен аккаунт G-Labs.** Откройте приложение, войдите через Google и выберите план. Планы (**BASIC / PLUS / MAX**) открывают разные инструменты и модели; купить можно прямо в приложении. Один аккаунт работает **на одной машине одновременно** - вход в другом месте выходит из предыдущей машины. Значок в левом нижнем углу боковой панели показывает ваш текущий уровень. Нужно несколько устройств одновременно? Можно купить план **Team** (цена растёт с числом добавленных устройств).
+
+> **Только что перешли со старой версии?** Новая версия **не** переносит ваши аккаунты. Нужно **заново войти во все аккаунты** (Google/Flow, ChatGPT, Meta…) в новой G-Labs Studio.
+
+Приложение **обновляется само**: при запуске проверяет GitHub Releases и может скачать и установить новую версию прямо из приложения.
+
+---
+
+## Требования и подробности
+
+| | |
+|---|---|
+| **Операционная система** | Windows 10/11 64-бит · macOS Apple Silicon · macOS Intel |
+| **Необходимо** | Google Chrome |
+| **Сеть и аккаунты** | Подключение к интернету. Ваш аккаунт (вход через Google) и собственный аккаунт в каждом сервисе, которым вы пользуетесь. |
+| **Языки** | 16 языков, включая английский и вьетнамский |
+| **Версия** | Кнопка скачивания всегда ведёт на последнюю сборку · приложение обновляется само |
+| **Примечание по установке** | В Windows установщик подписан цифровой подписью DUCKMARTIANS (если для новой версии всё же появится SmartScreen, нажмите *More info → Run anyway*); в macOS в первый раз щёлкните правой кнопкой → *Open*. |
+
+---
+
+## Где хранятся данные
 
 | Что | macOS | Windows |
 |---|---|---|
@@ -257,3 +274,67 @@
 **macOS сообщает, что приложение повреждено / не может быть открыто** - оно пока не подписано Apple. Откройте через правый клик → **Open** в первый раз или выполните `xattr -dr com.apple.quarantine "/Applications/G-Labs Studio.app"`.
 
 **Обновление не установилось** - скачайте последнюю сборку вручную из раздела [duckspace.net](https://duckspace.net/g-labs-studio/).
+
+---
+
+## Частые вопросы
+
+**Можно ли пользоваться бесплатно?**<br>
+Да - план Basic даёт 1 поток, до 5 промптов, базовые функции Flow Изображение/Видео и пробный доступ к Google Vids и Google Pics (текст в видео / изображение). Для пакетных запусков, полных Vids и Pics, GPT Image, Meta Vibes, Meta Muse, Grok и Dreamina нужен Plus или Max.
+
+**Приложение само генерирует изображения и видео?**<br>
+Нет. G-Labs Studio не запускает модели ИИ; оно автоматизирует действия в аккаунтах Google, ChatGPT, Meta, Grok и Dreamina, в которые вы вошли. Их квоты и кредиты действуют как обычно.
+
+**На скольких компьютерах работает один аккаунт?**<br>
+На одном компьютере одновременно - вход на новом завершает сеанс на старом. Если нужно несколько компьютеров сразу, купите план Team по числу мест.
+
+**Какую версию для Mac скачать?**<br>
+Откройте меню Apple → About This Mac: «Chip Apple M…» означает Apple Silicon, «Processor Intel» - Intel.
+
+**Grok не запускается?**<br>
+Установите расширение Auth Helper (Настройки → Grok) и войдите на grok.com в Chrome.
+
+**Куда попадают мои данные?**<br>
+Промпты, изображения, видео и настройки остаются на вашем компьютере. Сервер лицензий получает только ваш email, идентификатор устройства и ваш план. См. [Политику конфиденциальности](https://duckspace.net/privacy.html#en).
+
+**Где сохраняются результаты?**<br>
+По умолчанию в `Documents/G-Labs Studio/output` - по одной папке на страницу и по одной подпапке на каждый запуск; изменить это можно в поле папки сохранения на каждой странице.
+
+**Где посмотреть цены и оплатить?**<br>
+Цены и оплата - прямо в приложении (Настройки → Оплата). План активируется на аккаунте Google, под которым вы вошли.
+
+**Что будет, когда план закончится?**<br>
+Планы никогда не продлеваются автоматически. Когда план заканчивается, приложение возвращается к Basic; ваши данные и результаты остаются на компьютере. Продлить можно в любое время - сроки суммируются.
+
+**Можно ли перейти с Plus на Max?**<br>
+Да. При переходе посреди срока вы платите только разницу, рассчитанную по оставшимся дням текущего плана.
+
+**Входят ли в планы другие приложения?**<br>
+Да: в каждый платный план входит [G-Labs Voiceover](https://duckspace.net/en/voiceover/), а в Max - ещё и [G-Labs Story Machine](https://duckspace.net/en/story-machine/); просто войдите под тем же аккаунтом.
+
+**Можно ли вернуть деньги?**<br>
+Да, в течение первых 24 часов после оплаты, если лицензией почти не пользовались, - сначала попробуйте бесплатный план Basic. Подробности в [Политике возврата](https://duckspace.net/refunds.html#en).
+
+---
+
+## Документация
+
+- [Подробное руководство (на английском)](../../docs/GUIDE.md)
+- [Справочник по MCP и REST API (на английском)](../../WEBHOOK_INTEGRATION.en.md)
+- [Формат JSON для Workflow (на английском)](../../WORKFLOW_JSON_SPEC.md)
+
+---
+
+## Другие инструменты
+
+- [G-Labs Story Machine](https://duckspace.net/en/story-machine/)
+- [G-Labs Voiceover](https://duckspace.net/en/voiceover/)
+- [Auto Flow](https://duckspace.net/en/auto-flow/)
+- [G-Labs Voice Studio](https://duckspace.net/en/voice-studio/)
+- [Все приложения](https://duckspace.net/en/apps/)
+
+---
+
+<p align="center"><a href="https://duckspace.net/en/">duckspace.net</a> · <a href="https://www.youtube.com/@duckmartians">YouTube</a> · <a href="https://t.me/+eXFkN4vi1Tg3Zjg9">Telegram</a></p>
+
+<sub>G-Labs Studio - независимое программное обеспечение, не связанное с Google, OpenAI, Meta, xAI или ByteDance, не спонсируемое и не одобренное ими. Google Flow, Google Vids, Veo, Nano Banana, ChatGPT, GPT Image, Meta Vibes, Meta Muse, Grok и Dreamina - товарные знаки соответствующих владельцев. Вы сами отвечаете за соблюдение условий каждого сервиса.</sub>
