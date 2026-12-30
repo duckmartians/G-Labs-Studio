@@ -35,6 +35,9 @@ Tài liệu dài; không cần đọc hết. Tìm việc của bạn ở cột t
 | Meta Vibes | `POST /api/meta/generate` | §5.4, §6.2 |
 | GPT Image | `POST /api/openai/generate` | §5.5 |
 | Image Upscaler | `POST /api/upscale/generate` | §5.6 |
+| Flow Agent | `POST /api/agent/chat` | §5.12 |
+| Xoá nền, tách lớp ảnh (Flow) | `POST /api/image/generate`, `mode` `remove_background` / `split_layers` | §5.13 |
+| Kéo dài video (Flow), danh sách giọng | `POST /api/video/generate`, `mode` `extend`; `GET /api/voices` | §5.13 |
 | Thư viện nhân vật, upload trước | `/api/characters`, `/api/preupload` | §5.8, §5.9, §6.3 |
 
 **Theo câu hỏi**
@@ -143,7 +146,7 @@ Bạn là AI agent (Antigravity, Claude Code, Cursor, Codex...) được ngườ
 > Có từ bản 6.0.9 (bản build từ 05/12/2026; bản 6.0.9 cài trước ngày đó cần tải lại). Trong app: trang **MCP & REST API** (tên cũ: Webhook API).
 
 G-Labs Studio có sẵn một **máy chủ MCP** (Model Context Protocol) ngay trên máy chủ REST: cùng cổng, cùng API key,
-cùng hàng chờ. AI agent (Claude Code, Codex, Cursor, Claude Desktop...) nối vào là có sẵn 16 công cụ để tạo ảnh, tạo
+cùng hàng chờ. AI agent (Claude Code, Codex, Cursor, Claude Desktop...) nối vào là có sẵn 24 công cụ để tạo ảnh, tạo
 video, nâng cấp ảnh và lấy kết quả, không phải viết một dòng HTTP nào. Phần REST ở các mục đánh số bên dưới vẫn giữ
 nguyên; MCP chỉ là một cách gọi khác tới đúng những việc đó.
 
@@ -235,6 +238,26 @@ Máy chủ nghe ở một địa chỉ khác `127.0.0.1` (mạng nội bộ) th�
 | `get_task` | Trạng thái một task và file kết quả | `GET /api/status/{task_id}` |
 | `list_tasks` | Các task gần đây | `GET /api/tasks` |
 | `stop_task` | Dừng **một** task đang chờ / đang chạy | `POST /api/stop/{task_id}` |
+
+Bốn công cụ xử lý ảnh, video đã có và chọn giọng (từ bản 6.3.3, chi tiết ở §5.13):
+
+| Công cụ | Việc | REST tương đương |
+|---|---|---|
+| `remove_background` | Xoá nền một ảnh, ra PNG trong suốt. `image_path` (bắt buộc), `note` | `POST /api/image/generate`, `mode: "remove_background"` |
+| `split_image_layers` | Tách một ảnh thành lớp. `image_path` (bắt buộc), `format` (`png` / `svg`), `note` | `POST /api/image/generate`, `mode: "split_layers"` |
+| `extend_video` | Kéo dài video Flow đã tạo. `clip_id`, `prompt` (bắt buộc), `seconds`, `video_index`, `reference_images` | `POST /api/video/generate`, `mode: "extend"` |
+| `list_voices` | Các giọng của Flow Video và cách gán giọng cho nhân vật | `GET /api/voices` |
+
+Bốn công cụ điều khiển **Flow Agent** (từ bản 6.3.3, chi tiết ở §5.12):
+
+| Công cụ | Việc | Tương đương REST |
+|---|---|---|
+| `agent_accounts` | Tài khoản nào rảnh / bận, hạn mức Tư duy sâu | `GET /api/agent/accounts` |
+| `agent_send` | Giao một việc cho một tài khoản, chat tiếp, duyệt kế hoạch | `POST /api/agent/chat` |
+| `agent_answer` | Trả lời câu hỏi, duyệt tiêu tín dụng | `POST /api/agent/answer/{task_id}` |
+| `agent_sessions` | Danh sách phiên / đọc một phiên | `GET /api/agent/sessions` |
+
+`get_task` theo dõi lượt của agent và trả về ngay khi agent đang chờ trả lời.
 
 Tham số chính:
 
@@ -425,6 +448,8 @@ client trên trình duyệt cũng dùng được.
 | `POST` | `/api/meta/generate`  | ✅ | Đưa task **Meta AI** (ảnh/video) vào hàng đợi |
 | `POST` | `/api/openai/generate` | ✅ | Đưa task **OpenAI GPT Image** vào hàng đợi (model mặc định của máy chủ, hiện là GPT-6 Luna) |
 | `POST` | `/api/upscale/generate` | ✅ | Nâng cấp ảnh bằng engine **Real-ESRGAN chạy local** |
+| `POST` | `/api/agent/chat`, `/api/agent/answer/{task_id}` | ✅ | Giao việc cho **Flow Agent** / trả lời agent (§5.12) |
+| `GET`  | `/api/agent/accounts`, `/api/agent/sessions[/{id}]` | ✅ | Tình trạng từng tài khoản / các phiên của **Flow Agent** (§5.12) |
 | `GET`  | `/api/status/{task_id}` | ✅ | Hỏi trạng thái task; trả kết quả hoặc lỗi |
 | `GET`  | `/api/result/{task_id}` | ✅ | Lấy kết quả (chỉ khi đã `completed`) |
 | `GET`  | `/api/files/{filename}` | ❌ | Tải file kết quả đã tạo |
@@ -432,7 +457,7 @@ client trên trình duyệt cũng dùng được.
 | `GET`  | `/api/accounts` | ✅ | **Tài khoản dùng được + số luồng từng nền tảng** (cũng là `/v1/accounts`, từ bản 6.0.4) - xem §7 |
 | `GET`  | `/api/models` | ✅ | **Danh mục model mọi trang** theo dạng OpenAI (cũng là `/v1/models`, `/v1/models/{id}`) - xem §7 |
 | `POST` | `/api/stop` | ✅ | **Dừng** mọi task đang chờ / đang chạy — hoặc một task: `/api/stop/{task_id}` hay body `{"task_id": "..."}`. Chỉ cần API key (không kiểm tra gói MAX), nên client luôn huỷ được. |
-| `POST` | `/mcp` | ✅ | Máy chủ **MCP** cho AI agent: 16 công cụ trên cùng hàng chờ (xem mục MCP) |
+| `POST` | `/mcp` | ✅ | Máy chủ **MCP** cho AI agent: 24 công cụ trên cùng hàng chờ (xem mục MCP) |
 | `GET`  | `/mcp/setup?key=...` | ✅ | Trang hướng dẫn cho agent tự cài MCP (khoá ở tham số `key` hoặc header) |
 | `GET`  | `/api/setup?key=...` | ✅ | Bản hướng dẫn REST ngắn cho AI agent (trang **MCP & REST API** → khối REST API → tab AI agent chép sẵn câu prompt) |
 | `POST` | `/v1/images/generations` | ✅ | Tạo ảnh **theo chuẩn OpenAI** (chờ xong, trả `url` / `b64_json`) - xem §12 |
@@ -441,6 +466,7 @@ client trên trình duyệt cũng dùng được.
 | `GET`  | `/v1/videos`, `/v1/videos/{id}`, `/v1/videos/{id}/content` | ✅ | Danh sách / trạng thái / tải video **theo chuẩn OpenAI** - §12 |
 | `DELETE` | `/v1/videos/{id}` | ✅ | **Chuẩn OpenAI**: dừng video và bỏ khỏi danh sách - §12 |
 | `GET`  | `/api/characters` | ✅ | Liệt kê **thư viện nhân vật** (§5.8) |
+| `GET`  | `/api/voices` | ✅ | Liệt kê **30 giọng** của Flow Video: `id`, `tag`, giới tính, chất giọng, cao độ (§5.13) |
 | `GET`  | `/api/characters/{name}` | ✅ | Một nhân vật (tên không phân biệt hoa thường, mã hoá URL) |
 | `GET`  | `/api/characters/{name}/image` | ✅ | Ảnh của nhân vật (cũng cần API key) |
 | `POST` | `/api/characters` | ✅ | Thêm nhân vật (tên, ảnh, giọng có sẵn, ghi chú) → `201` |
@@ -562,7 +588,7 @@ file (`image/png`, `image/jpeg`, `video/mp4`, …). File lưu nội bộ trên m
 
 Mọi body đều là JSON. `prompt` là **bắt buộc** cho mọi endpoint tạo nội dung; prompt
 rỗng/thiếu sẽ làm task thất bại với lỗi `Missing required field: prompt`. Ngoại lệ duy
-nhất là `/api/upscale/generate` (§5.6) — nhận ảnh, không có prompt.
+nhất là `/api/upscale/generate` (§5.6), nâng cấp clip đã có, xoá nền và tách lớp ảnh (§5.13).
 
 **Trần kích thước body: 50 MB** cho mọi endpoint. Base64 làm dữ liệu nhị phân phình
 ~4/3, nên một request chứa được khoảng 37 MB dữ liệu ảnh thô. Vượt trần thì chính lệnh
@@ -768,7 +794,7 @@ Ví dụ Dreamina - ảnh tham chiếu có `@tag`:
 | `reference_images` | array | ❌ | `[]` | Tối đa **3** ảnh base64 (Veo); **Omni Flash 1.2 `components` tối đa 10** (có `reference_video` thì tối đa **5**). **Bắt buộc khi `mode != text_to_video`** — riêng `components` có thể thay bằng `reference_video`, hoặc chỉ `@Tên` của nhân vật trong thư viện khi đang dùng nhân vật (§6.3). Mỗi ảnh có thể kèm `name` để gắn theo `@tên` trong prompt — Veo (§6.1). |
 | `reference_video` | string/object | ❌ | — | **Chỉ Omni Flash + mode `components`** — luồng **edit video**: clip (≤ **15s**) được dựng lại theo prompt, có thể kèm tối đa 5 ảnh thành phần. Nhận chuỗi base64/data-URI (`data:video/mp4;base64,...`) hoặc `{"path": "...", "name": "..."}` (file có sẵn trên máy chạy app). Luôn xuất **720p** (không dùng cùng `"360p"`). Clip dài quá 15s bị từ chối — cắt trước khi gửi. |
 | `resolution` | array | ❌ | `["720p"]` | Bất kỳ `"360p"`, `"720p"`, `"1080p"`, `"4K"`. **`360p` chỉ có ở Omni Flash** (server config quyết định) — bản gốc tạo ở 360p, rẻ credit hơn; **nguồn 360p chỉ upscale được lên 720p** nên tổ hợp hợp lệ là `["360p"]` hoặc `["360p", "720p"]` (kèm `1080p`/`4K` sẽ bị từ chối). `1080p`/`4K` tạo bằng upscale từ nguồn 720p; **chỉ `4K` cần tài khoản ULTRA**. Giá trị sai → `720p`. Mỗi độ phân giải tạo ra một file: `results` trả **mọi** độ phân giải đã yêu cầu theo thứ tự xử lý (trước 07/10/2026 chỉ trả file của độ phân giải cuối). |
-| `voice` | string | ❌ | `""` | Tên giọng (chữ thường). Chỉ dùng ở mode `components`. |
+| `voice` | string / array | ❌ | `""` | Mã giọng chữ thường (`"aoede"`) hoặc danh sách mã. Dùng ở mode `components` và `extend`. Muốn gán giọng cho **đúng người** thì viết ngay trong prompt: `@mia (voice: @Achernar) nói: ...` (§5.13). Số giọng tối đa mỗi video: `max_voices` trong `GET /v1/models` (Omni Flash 1.2: 5, Veo 3.1 Lite: 1); phần vượt quá không được gửi. |
 | `video_length` | int | ❌ | (mặc định model) | Độ dài clip (giây). Veo: `4`/`6`/`8`; Omni Flash 1.2: `3`–`15` (`11`–`15` cần gói Google AI trả phí; `start_end_image` quá 10s thì chỉ dùng ảnh đầu, giống web Flow). Mode `components` của Veo chỉ chạy `8` (giá trị khác → 8s). Giá trị không hỗ trợ → dùng mặc định (8s). **Veo `4`/`6` cần tài khoản ULTRA** (Omni Flash không cần); không có tài khoản ULTRA (Veo `4`/`6`) hoặc không có tài khoản trả phí (Omni Flash 1.2 `11`–`15`) → dùng mặc định 8s. Luồng edit (`reference_video`) bỏ qua trường này — độ dài theo clip gốc. |
 | `count` | int | ❌ | `1` | **Veo / Omni Flash** (từ bản 6.3.0): số video mỗi prompt, số nguyên **1-4**; một tác vụ, một tài khoản, mọi tệp nằm trong `results`. Ngoài khoảng → `400 INVALID_COUNT`. `meta_muse` và `dreamina` có `count` riêng (xem ghi chú từng dịch vụ bên dưới). |
 | `clip_id` | string | ❌ | — | **Veo / Omni Flash** (từ bản 6.3.0): nâng cấp clip của một task đã xong. Task tạo video Flow hoàn thành trả `meta.clip_id` và `meta.upscale_available`; gửi `{"model": "<model Flow>", "mode": "upscale", "clip_id": "<meta.clip_id>", "resolution": "1080p"}` (`1080p` hoặc `4K`; `720p` cho clip 360p). Không cần `prompt`. Chạy trên đúng tài khoản đã tạo clip, trong phiên ứng dụng đang mở. Lỗi: `400 UNKNOWN_CLIP`, `400 INVALID_RESOLUTION`, `400 ALREADY_UPSCALED`, `409 CLIP_ACCOUNT_UNAVAILABLE` (tài khoản đó đang tắt), `503 RUNTIME_CONFIG`. |
@@ -1545,6 +1571,144 @@ Cũng từ 6.2.0: mọi endpoint nhận `Authorization: Bearer YOUR_API_KEY` bê
 Dùng nó để quyết định tài khoản nào (và do đó proxy / IP nào) tạo loại nội dung nào.
 
 ---
+
+### 5.12 Flow Agent - `/api/agent/*` (từ bản 6.3.3)
+
+Điều khiển trang **Flow Agent** từ ngoài: giao việc cho từng tài khoản Google, trả lời câu hỏi của agent, duyệt kế hoạch,
+lấy file về. Lệnh đi vào đúng hàng chờ của trang, nên cuộc trò chuyện hiện ngay trong ứng dụng. Cần API key và gói MAX.
+
+Mỗi tài khoản chạy **một lượt một lúc**; các tài khoản khác nhau chạy **song song**. Muốn chia việc: gửi mỗi tài khoản rảnh
+một lệnh. Gửi thêm cho tài khoản đang bận thì lệnh xếp hàng.
+
+| Lệnh | Việc |
+|---|---|
+| `GET /api/agent/accounts` | Từng tài khoản: `state` = `free` / `busy` / `resting` / `off`, `task_id` đang chạy (`null` = người dùng bấm trong ứng dụng), phiên đang mở, `deep_quota`. Kèm `modes`, `image_models`, `video_models`, `defaults`. Thêm `?refresh_quota=1` để hỏi Google hạn mức Tư duy sâu (chạy ở nền, gọi lại sau vài giây) |
+| `POST /api/agent/chat` | Gửi một lượt chat → `202` + `task_id` |
+| `POST /api/agent/answer/{task_id}` | Trả lời lượt đang chờ |
+| `GET /api/agent/sessions?account=` | Các phiên đã lưu |
+| `GET /api/agent/sessions/{session_id}` | Nội dung một phiên: tin nhắn, kế hoạch, file |
+
+**Body của `POST /api/agent/chat`** (trường lạ → `400 INVALID_FIELD`)
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| `prompt` | string | Bắt buộc, trừ khi có `plan_action`. `@tag` của Kho ảnh trên trang vẫn dùng được |
+| `account` | string | Tài khoản chạy. Bỏ trống = tài khoản rảnh đầu tiên |
+| `session_id` | string | Chat tiếp phiên này. Bỏ trống = mở phiên mới |
+| `mode` | string | `standard` (mặc định) hoặc `deep` (Tư duy sâu, hạn mức riêng, có thể hơn 10 phút). Chat tiếp thì giữ chế độ cũ |
+| `attachments` | array | Tối đa 10 ảnh / video: đường dẫn tuyệt đối trên máy chạy ứng dụng, base64 / data URI, `{"path"}` hoặc `{"data"}` |
+| `plan_action` | string | Trả lời kế hoạch đang chờ: `create` = tạo toàn bộ video, `preview` = xem trước ảnh tham khảo. Cần `session_id` |
+| `skip_questions` | bool | `true` = agent tự quyết, không hỏi lại |
+| `approve_credits` | bool | `true` = tự duyệt mọi yêu cầu tiêu tín dụng của lượt này |
+| `image_model` / `video_model` | string | Model của phiên, tên lấy từ `image_models` / `video_models` ở `GET /api/agent/accounts` (tài khoản có model riêng thì xem `video_models` trong dòng của nó) |
+| `image_aspect` / `video_aspect` | string | Tỉ lệ, vd `16:9`, `9:16` |
+| `image_count` / `video_count` | int | 1 đến 4 kết quả mỗi yêu cầu |
+
+**Chọn model.** Phiên mới mà không gửi các trường trên thì dùng `defaults` trong `GET /api/agent/accounts`, **không** lấy
+theo cài đặt đang mở trên giao diện. Gửi rồi thì phiên nhớ, các lượt sau không cần gửi lại. Cũng có thể gọi tên model ngay
+trong `prompt` ("dùng Omni 1.2 Flash tạo..."): đó là lời dặn agent cho riêng yêu cầu đó, và nó thắng model của phiên. Tư duy sâu dựng video bằng mã nên
+không dùng model video. Model đang đặt của phiên nằm ở `agent.image_model` / `agent.video_model` của task.
+
+**Theo dõi**: `GET /api/status/{task_id}` như mọi task, thêm khối `agent`:
+
+```json
+{
+  "task_id": "a1b2c3d4", "type": "agent", "status": "running",
+  "agent": {
+    "account": "a@x.com", "session_id": "316a3d22-...", "session_title": "Hot tea", "mode": "deep",
+    "stage": "question", "text": "", "waiting_for": "answer",
+    "questions": [{"question_id": "1", "text": "Which colors?",
+                   "choices": [{"choice_id": "1", "text": "Warm"}, {"choice_id": "2", "text": "Cool"}]}]
+  }
+}
+```
+
+`waiting_for` cho biết phải làm gì tiếp:
+
+| Giá trị | Nghĩa | Làm gì |
+|---|---|---|
+| `answer` | Agent hỏi, lượt đứng yên chờ | `{"answers": ["Warm"]}` theo thứ tự câu hỏi (chữ của lựa chọn hoặc chữ tự viết, `null` = bỏ qua câu đó), `{"answers": [{"question_id": "1", "choice_id": "2"}]}`, hoặc `{"skip": true}` |
+| `approval` | Agent xin tiêu `credits` tín dụng | `{"decision": "approve"}`, `"always"` (phiên này thôi hỏi, phiên khác vẫn hỏi) hoặc `"reject"` |
+| `plan` | Lượt đã `completed`, có `plan` chờ duyệt | Gửi lượt mới với `session_id` + `plan_action`, hoặc `prompt` để sửa kế hoạch |
+
+Không trả lời thì agent hết kiên nhẫn: task `failed` với `408 NO_REPLY`. Lượt xong mà chỉ có chữ thì `results` rỗng, chữ ở
+`agent.text`.
+
+```bash
+curl http://127.0.0.1:8765/api/agent/accounts -H "X-API-Key: YOUR_API_KEY"
+curl -X POST http://127.0.0.1:8765/api/agent/chat -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{"prompt": "A 12 second video about the water cycle", "account": "a@x.com", "mode": "deep"}'
+curl -X POST http://127.0.0.1:8765/api/agent/answer/a1b2c3d4 -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{"answers": ["Warm"]}'
+curl -X POST http://127.0.0.1:8765/api/agent/chat -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{"session_id": "316a3d22-...", "plan_action": "create"}'
+```
+
+Từ chối ngay khi gửi (`error_code` là chữ, không tạo task): `400 INVALID_FIELD`, `404 ACCOUNT_NOT_FOUND`,
+`404 SESSION_NOT_FOUND`, `409 ACCOUNT_UNAVAILABLE`, `409 DEEP_UNAVAILABLE`, `409 NO_PLAN_WAITING`, `409 NOT_WAITING`,
+`429 DEEP_QUOTA_EXHAUSTED`, `503 NO_ACCOUNT`, `503 STARTING`, `503 AGENT_UNAVAILABLE`, `503 APP_BUSY`.
+
+Lỗi trong lúc chạy (đọc ở `/api/status`): `429 QUOTA_EXHAUSTED`, `429 ACCOUNT_RESTING`, `403 CAPTCHA_FAILED`,
+`408 NO_REPLY`, `409 PLAN_WAITING` (lượt trước của phiên vừa ra kế hoạch, duyệt trước đã), `409 PREVIOUS_STEP_FAILED`,
+`499 STOPPED_IN_APP` (dừng trong ứng dụng), `502 DOWNLOAD_FAILED`. Dừng từ ngoài: `POST /api/stop/{task_id}` như mọi task.
+
+### 5.13 Xử lý ảnh và video đã có, giọng nhân vật (Flow, từ bản 6.3.3)
+
+Chạy trên tài khoản Google của trang Flow, cùng hàng chờ, cùng cách hỏi trạng thái như mọi task khác.
+
+**Xoá nền** - `POST /api/image/generate`
+
+```json
+{"mode": "remove_background", "reference_images": [{"path": "C:/anh/cho.jpg"}], "prompt": "giữ lại bóng dưới chân"}
+```
+
+Trả **một** tệp PNG trong suốt. Ảnh được model vẽ lại nên chi tiết nhỏ có thể khác ảnh gốc. Tốn lượt tạo ảnh như một ảnh
+Nano Banana 3.
+
+**Tách lớp ảnh** - `POST /api/image/generate`
+
+```json
+{"mode": "split_layers", "layer_format": "png", "reference_images": [{"path": "C:/anh/ap-phich.png"}]}
+```
+
+| `layer_format` | `results` | `meta` |
+|---|---|---|
+| `png` (mặc định) | `[0]` ảnh ghép, `[1]` nền đã vẽ bù, tiếp theo là từng lớp PNG trong suốt cùng khung | `layers`: `[{"index": 1, "background": true}, {"index": 2, "background": false}, ...]` từ dưới lên; `index` là vị trí trong `results` |
+| `svg` | `[0]` ảnh xem trước, `[1]` tệp SVG tự đủ (ảnh nhúng sẵn, chữ sửa được), tiếp theo là các tệp ảnh của lớp | `svg_index`: vị trí tệp SVG; `layers`: `[{"id": "...", "background": true}, {"id": "...", "text": true}]` |
+
+Ở cả hai mode: gửi **đúng một** ảnh (ảnh bất kỳ trên máy hoặc base64, không cần do Flow tạo); `prompt` không bắt buộc, là
+yêu cầu thêm; không cần `model`, `aspect_ratio`; `upscale` và `count` không áp dụng. `remove_logo` và `account` dùng như thường.
+
+**Kéo dài video** - `POST /api/video/generate`
+
+```json
+{"mode": "extend", "clip_id": "a1b2c3d4", "prompt": "cô quay lại và mỉm cười với @ban", "video_length": 5,
+ "reference_images": [{"path": "C:/anh/ban.png"}]}
+```
+
+| Trường | Bắt buộc | Ghi chú |
+|---|:---:|---|
+| `clip_id` | ✅ | `meta.clip_id` của task video Flow đã xong, có `meta.extend_available` (`min_seconds`, `max_seconds`, `videos`: số thứ tự các video kéo dài được). Google chỉ cho tài khoản **PRO / ULTRA** kéo dài: clip tạo bằng tài khoản FREE không có `extend_available`, hãy chọn tài khoản bằng trường `account` khi tạo |
+| `prompt` | ✅ | Chuyện gì xảy ra tiếp theo |
+| `video_length` | ❌ | Số giây **thêm vào**, trong khoảng `extend_available` (hiện 3-10, mặc định 5). `seconds` / `duration` cũng được |
+| `video_index` | ❌ | Video thứ mấy khi task đó tạo nhiều video (mặc định 1) |
+| `reference_images` | ❌ | Tối đa 3 ảnh, gọi bằng `@tên`. Nhân vật trong thư viện (`@tên`) và giọng cũng dùng được |
+| `voice` | ❌ | Như ở §5.2, tối đa 3 giọng mỗi lượt kéo dài |
+
+Kết quả là **một tệp liền**: video gốc nối phần mới. Độ phân giải và tỉ lệ theo video gốc, không đổi được. Lệnh chạy trên đúng
+tài khoản đã tạo video, trong phiên ứng dụng đang mở. Kết quả có `meta.clip_id` riêng nên kéo dài tiếp hoặc nâng cấp được.
+
+**Giọng nhân vật** - `GET /api/voices` trả `{"data": [{"id": "achernar", "tag": "@Achernar", "gender": "female", "tone":
+"soft", "pitch": "high"}, ...]}`. Gán giọng bằng cách viết thẻ ngay sau ảnh hoặc nhân vật:
+
+```json
+{"model": "omni_flash_12", "mode": "components", "prompt": "@mia (voice: @Achernar) nói: Chào anh! @leo (voice: @Puck) đáp: Chào em!",
+ "reference_images": [{"path": "C:/anh/mia.png"}, {"path": "C:/anh/leo.png"}]}
+```
+
+Giọng chỉ dùng được khi có ảnh tham chiếu hoặc nhân vật, ở mode `components` và `extend`. Mode `start_image`,
+`start_end_image`, `text_to_video` không nhận giọng.
+
+Lỗi riêng: `400 INVALID_REFERENCES` (xử lý ảnh cần đúng 1 ảnh), `400 INVALID_FIELD`, `400 INVALID_VIDEO_LENGTH`,
+`400 UNKNOWN_CLIP`, `400 CLIP_NOT_EXTENDABLE`, `400 TOO_MANY_REFERENCES`, `403 FEATURE_NOT_AVAILABLE` (gói hiện tại không có
+tính năng này), `409 CLIP_ACCOUNT_UNAVAILABLE`.
 
 ## 6. Định dạng ảnh tham chiếu
 
