@@ -37,6 +37,9 @@ This document is long; you do not need all of it. Find your task on the left and
 | Meta Vibes | `POST /api/meta/generate` | §5.4, §6.2 |
 | GPT Image | `POST /api/openai/generate` | §5.5 |
 | Image Upscaler | `POST /api/upscale/generate` | §5.6 |
+| Flow Agent | `POST /api/agent/chat` | §5.12 |
+| Remove background, split an image into layers (Flow) | `POST /api/image/generate`, `mode` `remove_background` / `split_layers` | §5.13 |
+| Extend a video (Flow), voice list | `POST /api/video/generate`, `mode` `extend`; `GET /api/voices` | §5.13 |
 | Character library, pre-upload | `/api/characters`, `/api/preupload` | §5.8, §5.9, §6.3 |
 
 **By question**
@@ -146,7 +149,7 @@ complete cURL / Python / JavaScript examples (§10).
 > Available from version 6.0.9 (the build of 5 Dec 2026; a 6.0.9 installed before that date needs a re-download). In the app: the **MCP & REST API** page (formerly Webhook API).
 
 G-Labs Studio ships an **MCP server** (Model Context Protocol) on top of the REST server: same port, same API key,
-same queue. An AI agent (Claude Code, Codex, Cursor, Claude Desktop...) connects and gets 16 tools to generate images
+same queue. An AI agent (Claude Code, Codex, Cursor, Claude Desktop...) connects and gets 24 tools to generate images
 and videos, upscale images and fetch results, without writing a single HTTP call. The REST API in the numbered
 sections below is unchanged; MCP is another way to reach the same work.
 
@@ -239,6 +242,26 @@ If the server listens on an address other than `127.0.0.1` (local network), appe
 | `get_task` | Status of a task and its result files | `GET /api/status/{task_id}` |
 | `list_tasks` | Recent tasks | `GET /api/tasks` |
 | `stop_task` | Stop **one** pending / running task | `POST /api/stop/{task_id}` |
+
+Four tools edit images and videos you already have and list voices (since 6.3.3, details in §5.13):
+
+| Tool | Use | REST equivalent |
+|---|---|---|
+| `remove_background` | Remove the background of one image, transparent PNG. `image_path` (required), `note` | `POST /api/image/generate`, `mode: "remove_background"` |
+| `split_image_layers` | Split one image into layers. `image_path` (required), `format` (`png` / `svg`), `note` | `POST /api/image/generate`, `mode: "split_layers"` |
+| `extend_video` | Extend a Flow video made earlier. `clip_id`, `prompt` (required), `seconds`, `video_index`, `reference_images` | `POST /api/video/generate`, `mode: "extend"` |
+| `list_voices` | The voices of Flow Video and how to give one to a character | `GET /api/voices` |
+
+Four tools drive **Flow Agent** (since 6.3.3, details in §5.12):
+
+| Tool | Use | REST equivalent |
+|---|---|---|
+| `agent_accounts` | Which accounts are free / busy, deep thinking quota | `GET /api/agent/accounts` |
+| `agent_send` | Give one account a job, continue a chat, approve a plan | `POST /api/agent/chat` |
+| `agent_answer` | Answer its questions, approve spending credits | `POST /api/agent/answer/{task_id}` |
+| `agent_sessions` | List sessions / read one | `GET /api/agent/sessions` |
+
+`get_task` follows an agent turn and returns as soon as the agent waits for an answer.
 
 Main parameters:
 
@@ -430,6 +453,8 @@ handled, so browser-based clients work.
 | `POST` | `/api/meta/generate`  | ✅ | Queue a **Meta AI** image/video task |
 | `POST` | `/api/openai/generate` | ✅ | Queue an **OpenAI GPT Image** task (the server's default model, today GPT-6 Luna) |
 | `POST` | `/api/upscale/generate` | ✅ | Upscale an image with the **local Real-ESRGAN** engine |
+| `POST` | `/api/agent/chat`, `/api/agent/answer/{task_id}` | ✅ | Give **Flow Agent** a job / answer the agent (§5.12) |
+| `GET`  | `/api/agent/accounts`, `/api/agent/sessions[/{id}]` | ✅ | State of every account / sessions of **Flow Agent** (§5.12) |
 | `GET`  | `/api/status/{task_id}` | ✅ | Poll task status; returns result or error |
 | `GET`  | `/api/result/{task_id}` | ✅ | Get result (only once `completed`) |
 | `GET`  | `/api/files/{filename}` | ❌ | Download a generated output file |
@@ -437,7 +462,7 @@ handled, so browser-based clients work.
 | `GET`  | `/api/accounts` | ✅ | **Usable accounts + thread capacity of every provider** (also `/v1/accounts`, since 6.0.4) - see §7 |
 | `GET`  | `/api/models` | ✅ | **Model catalogue of every page** in the OpenAI format (also `/v1/models`, `/v1/models/{id}`) - see §7 |
 | `POST` | `/api/stop` | ✅ | **Stop** every pending / running task — or one: `/api/stop/{task_id}` or body `{"task_id": "..."}`. Needs the API key only (no MAX check), so a client can always cancel. |
-| `POST` | `/mcp` | ✅ | **MCP** server for AI agents: 16 tools on the same queue (see the MCP section) |
+| `POST` | `/mcp` | ✅ | **MCP** server for AI agents: 24 tools on the same queue (see the MCP section) |
 | `GET`  | `/mcp/setup?key=...` | ✅ | Instructions page for an agent to install the MCP itself (key in the `key` parameter or a header) |
 | `GET`  | `/api/setup?key=...` | ✅ | Short REST quick start for an AI agent (**MCP & REST API** page → REST API block → the AI agent tab copies a ready prompt) |
 | `POST` | `/v1/images/generations` | ✅ | **OpenAI-compatible** image generation (waits, returns `url` / `b64_json`) - see §12 |
@@ -446,6 +471,7 @@ handled, so browser-based clients work.
 | `GET`  | `/v1/videos`, `/v1/videos/{id}`, `/v1/videos/{id}/content` | ✅ | **OpenAI-compatible** video list / status / download - §12 |
 | `DELETE` | `/v1/videos/{id}` | ✅ | **OpenAI-compatible**: stop a video and remove it from the list - §12 |
 | `GET`  | `/api/characters` | ✅ | List the **character library** (§5.8) |
+| `GET`  | `/api/voices` | ✅ | List the **30 voices** of Flow Video: `id`, `tag`, gender, tone, pitch (§5.13) |
 | `GET`  | `/api/characters/{name}` | ✅ | One character (name is case-insensitive, URL-encoded) |
 | `GET`  | `/api/characters/{name}/image` | ✅ | The character's picture (needs the API key too) |
 | `POST` | `/api/characters` | ✅ | Add a character (name, picture, preset voice, notes) → `201` |
@@ -569,7 +595,8 @@ raw bytes. `Content-Type` is set by file extension (`image/png`, `image/jpeg`,
 
 All bodies are JSON. `prompt` is **required** for every generation endpoint; an
 empty/missing prompt fails the task with `Missing required field: prompt`. The one
-exception is `/api/upscale/generate` (§5.6), which takes an image and no prompt.
+exception is `/api/upscale/generate` (§5.6), which takes an image and no prompt. Upscaling an existing clip, removing a background and
+splitting an image into layers (§5.13) need no prompt either.
 
 **Body size cap: 50 MB** on every endpoint. Base64 inflates binary data by ~4/3, so
 roughly 37 MB of raw image data fits in one request. Over the cap the `POST` itself
@@ -781,7 +808,7 @@ Dreamina example - reference image with `@tag`:
 | `reference_images` | array | ❌ | `[]` | Up to **3** base64 images (Veo); **Omni Flash 1.2 `components` up to 10** (up to **5** when a `reference_video` is present). **Required when `mode != text_to_video`** — except `components`, which may use `reference_video` instead, or only `@Name` of a library character when characters are in use (§6.3). Each image may include a `name` to bind it via `@name` in the prompt — Veo (§6.1). |
 | `reference_video` | string/object | ❌ | — | **Omni Flash + `components` mode only** — the **edit-video** flow: the clip (≤ **15s**) is restyled per the prompt, optionally with up to 5 ingredient images. Accepts a base64/data-URI string (`data:video/mp4;base64,...`) or `{"path": "...", "name": "..."}` (file on the app machine). Always renders **720p** (cannot be combined with `"360p"`). Clips over 15s are rejected — trim before sending. |
 | `resolution` | array | ❌ | `["720p"]` | Any of `"360p"`, `"720p"`, `"1080p"`, `"4K"`. **`360p` is Omni Flash only** (server-config gated) — the base video generates at 360p, cheaper on credits; **a 360p source upscales to 720p only**, so valid combos are `["360p"]` or `["360p", "720p"]` (adding `1080p`/`4K` is rejected). `1080p`/`4K` are produced by upscaling a 720p base; **only `4K` requires an ULTRA account**. Invalid values → `720p`. One output file per produced resolution: `results` carries **every** requested resolution in processing order (before 2026-10-07 only the last resolution's file was returned). |
-| `voice` | string | ❌ | `""` | Lowercase voice name. Only used in `components` mode. |
+| `voice` | string / array | ❌ | `""` | Lowercase voice id (`"aoede"`) or a list of ids. Used in modes `components` and `extend`. To give a voice to **one specific person**, write it in the prompt: `@mia (voice: @Achernar) says: ...` (§5.13). Most voices per video: `max_voices` in `GET /v1/models` (Omni Flash 1.2: 5, Veo 3.1 Lite: 1); voices over the limit are not sent. |
 | `video_length` | int | ❌ | (model default) | Clip length in seconds. Veo: `4`/`6`/`8`; Omni Flash 1.2: `3`–`15` (`11`–`15` need a paid Google AI plan; `start_end_image` over 10s uses the start frame only, like the Flow web). Veo `components` mode runs `8` only (other values → 8s). Unsupported values → default (8s). **Veo `4`/`6` require an ULTRA account** (Omni Flash doesn't); with no ULTRA account (Veo `4`/`6`) or no paid account (Omni Flash 1.2 `11`–`15`) the default 8s is used. The edit flow (`reference_video`) ignores this — length follows the source clip. |
 | `count` | int | ❌ | `1` | **Veo / Omni Flash** (since 6.3.0): videos per prompt, an integer **1-4**; one job, one account, every file is returned in `results`. Out of range → `400 INVALID_COUNT`. `meta_muse` and `dreamina` have their own `count` (see each provider's note below). |
 | `clip_id` | string | ❌ | — | **Veo / Omni Flash** (since 6.3.0): upscale the clip of a completed task. A completed Flow video task returns `meta.clip_id` and `meta.upscale_available`; send `{"model": "<Flow model>", "mode": "upscale", "clip_id": "<meta.clip_id>", "resolution": "1080p"}` (`1080p` or `4K`; `720p` for a 360p clip). No `prompt` needed. It runs on the account that made the clip, within the running app session. Errors: `400 UNKNOWN_CLIP`, `400 INVALID_RESOLUTION`, `400 ALREADY_UPSCALED`, `409 CLIP_ACCOUNT_UNAVAILABLE` (that account is off), `503 RUNTIME_CONFIG`. |
@@ -1579,6 +1606,149 @@ Also since 6.2.0: every endpoint accepts `Authorization: Bearer YOUR_API_KEY` as
 Use it to decide which account (and so which proxy / IP) makes which kind of content.
 
 ---
+
+### 5.12 Flow Agent - `/api/agent/*` (since 6.3.3)
+
+Drive the **Flow Agent** page from outside: hand jobs to each Google account, answer the agent's questions, approve its
+plan and collect the files. Commands join the page's own queue, so the chat shows up in the app. Needs the API key and the
+MAX plan.
+
+Each account runs **one turn at a time**; different accounts run **in parallel**. To share work out, send one job per free
+account. A job sent to a busy account waits in line.
+
+| Call | Use |
+|---|---|
+| `GET /api/agent/accounts` | Every account: `state` = `free` / `busy` / `resting` / `off`, the running `task_id` (`null` = started by the user in the app), open session, `deep_quota`. Also `modes`, `image_models`, `video_models`, `defaults`. Add `?refresh_quota=1` to ask Google for the deep thinking quota (runs in the background, call again a few seconds later) |
+| `POST /api/agent/chat` | Send one chat turn → `202` + `task_id` |
+| `POST /api/agent/answer/{task_id}` | Answer a turn that is waiting |
+| `GET /api/agent/sessions?account=` | Saved sessions |
+| `GET /api/agent/sessions/{session_id}` | One session: messages, plans, files |
+
+**Body of `POST /api/agent/chat`** (unknown fields → `400 INVALID_FIELD`)
+
+| Field | Type | Notes |
+|---|---|---|
+| `prompt` | string | Required unless `plan_action` is sent. `@tag` of the page's image library works |
+| `account` | string | Account to run on. Empty = first free account |
+| `session_id` | string | Continue this session. Empty = new session |
+| `mode` | string | `standard` (default) or `deep` (deep thinking, its own quota, can take over 10 minutes). A continued session keeps its mode |
+| `attachments` | array | Up to 10 images / videos: absolute path on the computer running the app, base64 / data URI, `{"path"}` or `{"data"}` |
+| `plan_action` | string | Answer the waiting plan: `create` = build the whole video, `preview` = reference images first. Needs `session_id` |
+| `skip_questions` | bool | `true` = the agent decides by itself, no questions |
+| `approve_credits` | bool | `true` = approve every credit request of this turn |
+| `image_model` / `video_model` | string | Model of the session, a name from `image_models` / `video_models` in `GET /api/agent/accounts` (an account with models of its own lists them in its row's `video_models`) |
+| `image_aspect` / `video_aspect` | string | Aspect ratio, e.g. `16:9`, `9:16` |
+| `image_count` / `video_count` | int | 1 to 4 results per request |
+
+**Choosing the model.** A new session without these fields uses `defaults` from `GET /api/agent/accounts`, **not** the
+settings open in the app. Once sent, the session remembers them, so later turns need not repeat them. You can also name a
+model in the `prompt` ("use Omni 1.2 Flash to make..."): that is an instruction to the agent for that request only, and it wins over the session's model. Deep
+thinking builds videos in code and does not use the video model. The session's models are in the task's
+`agent.image_model` / `agent.video_model`.
+
+**Follow it** with `GET /api/status/{task_id}` like any task; it adds an `agent` block:
+
+```json
+{
+  "task_id": "a1b2c3d4", "type": "agent", "status": "running",
+  "agent": {
+    "account": "a@x.com", "session_id": "316a3d22-...", "session_title": "Hot tea", "mode": "deep",
+    "stage": "question", "text": "", "waiting_for": "answer",
+    "questions": [{"question_id": "1", "text": "Which colors?",
+                   "choices": [{"choice_id": "1", "text": "Warm"}, {"choice_id": "2", "text": "Cool"}]}]
+  }
+}
+```
+
+`waiting_for` tells you what to do next:
+
+| Value | Meaning | What to send |
+|---|---|---|
+| `answer` | The agent asked; the turn stands still | `{"answers": ["Warm"]}` in question order (a choice's text or your own words, `null` = skip that question), `{"answers": [{"question_id": "1", "choice_id": "2"}]}`, or `{"skip": true}` |
+| `approval` | The agent asks to spend `credits` | `{"decision": "approve"}`, `"always"` (stop asking for the rest of this session; other sessions still ask) or `"reject"` |
+| `plan` | The turn is `completed` with a `plan` to approve | A new turn with `session_id` + `plan_action`, or a `prompt` that changes the plan |
+
+Without an answer the turn ends as `failed` with `408 NO_REPLY`. A turn that only talked has empty `results`; its words are in
+`agent.text`.
+
+```bash
+curl http://127.0.0.1:8765/api/agent/accounts -H "X-API-Key: YOUR_API_KEY"
+curl -X POST http://127.0.0.1:8765/api/agent/chat -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{"prompt": "A 12 second video about the water cycle", "account": "a@x.com", "mode": "deep"}'
+curl -X POST http://127.0.0.1:8765/api/agent/answer/a1b2c3d4 -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{"answers": ["Warm"]}'
+curl -X POST http://127.0.0.1:8765/api/agent/chat -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{"session_id": "316a3d22-...", "plan_action": "create"}'
+```
+
+Refused at once (`error_code` is a word, no task is created): `400 INVALID_FIELD`, `404 ACCOUNT_NOT_FOUND`,
+`404 SESSION_NOT_FOUND`, `409 ACCOUNT_UNAVAILABLE`, `409 DEEP_UNAVAILABLE`, `409 NO_PLAN_WAITING`, `409 NOT_WAITING`,
+`429 DEEP_QUOTA_EXHAUSTED`, `503 NO_ACCOUNT`, `503 STARTING`, `503 AGENT_UNAVAILABLE`, `503 APP_BUSY`.
+
+Errors while running (read from `/api/status`): `429 QUOTA_EXHAUSTED`, `429 ACCOUNT_RESTING`, `403 CAPTCHA_FAILED`,
+`408 NO_REPLY`, `409 PLAN_WAITING` (the session's previous turn ended with a plan, approve it first),
+`409 PREVIOUS_STEP_FAILED`, `499 STOPPED_IN_APP` (stopped in the app), `502 DOWNLOAD_FAILED`. Stop from outside with
+`POST /api/stop/{task_id}` like any task.
+
+### 5.13 Edit images and videos you already have, character voices (Flow, since 6.3.3)
+
+These run on the Google accounts of the Flow pages, in the same queue, and are polled like every other task.
+
+**Remove background** - `POST /api/image/generate`
+
+```json
+{"mode": "remove_background", "reference_images": [{"path": "C:/img/dog.jpg"}], "prompt": "keep the shadow under the feet"}
+```
+
+Returns **one** transparent PNG. The model redraws the picture, so small details can differ from the source. It uses the image
+quota of one Nano Banana 3 image.
+
+**Split an image into layers** - `POST /api/image/generate`
+
+```json
+{"mode": "split_layers", "layer_format": "png", "reference_images": [{"path": "C:/img/poster.png"}]}
+```
+
+| `layer_format` | `results` | `meta` |
+|---|---|---|
+| `png` (default) | `[0]` merged picture, `[1]` repainted background, then one transparent PNG per layer, all the same size | `layers`: `[{"index": 1, "background": true}, {"index": 2, "background": false}, ...]`, bottom first; `index` is the position in `results` |
+| `svg` | `[0]` preview picture, `[1]` self-contained SVG (images embedded, text editable), then the layer image files | `svg_index`: position of the SVG; `layers`: `[{"id": "...", "background": true}, {"id": "...", "text": true}]` |
+
+Both modes: send **exactly one** image (any file on the computer or base64; it does not have to come from Flow); `prompt` is
+optional, an extra request; `model` and `aspect_ratio` are not needed; `upscale` and `count` do not apply. `remove_logo` and
+`account` work as usual.
+
+**Extend a video** - `POST /api/video/generate`
+
+```json
+{"mode": "extend", "clip_id": "a1b2c3d4", "prompt": "she turns around and smiles at @friend", "video_length": 5,
+ "reference_images": [{"path": "C:/img/friend.png"}]}
+```
+
+| Field | Required | Notes |
+|---|:---:|---|
+| `clip_id` | ✅ | `meta.clip_id` of a completed Flow video task that has `meta.extend_available` (`min_seconds`, `max_seconds`, `videos`: the numbers of the videos that can be extended). Google lets only **PRO / ULTRA** accounts extend: a clip made on a FREE account has no `extend_available`, so pick the account with the `account` field when creating it |
+| `prompt` | ✅ | What happens next |
+| `video_length` | ❌ | Seconds to **add**, within `extend_available` (today 3-10, default 5). `seconds` / `duration` work too |
+| `video_index` | ❌ | Which video, when that task made several (default 1) |
+| `reference_images` | ❌ | Up to 3 images, named as `@name`. Library characters (`@name`) and voices work too |
+| `voice` | ❌ | As in §5.2, up to 3 voices per extension |
+
+The result is **one file**: the original followed by the new part. Resolution and aspect ratio follow the original and cannot be
+changed. The job runs on the account that made the video, within the running app session. The result has its own `meta.clip_id`,
+so it can be extended again or upscaled.
+
+**Character voices** - `GET /api/voices` returns `{"data": [{"id": "achernar", "tag": "@Achernar", "gender": "female", "tone":
+"soft", "pitch": "high"}, ...]}`. Give a voice to someone by writing its tag right after the image or character:
+
+```json
+{"model": "omni_flash_12", "mode": "components", "prompt": "@mia (voice: @Achernar) says: Hi! @leo (voice: @Puck) answers: Hello!",
+ "reference_images": [{"path": "C:/img/mia.png"}, {"path": "C:/img/leo.png"}]}
+```
+
+A voice needs a reference image or a library character, in mode `components` or `extend`. `start_image`, `start_end_image` and
+`text_to_video` take no voice.
+
+Errors: `400 INVALID_REFERENCES` (the image jobs take exactly 1 image), `400 INVALID_FIELD`, `400 INVALID_VIDEO_LENGTH`,
+`400 UNKNOWN_CLIP`, `400 CLIP_NOT_EXTENDABLE`, `400 TOO_MANY_REFERENCES`, `403 FEATURE_NOT_AVAILABLE` (not part of the current
+plan), `409 CLIP_ACCOUNT_UNAVAILABLE`.
 
 ## 6. Reference image format
 
