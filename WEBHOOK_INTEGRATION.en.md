@@ -447,8 +447,8 @@ handled, so browser-based clients work.
 | Method | Path | Auth | Purpose |
 |--------|------|:----:|---------|
 | `GET`  | `/api/health` | ❌ | Server health / uptime / queue counts |
-| `POST` | `/api/image/generate` | ✅ | Queue an **image** generation task (Flow, or Google Pics with `model: "nano_pics"`, Meta Muse with `model: "meta_muse"`, or Dreamina with `model: "dreamina"`) |
-| `POST` | `/api/video/generate` | ✅ | Queue a **video** generation task (Veo / Omni Flash / Google Vids, Meta Muse with `model: "meta_muse"`, or Dreamina with `model: "dreamina"`) |
+| `POST` | `/api/image/generate` | ✅ | Queue an **image** generation task (Flow, or Google Pics with `model: "nano_pics"`, Gemini with `model: "gemini"`, Meta Muse with `model: "meta_muse"`, or Dreamina with `model: "dreamina"`) |
+| `POST` | `/api/video/generate` | ✅ | Queue a **video** generation task (Veo / Omni Flash / Google Vids, Gemini with `model: "gemini"`, Meta Muse with `model: "meta_muse"`, or Dreamina with `model: "dreamina"`) |
 | `POST` | `/api/grok/generate`  | ✅ | Queue a **Grok** image/video task |
 | `POST` | `/api/meta/generate`  | ✅ | Queue a **Meta AI** image/video task |
 | `POST` | `/api/openai/generate` | ✅ | Queue an **OpenAI GPT Image** task (the server's default model, today GPT-6 Luna) |
@@ -608,7 +608,7 @@ request is the usual way to hit it.
 | Field | Type | Required | Default | Notes |
 |-------|------|:--------:|---------|-------|
 | `prompt` | string | ✅ | — | Image description. |
-| `model` | string | ❌ | `nano_banana_2` | One of `nano_banana_3` (from 6.1.4), `nano_banana_2`, `nano_banana_2_lite`, `nano_pics`, `meta_muse`, `dreamina`. Unknown → `nano_banana_2`. Google closed Nano Banana Pro on 2026-12-22: the id `nano_banana_pro` is gone, and sending it runs `nano_banana_2` like any unknown id - move to `nano_banana_3`. **`nano_pics`** = Google Pics, with its own fields (`mode`, `keep`, `remove_logo`) and strict validation — see the Google Pics note below. **`meta_muse`** = Meta Muse, with its own fields (`mode`, `count`) and strict validation - see the Meta Muse note below. **`dreamina`** = Dreamina (CapCut), with its own fields (`dreamina_model`, `mode`, `resolution`, `count`, `quality`) - see the Dreamina note below. Live list with each model's limits: `GET /v1/models` (§5.7). |
+| `model` | string | ❌ | `nano_banana_2` | One of `nano_banana_3` (from 6.1.4), `nano_banana_2`, `nano_banana_2_lite`, `nano_pics`, `gemini`, `meta_muse`, `dreamina`. Unknown → `nano_banana_2`. Google closed Nano Banana Pro on 2026-12-22: the id `nano_banana_pro` is gone, and sending it runs `nano_banana_2` like any unknown id - move to `nano_banana_3`. **`nano_pics`** = Google Pics, with its own fields (`mode`, `keep`, `remove_logo`) and strict validation — see the Google Pics note below. **`meta_muse`** = Meta Muse, with its own fields (`mode`, `count`) and strict validation - see the Meta Muse note below. **`dreamina`** = Dreamina (CapCut), with its own fields (`dreamina_model`, `mode`, `resolution`, `count`, `quality`) - see the Dreamina note below. Live list with each model's limits: `GET /v1/models` (§5.7). |
 | `aspect_ratio` | string | ❌ | `1:1` | Flow models take 14 ratios: `16:9`, `9:16`, `1:1`, `3:4`, `4:3`, `3:2`, `2:3`, `5:4`, `4:5`, `21:9`, `4:1`, `8:1`, `1:4`, `1:8`. The ratios each model can use: `aspect_ratios` in `GET /v1/models` (§5.7). Unknown → `1:1`. |
 | `reference_images` | array | ❌ | `[]` | Up to **10** base64 images (see §6). Each image may include a `name` to bind it via `@name` in the prompt (§6.1). |
 | `upscale` | array | ❌ | `[]` | Any of `"2K"`, `"4K"`, `"8K"`. **4K and 8K require an ULTRA account** and a model that supports upscaling. **`"8K"` is only for `nano_banana_3`** (app 6.1.4+); other models drop it. Invalid values are dropped. **Nano Banana 3 has native resolutions:** without `upscale` the image is generated at native 1K; with `"2K"` it is generated natively at 2K (no upscale call, counted against the native 2K limit, not "2K Upscale"); `"4K"` / `"8K"` are upscaled from that native 2K image. An account without a Google AI plan cannot generate native 2K, so there the app generates 1K and upscales to 2K as with the other models. |
@@ -702,6 +702,18 @@ Google Pics example — image to image, 16:9, keep 2 images:
   "reference_images": ["data:image/png;base64,..."]
 }
 ```
+
+> **Gemini (`model: "gemini"`, versions newer than 6.3.4)** - images made on gemini.google.com with the **Google AI Pro / Ultra
+> accounts** of Settings → Google Accounts (their **Gemini** box on; needs PLUS/MAX). Gemini's limits are **separate** from Flow, Vids and Pics.
+>
+> - `mode`: `text_to_image` | `image_to_image`. Omitted → chosen from whether references are sent.
+> - `aspect_ratio`: `16:9` (default), `9:16`, `1:1`, `4:3`, `3:4`. `resolution`: `2K` (default) | `1K`. Anything else → `400`.
+> - `reference_images`: up to **10** images. **@tags work**: write `@name` with the file name / `name` of an image and the app tells Gemini which file it is.
+> - `count`: images per task, `1`-`4` (default `1`), all in `results`. Each image is a separate Gemini request and uses its own share of the limit. A missing one is made by the next account; with no account left the task still completes with the ones that were made, and `meta.requested` / `meta.returned` give the asked and delivered counts. Anything else → `400 INVALID_COUNT`.
+> - `remove_logo`: `true` / `false` for this task; omitted → the app's logo switch.
+> - The app drives the real Gemini page in a hidden Chrome: up to 5 jobs per account at once, and the number of accounts running
+>   together depends on memory (under 16 GB: 1, from 16 GB: 2, from 32 GB: 3). Extra tasks wait up to 900 s. An image takes about 1 minute.
+> - `meta`: `mode`, `aspect_ratio`, `resolution`, `logo_removed`, `account`, `requested`, `returned`.
 
 > **Meta Muse (`model: "meta_muse"`)** - Meta's Muse (muse.ai), run on the **Muse accounts** of
 > Settings → Muse accounts (Meta account login; PLUS/MAX). Same endpoint, its own fields and rules.
@@ -802,7 +814,7 @@ Dreamina example - reference image with `@tag`:
 | Field | Type | Required | Default | Notes |
 |-------|------|:--------:|---------|-------|
 | `prompt` | string | ✅ | — | Motion / scene description. Optional only for an `omni_vids` `upscale` request. |
-| `model` | string | ✅ | — | One of `veo_31_lite`, `veo_31_lite_relaxed`, `omni_flash_12`, `omni_vids`, `meta_muse`, `dreamina`. Missing → `400 MISSING_MODEL`; an unknown Veo name → the server's default model (`veo_31_lite`). **A model Google retired** (from 2026-12-09: `veo_31_fast`, `veo_31_quality` → use `veo_31_lite`; `omni_flash` → use `omni_flash_12`) returns `400 MODEL_RETIRED` naming the replacement id. **`omni_vids`** = Google Vids (see the Google Vids note below). **`meta_muse`** = Meta Muse (see the Meta Muse note below). **`dreamina`** = Dreamina, also takes `reference_videos` / `reference_audios` on mode `omni` (see the Dreamina note below). `veo_31_lite_relaxed` requires **ULTRA** accounts. **`omni_flash_12`**: see the `mode` note. Live list with each model's limits: `GET /v1/models` (§5.7). |
+| `model` | string | ✅ | — | One of `veo_31_lite`, `veo_31_lite_relaxed`, `omni_flash_12`, `omni_vids`, `gemini`, `meta_muse`, `dreamina`. Missing → `400 MISSING_MODEL`; an unknown Veo name → the server's default model (`veo_31_lite`). **A model Google retired** (from 2026-12-09: `veo_31_fast`, `veo_31_quality` → use `veo_31_lite`; `omni_flash` → use `omni_flash_12`) returns `400 MODEL_RETIRED` naming the replacement id. **`omni_vids`** = Google Vids (see the Google Vids note below). **`meta_muse`** = Meta Muse (see the Meta Muse note below). **`dreamina`** = Dreamina, also takes `reference_videos` / `reference_audios` on mode `omni` (see the Dreamina note below). `veo_31_lite_relaxed` requires **ULTRA** accounts. **`omni_flash_12`**: see the `mode` note. Live list with each model's limits: `GET /v1/models` (§5.7). |
 | `aspect_ratio` | string | ❌ | `16:9` | `16:9` or `9:16` (`landscape` / `portrait` and `9x16` are also accepted). Unrecognised → `16:9`. |
 | `mode` | string | ❌ | `text_to_video` | `text_to_video` (0 refs) · `start_image` (1 ref) · `start_end_image` (2 refs: start + end frame) · `components` (Veo up to 3 refs, Omni Flash 1.2 up to 10; supports `voice` and `reference_video`). **Every mode works on both Veo and Omni Flash** (Omni Flash `start_end_image` needs the server config's `i2v_end` mapping — without it the request is rejected with a clear reason). |
 | `reference_images` | array | ❌ | `[]` | Up to **3** base64 images (Veo); **Omni Flash 1.2 `components` up to 10** (up to **5** when a `reference_video` is present). **Required when `mode != text_to_video`** — except `components`, which may use `reference_video` instead, or only `@Name` of a library character when characters are in use (§6.3). Each image may include a `name` to bind it via `@name` in the prompt — Veo (§6.1). |
@@ -813,7 +825,7 @@ Dreamina example - reference image with `@tag`:
 | `count` | int | ❌ | `1` | **Veo / Omni Flash** (since 6.3.0): videos per prompt, an integer **1-4**; one job, one account, every file is returned in `results`. Out of range → `400 INVALID_COUNT`. `meta_muse` and `dreamina` have their own `count` (see each provider's note below). |
 | `clip_id` | string | ❌ | — | **Veo / Omni Flash** (since 6.3.0): upscale the clip of a completed task. A completed Flow video task returns `meta.clip_id` and `meta.upscale_available`; send `{"model": "<Flow model>", "mode": "upscale", "clip_id": "<meta.clip_id>", "resolution": "1080p"}` (`1080p` or `4K`; `720p` for a 360p clip). No `prompt` needed. It runs on the account that made the clip, within the running app session. Errors: `400 UNKNOWN_CLIP`, `400 INVALID_RESOLUTION`, `400 ALREADY_UPSCALED`, `409 CLIP_ACCOUNT_UNAVAILABLE` (that account is off), `503 RUNTIME_CONFIG`. |
 | `remove_logo` | bool | ❌ | (Flow Video page switch) | Remove the logo from videos made on **Pro/Free** accounts: the "Veo" text (Veo) or the ✦ mark (Omni Flash), at 720p and 1080p (360p / 4K are left as is). `true` removes, `false` keeps; omitted → follows the Flow Video page's "Show Veo / Gemini logo" switch (off = remove) **and** the master "Auto-remove logo on download" switch (Remove video logo tab; off = keep). An explicit `true` removes even when the master switch is off. **ULTRA** accounts: when omitted, Google turns the logo off at the source per that switch (no extra processing); with `true` the app still checks and removes the logo if the video has one. Wrong type → `400 INVALID_FIELD`. Logo removal runs one video at a time (adds ~1–4 s per video). |
-| `use_characters` | bool | ❌ | (app switch) | Use / ignore the **character library** for this task only (Veo, Omni Flash, `omni_vids`, `meta_muse`, `dreamina`) - see §5.1 and §6.3. Dreamina follows the app switch when the field is omitted (no explicit `true` needed, unlike `meta_muse`); `false` turns it off for the task. Not a boolean → `400 INVALID_FIELD`. |
+| `use_characters` | bool | ❌ | (app switch) | Use / ignore the **character library** for this task only (Veo, Omni Flash, `omni_vids`, `gemini`, `meta_muse`, `dreamina`) - see §5.1 and §6.3. Dreamina follows the app switch when the field is omitted (no explicit `true` needed, unlike `meta_muse`); `false` turns it off for the task. Not a boolean → `400 INVALID_FIELD`. |
 | `auto_fix_prompt` | bool | ❌ | `true` | When the server blocks the request because of the **prompt** (celebrity, sensitive content, minor, copyright...), the app asks an LLM to rewrite it and runs again, at most 2 times, while the task stays `running` (Flow models; **from version 6.0.8** also Google Vids `omni_vids`, Google Pics `nano_pics`, Meta Muse `meta_muse`, Dreamina `dreamina` and OpenAI `POST /api/openai/generate` - these services only report a generic refusal, not whether the prompt or an image caused it, so the app still tries a prompt rewrite and, if an image was the cause, the task ends `failed` as before after 2 tries; needs PLUS+ and Settings → LLM assistant turned on). Blocked **reference / input images** are never rewritten. `false` → fail right away with the original 400 (for clients that rewrite prompts themselves). A rewritten task adds `prompt_rewrites`, `original_prompt`, `final_prompt` to `/api/status` and `/api/result` (`prompt` stays what you sent). Not a boolean → `400 INVALID_FIELD`. |
 
 ```json
@@ -992,6 +1004,18 @@ Google Vids example — upscale the clip of a completed task:
   "clip_temp_id": "ABCD...WXYZ"
 }
 ```
+
+> **Gemini (`model: "gemini"`, versions newer than 6.3.4)** - same accounts, limits and way of running as Gemini in §5.1.
+>
+> - `mode`: `text_to_video` | `image_to_video`. `aspect_ratio`: `16:9` (default) | `9:16`. 720p with sound.
+> - `video_length`: `10` (default) | `15` seconds. **15 seconds needs an Ultra account**; anything else → `400 INVALID_VIDEO_LENGTH`.
+> - `image_to_video` takes `reference_images` and `reference_videos` (`.mp4`, `.mov`, `.webm`), at most **10** files together, @tags work. No
+>   `reference_audios` (`400 INVALID_FIELD`).
+> - The first time a reference file is uploaded or sent, Google shows its content-use terms: the app accepts them for the account owner
+>   and writes a line to the log. `403 GEMINI_SETUP_REQUIRED` is left only for an account that has not passed Gemini's opening screen:
+>   open gemini.google.com with that account once.
+> - `count`: videos per task, `1`-`4` (default `1`), same rules as `count` for Gemini images.
+> - A video takes about 3-8 minutes. `meta`: `mode`, `aspect_ratio`, `duration`, `logo_removed`, `account`, `requested`, `returned`.
 
 > **Meta Muse (`model: "meta_muse"`)** runs on the Muse accounts added in Settings → Muse accounts
 > (Meta account login; PLUS/MAX) - the same `meta_muse` model as on `/api/image/generate`. Muse is
@@ -1388,6 +1412,7 @@ same data. Each entry says which `endpoint` to call and which fields (`params`) 
 | `flow/<model>` (e.g. `flow/nano_banana_2`, `flow/veo_31_lite`, `flow/omni_flash_12`) | Google Flow - Nano Banana images, Veo / Omni Flash video | `/api/image/generate` or `/api/video/generate` · `model` | `@tag` references (§6.1); upscale 2K/4K (4K needs ULTRA); Veo `components` 8 s only |
 | `pics/nano_pics` | Google Pics | `/api/image/generate` · `model: nano_pics` | positional references; Google accounts in Settings |
 | `vids/omni_vids` | Google Vids Omni | `/api/video/generate` · `model: omni_vids` | 720p / 1080p generated directly; Google accounts in Settings |
+| `gemini/image`, `gemini/video` | Gemini | `/api/image/generate`, `/api/video/generate` · `model: gemini` | @tag references; Google AI Pro / Ultra accounts in Settings |
 | `muse/image`, `muse/video` | Meta Muse | `/api/image/generate`, `/api/video/generate` · `model: meta_muse` | positional references; Muse accounts in Settings |
 | `grok/image`, `grok/video` | Grok Imagine | `/api/grok/generate` · `mode` | `t2i` / `i2i` / `t2v` / `i2v` (§5.3) |
 | `meta/image`, `meta/video` | Meta AI (Vibes) | `/api/meta/generate` · `mode` | named reference fields (§6.2) |
@@ -2022,7 +2047,7 @@ absent rather than guessed. Auth: `X-API-Key`, or `Authorization: Bearer <key>` 
   "retired": { "flow/veo_31_fast": "flow/veo_31_lite" } }
 ```
 - `id` = `<provider>/<model>`. To run a model, POST to `endpoint` with the fields in `params` added to your body.
-- `type`: `image`, `video` or `upscale`. `owned_by`: `google-flow`, `google-pics`, `google-vids`, `meta-muse`,
+- `type`: `image`, `video` or `upscale`. `owned_by`: `google-flow`, `google-pics`, `google-vids`, `google-gemini`, `meta-muse`,
   `grok`, `meta-ai`, `openai`, `dreamina`, `local`.
 - Limits (present only when they apply): `modes`, `aspect_ratios`, `resolutions`, `durations` (allowed
   `video_length` values) or `duration_range` ([shortest, longest]), `component_durations` (Flow `components`),
@@ -2136,6 +2161,12 @@ Notes specific to this app:
   `400 VIDEO_TOO_LONG` (longer than the server limit), `503 NO_VIDS_PAID_ACCOUNT` (no enabled account
   with enough paid-plan seconds) and `429 VIDS_PAID_SECONDS_REQUIRED` (the job needs paid-plan
   seconds and no account has enough).
+- **Gemini** (`gemini`): request rejected → `400` `INVALID_MODE` / `MISSING_REFERENCE` / `TOO_MANY_REFERENCES` / `INVALID_REFERENCE` /
+  `REFERENCE_TOO_LARGE` / `INVALID_ASPECT_RATIO` / `INVALID_RESOLUTION` / `INVALID_VIDEO_LENGTH` / `INVALID_COUNT` / `INVALID_FIELD`; plan too low →
+  `403 PLAN_REQUIRED`; no usable account left → `503 NO_GEMINI_ACCOUNT`; the account has not passed Gemini's opening screen → `403 GEMINI_SETUP_REQUIRED`; waited too
+  long → `503 NO_FREE_SLOT`; every account failed → `502 ALL_ACCOUNTS_FAILED`; a job's own failure → `401 GEMINI_SIGNED_OUT`, `429 GEMINI_QUOTA_EXHAUSTED`,
+  `503 GEMINI_PROFILE_BUSY`, `503 GEMINI_CAPTCHA` (Google asks the account to pass a CAPTCHA: open Gemini with that account and solve it), `504 GEMINI_TIMEOUT` (already sent, not resent), `400 CONTENT_POLICY`, `502 DOWNLOAD_FAILED`, `502 UPSTREAM` (at most 2
+  accounts were tried), `503 GEMINI_CONFIG`.
 - **Google Pics** (`nano_pics`): request rejected → `400` `INVALID_MODE` / `MISSING_REFERENCE` /
   `TOO_MANY_REFERENCES` / `INVALID_ASPECT_RATIO` / `INVALID_KEEP` / `INVALID_FIELD`; plan too low →
   `403 PLAN_REQUIRED`; server config missing → `503 PICS_CONFIG` / `503 RUNTIME_CONFIG`; no usable
@@ -2212,6 +2243,8 @@ Notes specific to this app:
 - **Google Vids** (`omni_vids`) needs a **PLUS/MAX** plan and at least one Google
   account in Settings → Google Accounts that is ON (Video box ticked) and has seconds left. Seconds are the account's own
   quota (1 s of video = 1 s). An upscale runs only on the account that made the clip.
+- **Gemini** (`gemini`) needs a **PLUS/MAX** plan and at least one Google AI Pro / Ultra account in Settings → Google Accounts with its Gemini box
+  on. What is left (5-hour and weekly windows) is shown in the Gemini columns of that table.
 - **Google Pics** (`nano_pics`) needs a **PLUS/MAX** plan and at least one Google account in
   Settings → Google Accounts that is ON (Image box ticked) and has Pics runs left. One task =
   one run = 1 unit of the account's Pics quota, however many images the run makes.
@@ -2630,6 +2663,7 @@ model, mode, image...) come back as `4xx` at once:
 | `flow/*` | `size` → `aspect_ratio`; images → `reference_images` (`@tag`) | no image → `text_to_video`, `input_reference` → `start_image`; `size` → `aspect_ratio` + `resolution`; `seconds` → `video_length` |
 | `pics/nano_pics` | `text_to_image` / `image_to_image`, `keep: 1` | - |
 | `vids/omni_vids` | - | `text_to_video` / `start_image`, `resolution`, `video_length` |
+| `gemini/*` | `text_to_image` / `image_to_image` | `text_to_video` / `image_to_video`, `video_length` |
 | `muse/*` | `text_to_image` / `image_to_image`, `count: 1` | `text_to_video` / `image_to_video`, `count: 1`, `video_length` |
 | `dreamina/*` | `text_to_image` / `image_to_image`, `count: 1`, `quality` passed on | `text_to_video` / `image_to_video`, `count: 1`, `resolution`, `video_length` |
 | `grok/*` | `t2i` / `i2i` | `t2v` / `i2v` (`input_reference` = first frame), `resolution`, `video_length` |
