@@ -442,8 +442,8 @@ client trên trình duyệt cũng dùng được.
 | Method | Path | Auth | Mục đích |
 |--------|------|:----:|----------|
 | `GET`  | `/api/health` | ❌ | Tình trạng máy chủ / uptime / số task trong hàng đợi |
-| `POST` | `/api/image/generate` | ✅ | Đưa task tạo **ảnh** vào hàng đợi (Flow, Google Pics với `model: "nano_pics"`, Meta Muse với `model: "meta_muse"`, hoặc Dreamina với `model: "dreamina"`) |
-| `POST` | `/api/video/generate` | ✅ | Đưa task tạo **video** vào hàng đợi (Veo / Omni Flash / Google Vids, Meta Muse với `model: "meta_muse"`, hoặc Dreamina với `model: "dreamina"`) |
+| `POST` | `/api/image/generate` | ✅ | Đưa task tạo **ảnh** vào hàng đợi (Flow, Google Pics với `model: "nano_pics"`, Gemini với `model: "gemini"`, Meta Muse với `model: "meta_muse"`, hoặc Dreamina với `model: "dreamina"`) |
+| `POST` | `/api/video/generate` | ✅ | Đưa task tạo **video** vào hàng đợi (Veo / Omni Flash / Google Vids, Gemini với `model: "gemini"`, Meta Muse với `model: "meta_muse"`, hoặc Dreamina với `model: "dreamina"`) |
 | `POST` | `/api/grok/generate`  | ✅ | Đưa task **Grok** (ảnh/video) vào hàng đợi |
 | `POST` | `/api/meta/generate`  | ✅ | Đưa task **Meta AI** (ảnh/video) vào hàng đợi |
 | `POST` | `/api/openai/generate` | ✅ | Đưa task **OpenAI GPT Image** vào hàng đợi (model mặc định của máy chủ, hiện là GPT-6 Luna) |
@@ -600,7 +600,7 @@ lớn vào cùng một request.
 | Trường | Kiểu | Bắt buộc | Mặc định | Ghi chú |
 |--------|------|:--------:|----------|---------|
 | `prompt` | string | ✅ | — | Mô tả ảnh. |
-| `model` | string | ❌ | `nano_banana_2` | Một trong `nano_banana_3` (từ bản 6.1.4), `nano_banana_2`, `nano_banana_2_lite`, `nano_pics`, `meta_muse`, `dreamina`. Không hợp lệ → `nano_banana_2`. Google đã đóng Nano Banana Pro từ 22/12/2026: mã `nano_banana_pro` không còn, gửi mã này thì chạy bằng `nano_banana_2` như mọi mã không hợp lệ - hãy chuyển sang `nano_banana_3`. **`nano_pics`** = Google Pics, có trường riêng (`mode`, `keep`, `remove_logo`) và kiểm tra chặt — xem ghi chú Google Pics bên dưới. **`meta_muse`** = Meta Muse, có trường riêng (`mode`, `count`) và kiểm tra chặt - xem ghi chú Meta Muse bên dưới. **`dreamina`** = Dreamina (CapCut), có trường riêng (`dreamina_model`, `mode`, `resolution`, `count`, `quality`) - xem ghi chú Dreamina bên dưới. Danh sách sống kèm giới hạn từng model: `GET /v1/models` (§5.7). |
+| `model` | string | ❌ | `nano_banana_2` | Một trong `nano_banana_3` (từ bản 6.1.4), `nano_banana_2`, `nano_banana_2_lite`, `nano_pics`, `gemini`, `meta_muse`, `dreamina`. Không hợp lệ → `nano_banana_2`. Google đã đóng Nano Banana Pro từ 22/12/2026: mã `nano_banana_pro` không còn, gửi mã này thì chạy bằng `nano_banana_2` như mọi mã không hợp lệ - hãy chuyển sang `nano_banana_3`. **`nano_pics`** = Google Pics, có trường riêng (`mode`, `keep`, `remove_logo`) và kiểm tra chặt — xem ghi chú Google Pics bên dưới. **`meta_muse`** = Meta Muse, có trường riêng (`mode`, `count`) và kiểm tra chặt - xem ghi chú Meta Muse bên dưới. **`dreamina`** = Dreamina (CapCut), có trường riêng (`dreamina_model`, `mode`, `resolution`, `count`, `quality`) - xem ghi chú Dreamina bên dưới. Danh sách sống kèm giới hạn từng model: `GET /v1/models` (§5.7). |
 | `aspect_ratio` | string | ❌ | `1:1` | Model Flow nhận 14 tỉ lệ: `16:9`, `9:16`, `1:1`, `3:4`, `4:3`, `3:2`, `2:3`, `5:4`, `4:5`, `21:9`, `4:1`, `8:1`, `1:4`, `1:8`. Tỉ lệ từng model dùng được: `aspect_ratios` trong `GET /v1/models` (§5.7). Không hợp lệ → `1:1`. |
 | `reference_images` | array | ❌ | `[]` | Tối đa **10** ảnh base64 (xem §6). Mỗi ảnh có thể kèm `name` để gắn theo `@tên` trong prompt (§6.1). |
 | `upscale` | array | ❌ | `[]` | Bất kỳ `"2K"`, `"4K"`, `"8K"`. **4K và 8K cần tài khoản ULTRA** và model hỗ trợ upscale. **`"8K"` chỉ dùng với `nano_banana_3`** (app 6.1.4 trở lên); model khác bỏ qua giá trị này. Giá trị sai bị bỏ. **Nano Banana 3 có độ phân giải gốc:** không gửi `upscale` thì ảnh tạo ở 1K gốc; có `"2K"` thì ảnh tạo thẳng ở 2K (không gọi upscale, tính vào hạn mức 2K gốc chứ không phải "2K Upscale"); `"4K"` / `"8K"` nâng từ ảnh 2K gốc đó. Tài khoản không có gói Google AI không tạo được 2K gốc, khi đó app tạo 1K rồi upscale lên 2K như các model khác. |
@@ -689,6 +689,18 @@ Ví dụ Google Pics — ảnh sang ảnh, 16:9, giữ 2 ảnh:
   "reference_images": ["data:image/png;base64,..."]
 }
 ```
+
+> **Gemini (`model: "gemini"`, bản mới hơn 6.3.4)** - tạo ảnh trên gemini.google.com bằng **tài khoản Google gói Pro / Ultra** ở
+> Cài đặt → Tài khoản Google (ô **Gemini** đang bật; cần gói PLUS/MAX). Giới hạn của Gemini **tách riêng** với Flow, Vids và Pics.
+>
+> - `mode`: `text_to_image` | `image_to_image`. Bỏ trống thì tự chọn theo việc có tham chiếu hay không.
+> - `aspect_ratio`: `16:9` (mặc định), `9:16`, `1:1`, `4:3`, `3:4`. `resolution`: `2K` (mặc định) | `1K`. Giá trị khác → `400`.
+> - `reference_images`: tối đa **10** ảnh. **Có @tag**: ghi `@tên` đúng bằng tên tệp / `name` của ảnh, ứng dụng tự ghi chú ảnh nào là tên nào.
+> - `count`: số ảnh mỗi task, `1`-`4` (mặc định `1`), mọi ảnh nằm trong `results`. Mỗi ảnh là một lệnh Gemini riêng, trừ giới hạn riêng. Thiếu ảnh nào thì tài khoản kế tạo bù đúng ảnh đó; hết tài khoản để bù thì task vẫn hoàn thành với các ảnh đã tạo, `meta.requested` / `meta.returned` cho biết số yêu cầu và số nhận được. Giá trị khác → `400 INVALID_COUNT`.
+> - `remove_logo`: `true` / `false` cho riêng task này; bỏ trống thì theo công tắc logo của ứng dụng.
+> - Ứng dụng chạy trang Gemini thật trong Chrome ẩn: mỗi tài khoản tối đa 5 việc cùng lúc, số tài khoản chạy cùng lúc theo RAM
+>   (dưới 16 GB: 1, từ 16 GB: 2, từ 32 GB: 3). Việc dư chờ tối đa 900 giây. Một ảnh mất khoảng 1 phút.
+> - `meta`: `mode`, `aspect_ratio`, `resolution`, `logo_removed`, `account`, `requested`, `returned`.
 
 > **Meta Muse (`model: "meta_muse"`)** - Muse của Meta (muse.ai), chạy bằng **tài khoản Muse** ở
 > Cài đặt → Tài khoản Muse (đăng nhập bằng tài khoản Meta; gói PLUS/MAX). Cùng endpoint, có trường
@@ -788,7 +800,7 @@ Ví dụ Dreamina - ảnh tham chiếu có `@tag`:
 | Trường | Kiểu | Bắt buộc | Mặc định | Ghi chú |
 |--------|------|:--------:|----------|---------|
 | `prompt` | string | ✅ | — | Mô tả chuyển động / khung cảnh. Chỉ không bắt buộc với request `upscale` của `omni_vids`. |
-| `model` | string | ✅ | — | Một trong `veo_31_lite`, `veo_31_lite_relaxed`, `omni_flash_12`, `omni_vids`, `meta_muse`, `dreamina`. Thiếu → `400 MISSING_MODEL`; tên Veo lạ → model mặc định của máy chủ (`veo_31_lite`). **Model Google đã tắt** (từ 09/12/2026: `veo_31_fast`, `veo_31_quality` → dùng `veo_31_lite`; `omni_flash` → dùng `omni_flash_12`) trả `400 MODEL_RETIRED` kèm tên id thay thế. **`omni_vids`** = Google Vids (xem ghi chú Google Vids bên dưới). **`meta_muse`** = Meta Muse (xem ghi chú Meta Muse bên dưới). **`dreamina`** = Dreamina, nhận thêm `reference_videos` / `reference_audios` ở chế độ `omni` (xem ghi chú Dreamina bên dưới). `veo_31_lite_relaxed` cần tài khoản **ULTRA**. **`omni_flash_12`**: xem ghi chú `mode`. Danh sách sống kèm giới hạn từng model: `GET /v1/models` (§5.7). |
+| `model` | string | ✅ | — | Một trong `veo_31_lite`, `veo_31_lite_relaxed`, `omni_flash_12`, `omni_vids`, `gemini`, `meta_muse`, `dreamina`. Thiếu → `400 MISSING_MODEL`; tên Veo lạ → model mặc định của máy chủ (`veo_31_lite`). **Model Google đã tắt** (từ 09/12/2026: `veo_31_fast`, `veo_31_quality` → dùng `veo_31_lite`; `omni_flash` → dùng `omni_flash_12`) trả `400 MODEL_RETIRED` kèm tên id thay thế. **`omni_vids`** = Google Vids (xem ghi chú Google Vids bên dưới). **`meta_muse`** = Meta Muse (xem ghi chú Meta Muse bên dưới). **`dreamina`** = Dreamina, nhận thêm `reference_videos` / `reference_audios` ở chế độ `omni` (xem ghi chú Dreamina bên dưới). `veo_31_lite_relaxed` cần tài khoản **ULTRA**. **`omni_flash_12`**: xem ghi chú `mode`. Danh sách sống kèm giới hạn từng model: `GET /v1/models` (§5.7). |
 | `aspect_ratio` | string | ❌ | `16:9` | `16:9` hoặc `9:16` (cũng nhận `landscape` / `portrait`, `9x16`). Không nhận ra → `16:9`. |
 | `mode` | string | ❌ | `text_to_video` | `text_to_video` (0 ảnh) · `start_image` (1 ảnh) · `start_end_image` (2 ảnh: khung đầu + khung cuối) · `components` (Veo tối đa 3 ảnh, Omni Flash 1.2 tối đa 10; hỗ trợ `voice` và `reference_video`). **Mọi mode dùng được cho cả Veo lẫn Omni Flash** (`start_end_image` của Omni Flash cần server config có mapping `i2v_end` — thiếu sẽ bị từ chối kèm lý do rõ). |
 | `reference_images` | array | ❌ | `[]` | Tối đa **3** ảnh base64 (Veo); **Omni Flash 1.2 `components` tối đa 10** (có `reference_video` thì tối đa **5**). **Bắt buộc khi `mode != text_to_video`** — riêng `components` có thể thay bằng `reference_video`, hoặc chỉ `@Tên` của nhân vật trong thư viện khi đang dùng nhân vật (§6.3). Mỗi ảnh có thể kèm `name` để gắn theo `@tên` trong prompt — Veo (§6.1). |
@@ -799,7 +811,7 @@ Ví dụ Dreamina - ảnh tham chiếu có `@tag`:
 | `count` | int | ❌ | `1` | **Veo / Omni Flash** (từ bản 6.3.0): số video mỗi prompt, số nguyên **1-4**; một tác vụ, một tài khoản, mọi tệp nằm trong `results`. Ngoài khoảng → `400 INVALID_COUNT`. `meta_muse` và `dreamina` có `count` riêng (xem ghi chú từng dịch vụ bên dưới). |
 | `clip_id` | string | ❌ | — | **Veo / Omni Flash** (từ bản 6.3.0): nâng cấp clip của một task đã xong. Task tạo video Flow hoàn thành trả `meta.clip_id` và `meta.upscale_available`; gửi `{"model": "<model Flow>", "mode": "upscale", "clip_id": "<meta.clip_id>", "resolution": "1080p"}` (`1080p` hoặc `4K`; `720p` cho clip 360p). Không cần `prompt`. Chạy trên đúng tài khoản đã tạo clip, trong phiên ứng dụng đang mở. Lỗi: `400 UNKNOWN_CLIP`, `400 INVALID_RESOLUTION`, `400 ALREADY_UPSCALED`, `409 CLIP_ACCOUNT_UNAVAILABLE` (tài khoản đó đang tắt), `503 RUNTIME_CONFIG`. |
 | `remove_logo` | bool | ❌ | (theo công tắc trang Flow Video) | Xoá logo khỏi video tạo bằng tài khoản **Pro/Free**: chữ "Veo" (Veo) hoặc dấu ✦ (Omni Flash), cho 720p và 1080p (360p / 4K giữ nguyên). `true` xoá, `false` giữ; không gửi → theo công tắc "Hiển thị logo Veo / Gemini" của trang Flow Video (tắt = xoá) **và** công tắc tổng "Tự động xoá logo khi tải video" (tab Xoá logo video; tắt = không xoá). `true` gửi rõ thì xoá dù công tắc tổng tắt. Tài khoản **ULTRA**: khi không gửi, Google tắt logo tận gốc theo công tắc đó (app không xử lý thêm); gửi `true` thì app vẫn kiểm tra và xoá nếu video còn logo. Sai kiểu → `400 INVALID_FIELD`. Các video xoá logo chạy lần lượt từng cái (thêm ~1–4 giây/video). |
-| `use_characters` | bool | ❌ | (công tắc app) | Dùng / bỏ qua **thư viện nhân vật** cho riêng task này (Veo, Omni Flash, `omni_vids`, `meta_muse`, `dreamina`) - xem §5.1 và §6.3. Dreamina theo công tắc app khi không gửi trường này (không cần `true` rõ ràng, khác `meta_muse`); `false` tắt cho riêng tác vụ đó. Không phải boolean → `400 INVALID_FIELD`. |
+| `use_characters` | bool | ❌ | (công tắc app) | Dùng / bỏ qua **thư viện nhân vật** cho riêng task này (Veo, Omni Flash, `omni_vids`, `gemini`, `meta_muse`, `dreamina`) - xem §5.1 và §6.3. Dreamina theo công tắc app khi không gửi trường này (không cần `true` rõ ràng, khác `meta_muse`); `false` tắt cho riêng tác vụ đó. Không phải boolean → `400 INVALID_FIELD`. |
 | `auto_fix_prompt` | bool | ❌ | `true` | Máy chủ chặn yêu cầu vì **prompt** (người nổi tiếng, nội dung nhạy cảm, trẻ em, bản quyền...) thì app nhờ LLM viết lại rồi chạy lại, tối đa 2 lần, task vẫn `running` (model Flow; **từ bản 6.0.8** thêm Google Vids `omni_vids`, Google Pics `nano_pics`, Meta Muse `meta_muse`, Dreamina `dreamina` và OpenAI `POST /api/openai/generate` - các dịch vụ này chỉ báo "bị từ chối" chung, không nói do prompt hay ảnh, nên app vẫn sửa thử prompt, nếu lỗi do ảnh thì hết 2 lần task `failed` như cũ; cần gói PLUS+ và bật Cài đặt → Trợ lý LLM). **Ảnh tham chiếu / ảnh đầu vào** bị chặn thì không sửa. `false` → báo lỗi 400 gốc ngay (cho client tự viết lại prompt). Task đã được sửa có thêm `prompt_rewrites`, `original_prompt`, `final_prompt` trong `/api/status` và `/api/result` (`prompt` vẫn là prompt bạn gửi). Không phải boolean → `400 INVALID_FIELD`. |
 
 ```json
@@ -972,6 +984,18 @@ Ví dụ Google Vids — nâng phân giải clip của một task đã xong:
   "clip_temp_id": "ABCD...WXYZ"
 }
 ```
+
+> **Gemini (`model: "gemini"`, bản mới hơn 6.3.4)** - cùng tài khoản, giới hạn và cách chạy như Gemini ở §5.1.
+>
+> - `mode`: `text_to_video` | `image_to_video`. `aspect_ratio`: `16:9` (mặc định) | `9:16`. Video 720p, có tiếng.
+> - `video_length`: `10` (mặc định) | `15` giây. **15 giây chỉ tài khoản Ultra**; giá trị khác → `400 INVALID_VIDEO_LENGTH`.
+> - `image_to_video` nhận `reference_images` và `reference_videos` (`.mp4`, `.mov`, `.webm`), tổng tối đa **10** tệp, dùng được @tag. Không nhận
+>   `reference_audios` (`400 INVALID_FIELD`).
+> - Lần đầu tải tệp tham chiếu hoặc gửi kèm tệp, Google hiện hộp điều khoản sử dụng nội dung: ứng dụng tự bấm đồng ý thay chủ tài khoản
+>   và ghi một dòng vào nhật ký. `403 GEMINI_SETUP_REQUIRED` chỉ còn khi tài khoản chưa qua màn hình mở đầu của Gemini: mở
+>   gemini.google.com bằng tài khoản đó một lần.
+> - `count`: số video mỗi task, `1`-`4` (mặc định `1`), cùng luật với `count` của ảnh Gemini.
+> - Một video mất khoảng 3-8 phút. `meta`: `mode`, `aspect_ratio`, `duration`, `logo_removed`, `account`, `requested`, `returned`.
 
 > **Meta Muse (`model: "meta_muse"`)** chạy bằng tài khoản Muse thêm ở Cài đặt → Tài khoản Muse
 > (đăng nhập bằng tài khoản Meta; gói PLUS/MAX) - cùng model `meta_muse` như ở `/api/image/generate`.
@@ -1359,6 +1383,7 @@ cấp khác thêm, đổi tên, ngừng model, G-Labs theo cấu hình server. �
 | `flow/<model>` (vd `flow/nano_banana_2`, `flow/veo_31_lite`, `flow/omni_flash_12`) | Google Flow - ảnh Nano Banana, video Veo / Omni Flash | `/api/image/generate` hoặc `/api/video/generate` · `model` | tham chiếu theo `@tag` (§6.1); upscale 2K/4K (4K cần ULTRA); Veo `components` chỉ 8 s |
 | `pics/nano_pics` | Google Pics | `/api/image/generate` · `model: nano_pics` | tham chiếu theo vị trí; tài khoản Google trong Cài đặt |
 | `vids/omni_vids` | Google Vids Omni | `/api/video/generate` · `model: omni_vids` | 720p / 1080p tạo thẳng; tài khoản Google trong Cài đặt |
+| `gemini/image`, `gemini/video` | Gemini | `/api/image/generate`, `/api/video/generate` · `model: gemini` | tham chiếu theo @tag; tài khoản Google Pro / Ultra trong Cài đặt |
 | `muse/image`, `muse/video` | Meta Muse | `/api/image/generate`, `/api/video/generate` · `model: meta_muse` | tham chiếu theo vị trí; tài khoản Muse trong Cài đặt |
 | `grok/image`, `grok/video` | Grok Imagine | `/api/grok/generate` · `mode` | `t2i` / `i2i` / `t2v` / `i2v` (§5.3) |
 | `meta/image`, `meta/video` | Meta AI (Vibes) | `/api/meta/generate` · `mode` | các trường tham chiếu có tên (§6.2) |
@@ -1975,7 +2000,7 @@ cấp chưa có cấu hình (hoặc gói chưa mở) thì vắng mặt, không �
   "retired": { "flow/veo_31_fast": "flow/veo_31_lite" } }
 ```
 - `id` = `<nhà cung cấp>/<model>`. Muốn chạy model: POST tới `endpoint`, thêm các trường trong `params` vào body.
-- `type`: `image`, `video` hoặc `upscale`. `owned_by`: `google-flow`, `google-pics`, `google-vids`, `meta-muse`,
+- `type`: `image`, `video` hoặc `upscale`. `owned_by`: `google-flow`, `google-pics`, `google-vids`, `google-gemini`, `meta-muse`,
   `grok`, `meta-ai`, `openai`, `dreamina`, `local`.
 - Giới hạn (chỉ có khi áp dụng): `modes`, `aspect_ratios`, `resolutions`, `durations` (các giá trị
   `video_length` được nhận) hoặc `duration_range` ([ngắn nhất, dài nhất]), `component_durations` (Flow
@@ -2089,6 +2114,12 @@ Lưu ý riêng của app này:
   `400 VIDEO_TOO_LONG` (dài hơn giới hạn của máy chủ), `503 NO_VIDS_PAID_ACCOUNT` (không tài khoản
   đang bật nào đủ giây của gói trả phí) và `429 VIDS_PAID_SECONDS_REQUIRED` (tác vụ cần giây của gói
   trả phí mà không tài khoản nào đủ).
+- **Gemini** (`gemini`): request bị từ chối → `400` `INVALID_MODE` / `MISSING_REFERENCE` / `TOO_MANY_REFERENCES` / `INVALID_REFERENCE` /
+  `REFERENCE_TOO_LARGE` / `INVALID_ASPECT_RATIO` / `INVALID_RESOLUTION` / `INVALID_VIDEO_LENGTH` / `INVALID_COUNT` / `INVALID_FIELD`; gói thấp →
+  `403 PLAN_REQUIRED`; không còn tài khoản dùng được → `503 NO_GEMINI_ACCOUNT`; tài khoản chưa qua màn hình mở đầu của Gemini → `403 GEMINI_SETUP_REQUIRED`; chờ quá
+  lâu → `503 NO_FREE_SLOT`; mọi tài khoản đều lỗi → `502 ALL_ACCOUNTS_FAILED`; lỗi của task → `401 GEMINI_SIGNED_OUT`, `429 GEMINI_QUOTA_EXHAUSTED`,
+  `503 GEMINI_PROFILE_BUSY`, `503 GEMINI_CAPTCHA` (Google bắt tài khoản xác minh CAPTCHA: mở Gemini bằng tài khoản đó để xác minh), `504 GEMINI_TIMEOUT` (đã gửi, không gửi lại), `400 CONTENT_POLICY`, `502 DOWNLOAD_FAILED`, `502 UPSTREAM` (đã thử tối đa 2 tài
+  khoản), `503 GEMINI_CONFIG`.
 - **Google Pics** (`nano_pics`): request bị từ chối → `400` `INVALID_MODE` / `MISSING_REFERENCE` /
   `TOO_MANY_REFERENCES` / `INVALID_ASPECT_RATIO` / `INVALID_KEEP` / `INVALID_FIELD`; gói thấp →
   `403 PLAN_REQUIRED`; thiếu config máy chủ → `503 PICS_CONFIG` / `503 RUNTIME_CONFIG`; không tài
@@ -2162,6 +2193,8 @@ Lưu ý riêng của app này:
 - **Google Vids** (`omni_vids`) cần gói **PLUS/MAX** và ít nhất một tài khoản Google ở
   Cài đặt → Tài khoản Google đang BẬT (tích ô Video) và còn giây. Số giây là hạn mức riêng của tài khoản (1 giây video =
   1 giây). Upscale chỉ chạy trên đúng tài khoản đã tạo clip.
+- **Gemini** (`gemini`) cần gói **PLUS/MAX** và ít nhất một tài khoản Google gói Pro / Ultra ở Cài đặt → Tài khoản Google, ô Gemini đang bật.
+  Mức đã dùng (khung 5 giờ và tuần) hiện ở cột Gemini của bảng đó.
 - **Google Pics** (`nano_pics`) cần gói **PLUS/MAX** và ít nhất một tài khoản Google ở Cài đặt →
   Tài khoản Google đang BẬT (tích ô Ảnh) và còn lượt Pics. Một task = một lượt = 1 đơn vị hạn
   mức Pics của tài khoản, bất kể lượt đó ra bao nhiêu ảnh.
@@ -2579,6 +2612,7 @@ trả luôn `4xx`:
 | `flow/*` | `size` → `aspect_ratio`; ảnh → `reference_images` (`@tag`) | không ảnh → `text_to_video`, `input_reference` → `start_image`; `size` → `aspect_ratio` + `resolution`; `seconds` → `video_length` |
 | `pics/nano_pics` | `text_to_image` / `image_to_image`, `keep: 1` | - |
 | `vids/omni_vids` | - | `text_to_video` / `start_image`, `resolution`, `video_length` |
+| `gemini/*` | `text_to_image` / `image_to_image` | `text_to_video` / `image_to_video`, `video_length` |
 | `muse/*` | `text_to_image` / `image_to_image`, `count: 1` | `text_to_video` / `image_to_video`, `count: 1`, `video_length` |
 | `dreamina/*` | `text_to_image` / `image_to_image`, `count: 1`, chuyển `quality` | `text_to_video` / `image_to_video`, `count: 1`, `resolution`, `video_length` |
 | `grok/*` | `t2i` / `i2i` | `t2v` / `i2v` (`input_reference` = khung đầu), `resolution`, `video_length` |
