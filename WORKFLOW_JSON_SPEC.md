@@ -286,6 +286,18 @@ no data value - omit the key to keep its default rather than hardcoding localize
 | `duration` | seconds within the model's range (video modes) | **server** |
 | `count` | images per run on models that offer it (image modes) | **server** |
 
+#### `gemini` - Gemini image/video generator  → `any`
+- **inputs (by `mode`):** `t2i` / `t2v` → `["Prompt"]`; `i2i` / `i2v` → `["Prompt", "Ref 1", ...]`
+  (auto-grow, cap from the server; `i2v` also takes connected videos).
+- **outputs:** `["Output"]` (image in `t2i`/`i2i`, video in `t2v`/`i2v`).
+
+| key | values | notes |
+|-----|--------|-------|
+| `mode` | `"t2i"` \| `"i2i"` \| `"t2v"` \| `"i2v"` | **stable** |
+| `ratio` | image: `"16:9"`, `"9:16"`, `"1:1"`, `"4:3"`, `"3:4"`; video: `"16:9"`, `"9:16"` | **server** |
+| `resolution` | image: `"2K"`, `"1K"` | **server** |
+| `duration` | video: `10`, `15` (15 needs an Ultra account) | **server** |
+
 #### `muse` - Meta Muse image/video generator  → `any`
 - **inputs (by `mode`):** `t2i` / `t2v` → `["Prompt"]`; `i2i` / `i2v` → `["Prompt", "Ref 1", ...]`
   (auto-grow, cap from the server).
@@ -297,12 +309,12 @@ no data value - omit the key to keep its default rather than hardcoding localize
 | `ratio` | image: `"1:1"`, `"16:9"`, `"9:16"`, `"4:3"`, `"3:4"`, …; video: `"16:9"`, `"9:16"`, `"1:1"`, … | **server** |
 | `count` | image `1`..`4`, video `1`..`2` | **server**; the node outputs the first file |
 
-> **Length tag in the prompt.** On the video nodes `video_generate`, `vids` and `dreamina` a tag
+> **Length tag in the prompt.** On the video nodes `video_generate`, `vids`, `gemini` and `dreamina` a tag
 > `[6s]` / `{6s}` / `<6s>` anywhere in the prompt sets the length of that prompt (it overrides the
 > node's `duration`, and is stripped before sending). A length the model cannot run is ignored.
 > Handy with `batch_prompt`: one line per clip, each with its own length.
 >
-> For `vids` / `pics` / `dreamina` / `muse` every option list comes from the server config (or
+> For `vids` / `pics` / `gemini` / `dreamina` / `muse` every option list comes from the server config (or
 > the service's live model list). A value the server no longer offers is replaced by the
 > service default at run time, so a hand-written `.json` may simply omit these keys.
 
@@ -312,7 +324,7 @@ no data value - omit the key to keep its default rather than hardcoding localize
 
 Wiring is governed by **socket data types**. An edge is valid only when the source's output
 type matches the target input socket's type. There are four types: `string`, `image`,
-`video`, and `any`. `any` matches everything (it's the mode-dependent output of `grok`/`meta`/`dreamina`/`muse`).
+`video`, and `any`. `any` matches everything (it's the mode-dependent output of `grok`/`meta`/`gemini`/`dreamina`/`muse`).
 
 ### 4.1 Output type of each node (what it PRODUCES)
 
@@ -327,7 +339,7 @@ type matches the target input socket's type. There are four types: `string`, `im
 | `generate` | `image` | a generated image |
 | `pics` | `image` | a generated image |
 | `vids` | `video` | a generated video |
-| `dreamina` / `muse` | `any` | image or video, by mode |
+| `gemini` / `dreamina` / `muse` | `any` | image or video, by mode |
 | `openai` | `image` | a generated image |
 | `video_generate` | `video` | a generated video |
 | `render` | `video` | two videos merged into one |
@@ -353,22 +365,22 @@ Socket **index** is the value you put in an edge's `end_socket`.
 | `video_generate` | 0 | Prompt | `string` | `prompt` / `batch_prompt` / `prompt_writer` |
 | `video_generate` | 1 | Start Image (`image`) / Ref 1 (`components`) | `image` | image producer |
 | `video_generate` | 2 | End Image (`image`, opt.) / Ref 2 (`components`) | `image` | image producer |
-| `vids` / `pics` / `dreamina` / `muse` | 0 | Prompt | `string` | `prompt` / `batch_prompt` / `prompt_writer` |
-| `vids` / `pics` / `dreamina` / `muse` | 1+ | image sockets of the mode (see 3.1) | `image` | image producer |
+| `vids` / `pics` / `gemini` / `dreamina` / `muse` | 0 | Prompt | `string` | `prompt` / `batch_prompt` / `prompt_writer` |
+| `vids` / `pics` / `gemini` / `dreamina` / `muse` | 1+ | image sockets of the mode (see 3.1) | `image` | image producer |
 | `grok` | 0 | Prompt | `string` | `prompt` / `batch_prompt` / `prompt_writer` |
 | `grok` | 1 | Ref image (`i2i`/`i2v`) | `image` | image producer |
 | `meta` | 0 | Prompt | `string` | `prompt` / `batch_prompt` / `prompt_writer` |
 | `meta` | 1 | Character (`i2i`) / Start (`i2v`) | `image` | image producer |
 | `meta` | 2 | Scene (`i2i`) / End (`i2v`, opt.) | `image` | image producer |
 | `meta` | 3 | Style (`i2i`) | `image` | image producer |
-| `frame_extract` | 0 | Video | `video` | `video_generate` / `vids` / `grok`(video) / `meta`(video) / `dreamina`(video) / `muse`(video) / `render` |
+| `frame_extract` | 0 | Video | `video` | `video_generate` / `vids` / `grok`(video) / `meta`(video) / `gemini`(video) / `dreamina`(video) / `muse`(video) / `render` |
 | `render` | 0 | Video A | `video` | any video producer |
 | `render` | 1 | Video B | `video` | any video producer |
 
 ### 4.3 Compatibility summary (source output → target socket)
 
 - **`string`** (prompt / batch_prompt / prompt_writer) → **only the Prompt socket** (index 0) of
-  `generate` / `video_generate` / `vids` / `pics` / `dreamina` / `muse` / `grok` / `meta` /
+  `generate` / `video_generate` / `vids` / `pics` / `gemini` / `dreamina` / `muse` / `grok` / `meta` /
   `openai` / `prompt_writer`.
   Never wire a string into a Ref/image socket, and never wire an image/video into a Prompt
   socket. (The prompt socket accepts **one** connection.)
@@ -377,7 +389,7 @@ Socket **index** is the value you put in an edge's `end_socket`.
   never feeds a Prompt socket or a Video socket.
 - **`video`** (video_generate / vids / grok-video / meta-video / dreamina-video / muse-video / render) → the `Video` socket of
   `frame_extract`, or the `Video A` / `Video B` sockets of `render`.
-- **`any`** output (`grok` / `meta` / `dreamina` / `muse`): choose the target by the node's **mode** - in an image
+- **`any`** output (`grok` / `meta` / `gemini` / `dreamina` / `muse`): choose the target by the node's **mode** - in an image
   mode wire it like an `image`; in a video mode wire it like a `video`. (The type check
   permits `any`↔anything, so the app won't stop a wrong wiring at edit time - it just fails
   at run. Follow the mode.)
