@@ -703,7 +703,7 @@ Google Pics example — image to image, 16:9, keep 2 images:
 }
 ```
 
-> **Gemini (`model: "gemini"`, versions newer than 6.3.4)** - images made on gemini.google.com with the **Google AI Pro / Ultra
+> **Gemini (`model: "gemini"`, versions newer than 6.3.4)** - images made on gemini.google.com with the **Google AI Pro / Plus / Ultra
 > accounts** of Settings → Google Accounts (their **Gemini** box on; needs PLUS/MAX). Gemini's limits are **separate** from Flow, Vids and Pics.
 >
 > - `mode`: `text_to_image` | `image_to_image`. Omitted → chosen from whether references are sent.
@@ -1412,7 +1412,7 @@ same data. Each entry says which `endpoint` to call and which fields (`params`) 
 | `flow/<model>` (e.g. `flow/nano_banana_2`, `flow/veo_31_lite`, `flow/omni_flash_12`) | Google Flow - Nano Banana images, Veo / Omni Flash video | `/api/image/generate` or `/api/video/generate` · `model` | `@tag` references (§6.1); upscale 2K/4K (4K needs ULTRA); Veo `components` 8 s only |
 | `pics/nano_pics` | Google Pics | `/api/image/generate` · `model: nano_pics` | positional references; Google accounts in Settings |
 | `vids/omni_vids` | Google Vids Omni | `/api/video/generate` · `model: omni_vids` | 720p / 1080p generated directly; Google accounts in Settings |
-| `gemini/image`, `gemini/video` | Gemini | `/api/image/generate`, `/api/video/generate` · `model: gemini` | @tag references; Google AI Pro / Ultra accounts in Settings |
+| `gemini/image`, `gemini/video` | Gemini | `/api/image/generate`, `/api/video/generate` · `model: gemini` | @tag references; Google AI Pro / Plus / Ultra accounts in Settings |
 | `muse/image`, `muse/video` | Meta Muse | `/api/image/generate`, `/api/video/generate` · `model: meta_muse` | positional references; Muse accounts in Settings |
 | `grok/image`, `grok/video` | Grok Imagine | `/api/grok/generate` · `mode` | `t2i` / `i2i` / `t2v` / `i2v` (§5.3) |
 | `meta/image`, `meta/video` | Meta AI (Vibes) | `/api/meta/generate` · `mode` | named reference fields (§6.2) |
@@ -2243,7 +2243,7 @@ Notes specific to this app:
 - **Google Vids** (`omni_vids`) needs a **PLUS/MAX** plan and at least one Google
   account in Settings → Google Accounts that is ON (Video box ticked) and has seconds left. Seconds are the account's own
   quota (1 s of video = 1 s). An upscale runs only on the account that made the clip.
-- **Gemini** (`gemini`) needs a **PLUS/MAX** plan and at least one Google AI Pro / Ultra account in Settings → Google Accounts with its Gemini box
+- **Gemini** (`gemini`) needs a **PLUS/MAX** plan and at least one Google AI Pro / Plus / Ultra account in Settings → Google Accounts with its Gemini box
   on. What is left (5-hour and weekly windows) is shown in the Gemini columns of that table.
 - **Google Pics** (`nano_pics`) needs a **PLUS/MAX** plan and at least one Google account in
   Settings → Google Accounts that is ON (Image box ticked) and has Pics runs left. One task =
