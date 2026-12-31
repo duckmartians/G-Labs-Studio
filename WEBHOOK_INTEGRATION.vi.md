@@ -690,7 +690,7 @@ Ví dụ Google Pics — ảnh sang ảnh, 16:9, giữ 2 ảnh:
 }
 ```
 
-> **Gemini (`model: "gemini"`, bản mới hơn 6.3.4)** - tạo ảnh trên gemini.google.com bằng **tài khoản Google gói Pro / Ultra** ở
+> **Gemini (`model: "gemini"`, bản mới hơn 6.3.4)** - tạo ảnh trên gemini.google.com bằng **tài khoản Google gói Pro / Plus / Ultra** ở
 > Cài đặt → Tài khoản Google (ô **Gemini** đang bật; cần gói PLUS/MAX). Giới hạn của Gemini **tách riêng** với Flow, Vids và Pics.
 >
 > - `mode`: `text_to_image` | `image_to_image`. Bỏ trống thì tự chọn theo việc có tham chiếu hay không.
@@ -1383,7 +1383,7 @@ cấp khác thêm, đổi tên, ngừng model, G-Labs theo cấu hình server. �
 | `flow/<model>` (vd `flow/nano_banana_2`, `flow/veo_31_lite`, `flow/omni_flash_12`) | Google Flow - ảnh Nano Banana, video Veo / Omni Flash | `/api/image/generate` hoặc `/api/video/generate` · `model` | tham chiếu theo `@tag` (§6.1); upscale 2K/4K (4K cần ULTRA); Veo `components` chỉ 8 s |
 | `pics/nano_pics` | Google Pics | `/api/image/generate` · `model: nano_pics` | tham chiếu theo vị trí; tài khoản Google trong Cài đặt |
 | `vids/omni_vids` | Google Vids Omni | `/api/video/generate` · `model: omni_vids` | 720p / 1080p tạo thẳng; tài khoản Google trong Cài đặt |
-| `gemini/image`, `gemini/video` | Gemini | `/api/image/generate`, `/api/video/generate` · `model: gemini` | tham chiếu theo @tag; tài khoản Google Pro / Ultra trong Cài đặt |
+| `gemini/image`, `gemini/video` | Gemini | `/api/image/generate`, `/api/video/generate` · `model: gemini` | tham chiếu theo @tag; tài khoản Google Pro / Plus / Ultra trong Cài đặt |
 | `muse/image`, `muse/video` | Meta Muse | `/api/image/generate`, `/api/video/generate` · `model: meta_muse` | tham chiếu theo vị trí; tài khoản Muse trong Cài đặt |
 | `grok/image`, `grok/video` | Grok Imagine | `/api/grok/generate` · `mode` | `t2i` / `i2i` / `t2v` / `i2v` (§5.3) |
 | `meta/image`, `meta/video` | Meta AI (Vibes) | `/api/meta/generate` · `mode` | các trường tham chiếu có tên (§6.2) |
@@ -2193,7 +2193,7 @@ Lưu ý riêng của app này:
 - **Google Vids** (`omni_vids`) cần gói **PLUS/MAX** và ít nhất một tài khoản Google ở
   Cài đặt → Tài khoản Google đang BẬT (tích ô Video) và còn giây. Số giây là hạn mức riêng của tài khoản (1 giây video =
   1 giây). Upscale chỉ chạy trên đúng tài khoản đã tạo clip.
-- **Gemini** (`gemini`) cần gói **PLUS/MAX** và ít nhất một tài khoản Google gói Pro / Ultra ở Cài đặt → Tài khoản Google, ô Gemini đang bật.
+- **Gemini** (`gemini`) cần gói **PLUS/MAX** và ít nhất một tài khoản Google gói Pro / Plus / Ultra ở Cài đặt → Tài khoản Google, ô Gemini đang bật.
   Mức đã dùng (khung 5 giờ và tuần) hiện ở cột Gemini của bảng đó.
 - **Google Pics** (`nano_pics`) cần gói **PLUS/MAX** và ít nhất một tài khoản Google ở Cài đặt →
   Tài khoản Google đang BẬT (tích ô Ảnh) và còn lượt Pics. Một task = một lượt = 1 đơn vị hạn
